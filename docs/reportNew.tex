@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\geometry{a4paper, margin=0.9in}
+\setstretch{1.12}
+\graphicspath{{../plots/}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlist{nosep,leftmargin=*}
+\captionsetup{font=small,labelfont=bf}
+\title{\textbf{Cherry Blossom Phenology in Japan:}\\[0.3em]
+\large Historical Change, Geographic Structure, and Temperature Response}
+\author{Sanchit Kumar Dogra \and Siddharth}
+\date{Project report\\[0.25em]\today}
+
+\begin{document}
+\maketitle
+
+% \begin{abstract}
+% Cherry blossom dates provide a long biological record of spring conditions in Japan. This report uses two datasets: the historical Kyoto flowering record compiled by Yasuyuki Aono, which goes back to about 812~CE, and a modern dataset of first- and full-bloom observations from 102 stations in Japan from 1953--2025. The analysis includes historical trend estimation, a restricted temperature regression, station-level trends, comparisons of bloom duration across locations, official Japan Meteorological Agency (JMA) weather observations, and tests of simple physiological and dynamical models. The main findings are that Kyoto full bloom became much earlier after about 1850; warmer March temperatures are associated with earlier Kyoto full bloom; and almost all stations show earlier full bloom in the common observation periods. Changes in bloom duration are different across regions, with duration trends becoming more negative at higher latitudes. The adopted simple response model is $D_{\mathrm{Kyoto}}=119.55-2.878T_{\mathrm{March}}$ for 72 Kyoto years ($R^2=0.720$). Further analysis of the loop-like phase paths found that their shape depends on smoothing, no climate-adjusted recurrence remained significant after multiple-test correction, and the exploratory chilling-and-forcing models did not transfer well across stations. These results do not establish a limit cycle.
+% \end{abstract}
+
+% \tableofcontents
+% \newpage
+
+\section{Introduction}
+
+Flowering phenology is a visible response to seasonal environmental conditions. The timing of first bloom and full bloom in cherry blossoms is especially useful for studying changes in spring because these dates are available in both long historical records and modern weather station records. Bloom dates can be affected by temperature, winter chilling, species, local geography, observation methods, and other environmental factors.
+
+This project started by looking at first bloom ($x_1$), full bloom ($x_2$), and how these changed over time at Japanese stations. These observations were then used as a starting point for testing dynamical equations. The work developed into four main questions:
+\begin{enumerate}
+  \item How has Kyoto flowering changed over its unusually long historical record?
+  \item Is warmer spring temperature associated with earlier bloom in years with observed temperature data?
+  \item Are the modern changes similar across Japan, and how does bloom duration vary by location?
+  \item Do simple thermal-sum or dynamical models improve on simpler statistical baselines?
+\end{enumerate}
+
+% \section{Data and study design}
+
+% \subsection{Two complementary observational records}
+% The Kyoto historical record compiled by Aono contains flowering dates beginning at approximately 812~CE and continuing into the modern era. It gives a very long record for one location, but the flowering record and pre-instrumental temperature reconstructions should not be treated as independent when the flowering dates were used in the temperature reconstruction. The modern station dataset contains first-bloom and full-bloom dates at 102 stations in Japan, over 1953--2025 in the supplied processed series \cite{aono,assignment,readme}.
+
+% The two records are useful for different questions. The Kyoto record is useful for studying long-term change at one location, while the station network allows comparisons across latitude and local climate. They are not combined into one series. The Aono Kyoto record is also different from the Kyoto JMA/Kaggle station series; any overlap in recent years should be checked before treating them as separate evidence.
+
+% \subsection{Canonical station-year data and date handling}
+% The station data were reshaped from wide annual tables into a station-year format. The resulting phenology table has 7,446 rows across 102 stations, with no duplicate station-year rows and no negative actual-date durations. Some station-years have only one of the two flowering stages recorded, so the full-bloom trends and duration analyses use their own data requirements. One same-day first/full observation (Asahikawa, 2012) is kept and flagged rather than changed \cite{log,architecture}.
+
+% Bloom day-of-year is converted to a fixed non-leap reference so dates can be compared across leap years. Bloom duration is calculated from the actual calendar dates instead of subtracting the normalized day-of-year values. This is important for flowering seasons that cross calendar years, such as Taiwan cherry. These records should therefore be handled separately rather than combined with the main species groups \cite{readme,summary}.
+
+% The main station comparison excludes Taiwan cherry, Kurile cherry, and Kutchan, which has a documented species replacement. The cleaned broad group contains 80 stations labelled ``Not stated'' and 10 Sargent cherry stations. In the main geographic analysis, ``Not stated'' is treated as a Yoshino-group assumption. This identification has not been independently confirmed from the source documentation, so it should be considered a limitation rather than a confirmed species identification \cite{summary,handoff}.
+
+% \subsection{Temperature and coordinate data}
+% Official JMA AMeDAS station-master coordinates were used instead of approximate geocoded coordinates for the geographic analysis. This is important because location errors can change the latitude assigned to a station and therefore affect the estimated geographic relationships \cite{summary,log}.
+
+% The preferred weather data are official JMA daily observations for 20 stations from 1953--2024. They contain 85,216 daily records and give 1,355 eligible station-year joins after aggregation and matching with the phenology data. Two expected station-month blocks are missing for Nara in February and March 1953; these are documented source gaps. Earlier Open-Meteo data are still useful for comparison, but JMA observations are preferred for the final weather-based analyses \cite{summary,log,handoff}.
+
+% \subsection{Data quality and dependence}
+% Missing bloom stages are kept as missing rather than imputed. Different models use different sample sizes because they require different combinations of bloom stage, weather data, or consecutive observations. Station records also cover different time periods. Common-window analyses help make these comparisons more consistent, but they do not make nearby stations statistically independent because neighbouring stations can experience similar regional weather and climate. Station shares and medians are therefore used only as descriptive summaries and are not treated as 90 independent replications \cite{architecture,log}.
+
+\section{Kyoto: historical change and temperature association}
+
+\subsection{Historical trend structure}
+
+Piecewise linear analysis of the Aono Kyoto full-bloom day-of-year separates the record into the pre-1850 and post-1850 periods. The estimated pre-1850 trend is $+0.31$ days per century, which is a small shift toward later flowering. The post-1850 trend is $-7.53$ days per century, showing a much larger shift toward earlier flowering.
+
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.88\textwidth]{images/step1_doy_vs_year.png}
+%   \caption{Aono Kyoto full-bloom day-of-year across the long historical record.}
+%   \label{fig:kyoto-history}
+% \end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{images/doy_trends_split.png}
+  \caption{Kyoto trend comparison across historical periods.}
+  \label{fig:kyoto-split}
+\end{figure}
+
+\subsection{Observed March temperature model}
+
+% An early analysis combined instrumental temperature observations with pre-instrumental reconstructions that were partly based on the flowering record. This introduced circularity and gave an overly strong association. For temperature analysis, the project therefore restricts the historical Aono analysis to years with observed temperature data.
+
+The historical Aono analysis has 118 years where observed temperature and bloom data overlap. It gives a temperature sensitivity of about $-2.99$ days per $^\circ$C and $R^2=0.6623$.
+
+The current adopted simple model uses the official Kyoto JMA station-weather join and 72 station-weather years:
+\begin{equation}
+  D_{\mathrm{Kyoto}} = 119.55 - 2.878\,T_{\mathrm{March}},
+  \label{eq:kyoto-jma}
+\end{equation}
+where $D_{\mathrm{Kyoto}}$ is full-bloom day-of-year and $T_{\mathrm{March}}$ is the mean March temperature in degrees Celsius. The slope's 95\% confidence interval is $[-3.305,-2.450]$ days/$^\circ$C, with $R^2=0.720$. So, in this fitted sample, a $1^\circ$C warmer March is associated with full bloom about 2.9 days earlier.
+
+\section{Per-station advanced plots and the limit-cycle hypothesis}
+
+Phase-space plots show the smoothed bloom date, $x$, against its derivative, $dx/dt$. Since both are calculated from the same annual observations, these paths are mainly descriptive. Seeing a loop in a plot does not by itself show that there is an attracting limit cycle. The 1953--2025 station records are also too short to establish multi-decadal or centennial cycles. Kyoto and Osaka show mostly open arcs, while Wakkanai is more curved, although its shape changes with the smoothing method.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\textwidth]{images/066_Kyoto_advanced.png}\hfill
+  \includegraphics[width=0.49\textwidth]{images/001_Wakkanai_advanced.png}
+  \caption{Representative station trajectories: Kyoto remains open, while Wakkanai is more curved. Neither plot alone establishes a cycle.}
+  \label{fig:station-phase-examples}
+\end{figure}
+
+\subsection{Network evidence for recurrence}
+
+Across four representative stations, the median number of direction reversals decreased from 45.5 and 46.5 for first and full bloom, respectively, with interpolating splines, to 2 and 1 at $s/n=25$. Seven-year kernel smoothing gave values of 1.5 and 2. Across 52 stations with at least 60 shared years, the median endpoint-distance/path-length ratios were 0.562 ($s/n=25$), 0.577 ($s/n=100$), and 0.706 (seven-year kernel). The smaller ratio at $s/n=5$, 0.022, came with very convoluted paths. These results show that the apparent closure of the paths depends strongly on the smoothing method. The ratios themselves do not measure recurrence or stability.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\textwidth]{images/kyoto_sensitivity.png}\hfill
+  \includegraphics[width=0.48\textwidth]{images/wakkanai_sensitivity.png}\\[0.4em]
+  \includegraphics[width=0.48\textwidth]{images/kagoshima_sensitivity.png}\hfill
+  \includegraphics[width=0.48\textwidth]{images/osaka_sensitivity.png}
+  \caption{Smoothing sensitivity across four stations. The path geometry and number of direction changes depend strongly on the smoother.}
+  \label{fig:smoothing-sensitivity}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth]{images/wakkanai_phase_audit.png}
+  \caption{Wakkanai phase path under alternative smoothing. Its geometry changes with smoothing, illustrating why apparent closure is not evidence of a limit cycle.}
+  \label{fig:expanded-wakkanai-audit}
+\end{figure}
+
+After detrending, the candidate periods generally explained only 10--18\% of the residual variance. Wakkanai's first-bloom peak moved from the unresolved 30-year search boundary to about 6.7 years when a different detrending method was used. The period scan did not account for serial dependence or for the fact that many periods were searched, so these peaks should be treated as exploratory. The recurrence checks also did not find consistent closure: the median endpoint/path-length ratios were 0.418 for spline paths and 0.328 for kernel paths, with similar returns appearing only for some station-stage combinations.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\textwidth]{images/kyoto_trend_period_screen.png}\hfill
+  \includegraphics[width=0.48\textwidth]{images/wakkanai_trend_period_screen.png}\\[0.4em]
+  \includegraphics[width=0.48\textwidth]{images/kagoshima_trend_period_screen.png}\hfill
+  \includegraphics[width=0.48\textwidth]{images/osaka_trend_period_screen.png}
+  \caption{Exploratory period scans after alternative trend removal; peaks are modest and sensitive to the detrending method.}
+  \label{fig:period-screen}
+\end{figure}
+
+Across 20 stations (40 station-stage series), no climate-adjusted recurrence scan remained significant after Holm correction. Detrended bloom-date anomalies and February--March temperature anomalies were associated (median $r=-0.538$ across eight station-stage pairs). This is consistent with earlier bloom in warmer years, but does not show that the climate itself has a recurring cycle.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\textwidth]{images/kyoto_recurrence.png}\hfill
+  \includegraphics[width=0.48\textwidth]{images/wakkanai_recurrence.png}\\[0.4em]
+  \includegraphics[width=0.48\textwidth]{images/kagoshima_recurrence.png}\hfill
+  \includegraphics[width=0.48\textwidth]{images/osaka_recurrence.png}
+  \caption{Representative recurrence and temperature-state paths. Apparent returns vary across stations and representations.}
+  \label{fig:recurrence-audit}
+\end{figure}
+
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.86\textwidth]{images/climate_adjusted_recurrence_summary.png}
+%   \caption{No climate-adjusted recurrence result survived Holm correction across 40 station-stage tests.}
+%   \label{fig:climate-adjusted-recurrence}
+% \end{figure}
+
+\subsection{Held-out prediction and dynamical interpretation}
+
+Models trained using data up to 1990 were tested on later years across four stations and two bloom stages. Candidate periods were chosen using the training data only. The autoregressive model made one-step predictions using the previous observed bloom date.
+
+\begin{table}[H]
+  \centering
+  \caption{Median held-out RMSE across four stations and two bloom stages.}
+  \label{tab:cycle-model-holdout}
+  \begin{tabular}{lr}
+    \toprule
+    Model & Median test RMSE (days) \\
+    \midrule
+    Temperature only & 4.195 \\
+    Trend only & 6.098 \\
+    Trend plus temperature & 4.502 \\
+    Trend, temperature and selected period & 4.823 \\
+    AR(1), trend and temperature & 4.446 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The periodic model performed better than temperature alone in only one of the eight tests. The autoregressive model did so in four tests, but its median error was higher. Overall, the open paths, their sensitivity to smoothing, the weak candidate periods, and the held-out results do not show that adding periodic terms improves prediction. The long Kyoto record is kept separate and is not combined with the modern station data.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\textwidth]{images/kyoto_heldout_predictions.png}\hfill
+  \includegraphics[width=0.48\textwidth]{images/wakkanai_heldout_predictions.png}\\[0.4em]
+  \includegraphics[width=0.48\textwidth]{images/kagoshima_heldout_predictions.png}\hfill
+  \includegraphics[width=0.48\textwidth]{images/osaka_heldout_predictions.png}
+  \caption{Held-out model predictions for the four stations. The periodic model rarely improves on temperature alone.}
+  \label{fig:recurrence-model-holdout}
+\end{figure}
+
+\section{Physical-response model tests}
+
+A fixed 400 degree-day threshold above $0^\circ$C, starting from February~1, was used as a simple thermal baseline. It does not include chilling effects or differences between stations and species, and its performance was weak.
+
+The autonomous restoring-force model was
+\begin{equation}
+  \frac{dD}{dt}=-kD+c,
+  \label{eq:restoring}
+\end{equation}
+where $D$ is bloom day-of-year. Across four stations, the fits had $R^2<0.003$, the relaxation intervals included zero, and the equilibrium estimates were poorly constrained. The model does not explain the observed year-to-year variation. Noisy derivative estimates also make the phase-space analysis less reliable.
+
+A temperature-forced moving-equilibrium model was also tested:
+\begin{equation}
+  D_{s,t}=a_s+\phi_sD_{s,t-1}+\beta_sT_{s,t}+\gamma_st+e_{s,t},
+  \label{eq:moving}
+\end{equation}
+Here $\phi_s$ represents statistical persistence, not necessarily biological relaxation. On matched JMA holdouts, its median RMSE was 4.32 days compared with 4.05 days for the station-specific baseline. It improved the RMSE at 9 of 19 stations, and all relaxation intervals included zero. Overall, it did not give a consistent improvement in prediction.
+
+\section{Synthesis and interpretation}
+
+Overall, the results show earlier full bloom in both the historical Kyoto record and the modern station network. Kyoto bloom timing is also associated with March temperature, while the response of bloom duration differs across geographic regions. The Kyoto temperature model is still the clearest predictive result. The physical and dynamical models did not give a reliable improvement on held-out data. Overall, these analyses do not establish either a limit cycle or a tipping point.
+
+\section{Expanded analysis of loop-like phase paths}
+
+A climate-adjusted recurrence scan across 20 stations found no significant result after correcting for the 40 station-stage tests. Daily-temperature models for eight stations performed better in chronological holdout tests than station-specific February--March regressions, with median RMSE values of 2.48 and 3.59 days, respectively, across 23 station-window tests. A simple daily-mean chilling proxy did not improve on forcing alone: it performed better in five windows, worse in five, and tied in 13. Also, this proxy is not a direct measure of chill hours.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.86\textwidth]{images/jma_chill_forcing_candidates.png}
+  \caption{Exploratory daily-temperature candidates.}
+  \label{fig:chill-forcing-candidates}
+\end{figure}
+
+The better chronological performance did not transfer to unseen stations. Leave-one-station-out RMSE was 9.08 days for both forcing models, compared with 7.14 days for the pooled temperature-plus-latitude model. Most fits did not select a chilling requirement. The small sample size, incomplete species information, and simple temperature proxies make the physiological interpretation uncertain. More detailed temperature measures are used in published cherry models.
+
+Overall, these experiments do not provide robust evidence for a limit cycle.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.86\textwidth]{images/jma_chill_forcing_validation.png}
+  \caption{Chronological thermal-model gains did not transfer to held-out stations. The daily-mean chilling proxy also did not consistently improve on forcing alone.}
+  \label{fig:chill-forcing-validation}
+\end{figure}
+
+\end{document}

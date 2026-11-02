@@ -1,0 +1,102 @@
+validation,split,heldout_station,species_group,model,n_train,n_test,train_start_year,train_end_year,test_start_year,test_end_year,train_rmse_days,test_rmse_days,test_mae_days,censored_after_may_n,chill_threshold_days,forcing_base_c,forcing_threshold_degree_days
+chronological,train_through_1980,Kagoshima,Yoshino group (assumed where unstated),Feb-Mar temperature only,28,14,1953,1980,1981,1994,3.2603665255428322,3.7407343521732925,2.818497114125027,0,,,
+chronological,train_through_1980,Kagoshima,Yoshino group (assumed where unstated),Forcing only,28,14,1953,1980,1981,1994,4.716990566028302,5.035587637718447,4.214285714285714,0,,0.0,550.0
+chronological,train_through_1980,Kagoshima,Yoshino group (assumed where unstated),Sequential chill + forcing,28,14,1953,1980,1981,1994,4.698023900687242,8.013381665332416,5.785714285714286,0,15.0,0.0,550.0
+chronological,train_through_1990,Kagoshima,Yoshino group (assumed where unstated),Feb-Mar temperature only,38,15,1953,1990,1991,2005,3.4842106763164638,3.796213066031758,3.359594202677577,0,,,
+chronological,train_through_1990,Kagoshima,Yoshino group (assumed where unstated),Forcing only,38,15,1953,1990,1991,2005,4.994734069102441,5.08592829940284,4.266666666666667,0,,0.0,550.0
+chronological,train_through_1990,Kagoshima,Yoshino group (assumed where unstated),Sequential chill + forcing,38,15,1953,1990,1991,2005,4.941766144970738,4.892170615721955,3.933333333333333,0,10.0,0.0,550.0
+chronological,train_through_2005,Kagoshima,Yoshino group (assumed where unstated),Feb-Mar temperature only,53,19,1953,2005,2006,2024,3.492831368513677,5.5568745230700864,4.658956932747582,0,,,
+chronological,train_through_2005,Kagoshima,Yoshino group (assumed where unstated),Forcing only,53,19,1953,2005,2006,2024,5.020711819036353,6.805570473787205,5.684210526315789,0,,0.0,550.0
+chronological,train_through_2005,Kagoshima,Yoshino group (assumed where unstated),Sequential chill + forcing,53,19,1953,2005,2006,2024,4.927780318553632,25.929052999939742,13.789473684210526,3,10.0,0.0,550.0
+chronological,train_through_1980,Fukuoka,Yoshino group (assumed where unstated),Feb-Mar temperature only,28,14,1953,1980,1981,1994,2.9401760336349896,4.07242739516312,3.474408319522841,0,,,
+chronological,train_through_1980,Fukuoka,Yoshino group (assumed where unstated),Forcing only,28,14,1953,1980,1981,1994,3.278719262151,3.3166247903554,2.7142857142857144,0,,0.0,450.0
+chronological,train_through_1980,Fukuoka,Yoshino group (assumed where unstated),Sequential chill + forcing,28,14,1953,1980,1981,1994,3.278719262151,3.3166247903554,2.7142857142857144,0,0.0,0.0,450.0
+chronological,train_through_1990,Fukuoka,Yoshino group (assumed where unstated),Feb-Mar temperature only,38,15,1953,1990,1991,2005,3.318540399349568,2.5952062987210938,2.1581775708995963,0,,,
+chronological,train_through_1990,Fukuoka,Yoshino group (assumed where unstated),Forcing only,38,15,1953,1990,1991,2005,3.45268774023643,2.3664319132398464,1.7333333333333334,0,,0.0,450.0
+chronological,train_through_1990,Fukuoka,Yoshino group (assumed where unstated),Sequential chill + forcing,38,15,1953,1990,1991,2005,3.45268774023643,2.3664319132398464,1.7333333333333334,0,0.0,0.0,450.0
+chronological,train_through_2005,Fukuoka,Yoshino group (assumed where unstated),Feb-Mar temperature only,53,19,1953,2005,2006,2024,3.0604109046098147,4.265528992524601,3.496820617638779,0,,,
+chronological,train_through_2005,Fukuoka,Yoshino group (assumed where unstated),Forcing only,53,19,1953,2005,2006,2024,3.1830921242870294,4.4956118955921305,3.8947368421052633,0,,0.0,450.0
+chronological,train_through_2005,Fukuoka,Yoshino group (assumed where unstated),Sequential chill + forcing,53,19,1953,2005,2006,2024,3.1830921242870294,4.4956118955921305,3.8947368421052633,0,0.0,0.0,450.0
+chronological,train_through_1980,Kyoto,Yoshino group (assumed where unstated),Feb-Mar temperature only,28,14,1953,1980,1981,1994,2.455922869302406,3.1811173145997476,2.510171268122424,0,,,
+chronological,train_through_1980,Kyoto,Yoshino group (assumed where unstated),Forcing only,28,14,1953,1980,1981,1994,3.0879951887453267,3.082207001484488,2.5,0,,0.0,375.0
+chronological,train_through_1980,Kyoto,Yoshino group (assumed where unstated),Sequential chill + forcing,28,14,1953,1980,1981,1994,2.982089392164015,3.058944729337694,2.5,0,40.0,0.0,375.0
+chronological,train_through_1990,Kyoto,Yoshino group (assumed where unstated),Feb-Mar temperature only,38,15,1953,1990,1991,2005,2.7427069927793184,2.871202811112979,2.2333631461757526,0,,,
+chronological,train_through_1990,Kyoto,Yoshino group (assumed where unstated),Forcing only,38,15,1953,1990,1991,2005,3.20772094861921,2.265686062395524,1.8,0,,0.0,375.0
+chronological,train_through_1990,Kyoto,Yoshino group (assumed where unstated),Sequential chill + forcing,38,15,1953,1990,1991,2005,3.133016034699505,2.2949219304078006,1.9333333333333333,0,40.0,0.0,375.0
+chronological,train_through_2005,Kyoto,Yoshino group (assumed where unstated),Feb-Mar temperature only,53,19,1953,2005,2006,2024,2.7037108716912486,3.592697864248761,2.936842436505305,0,,,
+chronological,train_through_2005,Kyoto,Yoshino group (assumed where unstated),Forcing only,53,19,1953,2005,2006,2024,2.9715633392618916,3.069373328804912,2.473684210526316,0,,0.0,375.0
+chronological,train_through_2005,Kyoto,Yoshino group (assumed where unstated),Sequential chill + forcing,53,19,1953,2005,2006,2024,2.9203256473880534,16.540222107590363,6.0,1,40.0,0.0,375.0
+chronological,train_through_1980,Nagano,Yoshino group (assumed where unstated),Feb-Mar temperature only,28,14,1953,1980,1981,1994,2.8470099485595255,2.3214161383490515,1.9064676040695292,0,,,
+chronological,train_through_1980,Nagano,Yoshino group (assumed where unstated),Forcing only,28,14,1953,1980,1981,1994,2.275647474581999,2.449489742783178,1.5714285714285714,0,,0.0,250.0
+chronological,train_through_1980,Nagano,Yoshino group (assumed where unstated),Sequential chill + forcing,28,14,1953,1980,1981,1994,2.1297216451250818,2.390457218668787,1.4285714285714286,0,40.0,0.0,250.0
+chronological,train_through_1990,Nagano,Yoshino group (assumed where unstated),Feb-Mar temperature only,38,15,1953,1990,1991,2005,2.6441579919316123,3.1840457017997217,2.3637783816719375,0,,,
+chronological,train_through_1990,Nagano,Yoshino group (assumed where unstated),Forcing only,38,15,1953,1990,1991,2005,2.438722702779599,1.1832159566199232,1.0,0,,0.0,250.0
+chronological,train_through_1990,Nagano,Yoshino group (assumed where unstated),Sequential chill + forcing,38,15,1953,1990,1991,2005,2.3169853371636986,1.2649110640673518,1.0666666666666667,0,40.0,0.0,250.0
+chronological,train_through_2005,Nagano,Yoshino group (assumed where unstated),Feb-Mar temperature only,53,19,1953,2005,2006,2024,2.7918460867590573,3.234422503278857,2.6874221620775374,0,,,
+chronological,train_through_2005,Nagano,Yoshino group (assumed where unstated),Forcing only,53,19,1953,2005,2006,2024,2.1587907166954756,2.2826577307580465,1.736842105263158,0,,0.0,250.0
+chronological,train_through_2005,Nagano,Yoshino group (assumed where unstated),Sequential chill + forcing,53,19,1953,2005,2006,2024,2.074099031496045,2.0261449005179113,1.4736842105263157,0,40.0,0.0,250.0
+chronological,train_through_1980,Yamagata,Yoshino group (assumed where unstated),Feb-Mar temperature only,28,14,1953,1980,1981,1994,2.409269731436462,2.305863219475602,1.8534576856655451,0,,,
+chronological,train_through_1980,Yamagata,Yoshino group (assumed where unstated),Forcing only,28,14,1953,1980,1981,1994,2.017778127403648,2.4784787961282104,1.5714285714285714,0,,0.0,250.0
+chronological,train_through_1980,Yamagata,Yoshino group (assumed where unstated),Sequential chill + forcing,28,14,1953,1980,1981,1994,2.017778127403648,2.4784787961282104,1.5714285714285714,0,0.0,0.0,250.0
+chronological,train_through_1990,Yamagata,Yoshino group (assumed where unstated),Feb-Mar temperature only,38,15,1953,1990,1991,2005,2.3387865876811187,3.4081627808188326,2.466492611737443,0,,,
+chronological,train_through_1990,Yamagata,Yoshino group (assumed where unstated),Forcing only,38,15,1953,1990,1991,2005,2.218344570074484,1.9493588689617927,1.5333333333333334,0,,0.0,250.0
+chronological,train_through_1990,Yamagata,Yoshino group (assumed where unstated),Sequential chill + forcing,38,15,1953,1990,1991,2005,2.218344570074484,1.9493588689617927,1.5333333333333334,0,0.0,0.0,250.0
+chronological,train_through_2005,Yamagata,Yoshino group (assumed where unstated),Feb-Mar temperature only,53,19,1953,2005,2006,2024,2.682268818177877,3.4631368795657527,2.8126802848806336,0,,,
+chronological,train_through_2005,Yamagata,Yoshino group (assumed where unstated),Forcing only,53,19,1953,2005,2006,2024,2.1456406001252075,3.0262013708347473,2.4210526315789473,0,,0.0,250.0
+chronological,train_through_2005,Yamagata,Yoshino group (assumed where unstated),Sequential chill + forcing,53,19,1953,2005,2006,2024,2.1456406001252075,3.0262013708347473,2.4210526315789473,0,0.0,0.0,250.0
+chronological,train_through_1980,Aomori,Yoshino group (assumed where unstated),Feb-Mar temperature only,25,14,1956,1980,1981,1994,2.7554743529878998,3.101866268334922,2.3723196120742784,0,,,
+chronological,train_through_1980,Aomori,Yoshino group (assumed where unstated),Forcing only,25,14,1956,1980,1981,1994,1.969771560359221,2.1213203435596424,1.6428571428571428,0,,0.0,275.0
+chronological,train_through_1980,Aomori,Yoshino group (assumed where unstated),Sequential chill + forcing,25,14,1956,1980,1981,1994,1.969771560359221,2.1213203435596424,1.6428571428571428,0,0.0,0.0,275.0
+chronological,train_through_1990,Aomori,Yoshino group (assumed where unstated),Feb-Mar temperature only,35,15,1956,1990,1991,2005,2.893151017428563,2.9746172157033115,2.5525719127037965,0,,,
+chronological,train_through_1990,Aomori,Yoshino group (assumed where unstated),Forcing only,35,15,1956,1990,1991,2005,2.0632844828435215,1.8618986725025255,1.6,0,,0.0,275.0
+chronological,train_through_1990,Aomori,Yoshino group (assumed where unstated),Sequential chill + forcing,35,15,1956,1990,1991,2005,2.0632844828435215,1.8618986725025255,1.6,0,0.0,0.0,275.0
+chronological,train_through_2005,Aomori,Yoshino group (assumed where unstated),Feb-Mar temperature only,50,19,1956,2005,2006,2024,2.916065047799125,3.851386011047474,3.3439919084753096,0,,,
+chronological,train_through_2005,Aomori,Yoshino group (assumed where unstated),Forcing only,50,19,1956,2005,2006,2024,2.004993765576342,2.5546654946340204,1.7894736842105263,0,,0.0,275.0
+chronological,train_through_2005,Aomori,Yoshino group (assumed where unstated),Sequential chill + forcing,50,19,1956,2005,2006,2024,2.004993765576342,2.5546654946340204,1.7894736842105263,0,0.0,0.0,275.0
+chronological,train_through_1980,Asahikawa,Sargent,Feb-Mar temperature only,28,14,1953,1980,1981,1994,3.6197605163151465,5.712417791201582,4.539302532932447,0,,,
+chronological,train_through_1980,Asahikawa,Sargent,Forcing only,28,14,1953,1980,1981,1994,2.951996902824546,2.2834810518779687,1.7857142857142858,0,,0.0,250.0
+chronological,train_through_1980,Asahikawa,Sargent,Sequential chill + forcing,28,14,1953,1980,1981,1994,2.951996902824546,2.2834810518779687,1.7857142857142858,0,0.0,0.0,250.0
+chronological,train_through_1990,Asahikawa,Sargent,Feb-Mar temperature only,38,15,1953,1990,1991,2005,4.2641030936638185,5.9430299616333535,4.362151961627762,0,,,
+chronological,train_through_1990,Asahikawa,Sargent,Forcing only,38,15,1953,1990,1991,2005,2.842348917430978,2.9776948578836393,2.3333333333333335,0,,0.0,250.0
+chronological,train_through_1990,Asahikawa,Sargent,Sequential chill + forcing,38,15,1953,1990,1991,2005,2.842348917430978,2.9776948578836393,2.3333333333333335,0,0.0,0.0,250.0
+chronological,train_through_2005,Asahikawa,Sargent,Feb-Mar temperature only,53,19,1953,2005,2006,2024,4.724436185501545,6.30196226224976,5.332862369279948,0,,,
+chronological,train_through_2005,Asahikawa,Sargent,Forcing only,53,19,1953,2005,2006,2024,2.7643280257527802,1.8918106058538346,1.368421052631579,0,,0.0,225.0
+chronological,train_through_2005,Asahikawa,Sargent,Sequential chill + forcing,53,19,1953,2005,2006,2024,2.6670597194607044,1.8353258709644942,1.368421052631579,0,20.0,0.0,225.0
+chronological,train_through_1990,Wakkanai,Sargent,Feb-Mar temperature only,31,15,1953,1990,1991,2005,4.746469197556666,4.6566300140796955,3.8130537622832565,0,,,
+chronological,train_through_1990,Wakkanai,Sargent,Forcing only,31,15,1953,1990,1991,2005,2.032002032003048,1.9148542155126762,1.5333333333333334,0,,0.0,275.0
+chronological,train_through_1990,Wakkanai,Sargent,Sequential chill + forcing,31,15,1953,1990,1991,2005,2.032002032003048,1.9148542155126762,1.5333333333333334,0,0.0,0.0,275.0
+chronological,train_through_2005,Wakkanai,Sargent,Feb-Mar temperature only,46,19,1953,2005,2006,2024,4.694037552769827,5.869966810389508,4.909968943544149,0,,,
+chronological,train_through_2005,Wakkanai,Sargent,Forcing only,46,19,1953,2005,2006,2024,1.9945578130415818,2.615741818902985,2.0,0,,0.0,275.0
+chronological,train_through_2005,Wakkanai,Sargent,Sequential chill + forcing,46,19,1953,2005,2006,2024,1.9945578130415818,2.615741818902985,2.0,0,0.0,0.0,275.0
+leave_one_station_out,LOSO,Kagoshima,Yoshino group (assumed where unstated),Pooled Feb-Mar temperature only,357,72,1953,2024,1953,2024,4.083677123813721,11.37218758004525,10.246897964488515,0,,,
+leave_one_station_out,LOSO,Kagoshima,Yoshino group (assumed where unstated),Pooled Feb-Mar temperature + latitude,357,72,1953,2024,1953,2024,3.8558682410344614,12.156281595420053,11.263853640777775,0,,,
+leave_one_station_out,LOSO,Kagoshima,Yoshino group (assumed where unstated),Forcing only,357,72,1953,2024,1953,2024,7.528656737354119,20.022296599319247,19.131944444444443,0,,0.0,325.0
+leave_one_station_out,LOSO,Kagoshima,Yoshino group (assumed where unstated),Sequential chill + forcing,357,72,1953,2024,1953,2024,7.5077924038102894,20.947354646032675,19.541666666666668,1,5.0,0.0,325.0
+leave_one_station_out,LOSO,Fukuoka,Yoshino group (assumed where unstated),Pooled Feb-Mar temperature only,357,72,1953,2024,1953,2024,5.237075428793591,4.843298643724695,3.9103027659833933,0,,,
+leave_one_station_out,LOSO,Fukuoka,Yoshino group (assumed where unstated),Pooled Feb-Mar temperature + latitude,357,72,1953,2024,1953,2024,5.13178080835625,5.192119541192102,4.165793080476277,0,,,
+leave_one_station_out,LOSO,Fukuoka,Yoshino group (assumed where unstated),Forcing only,357,72,1953,2024,1953,2024,10.42513661250325,9.008483655853396,8.180555555555555,0,,0.0,350.0
+leave_one_station_out,LOSO,Fukuoka,Yoshino group (assumed where unstated),Sequential chill + forcing,357,72,1953,2024,1953,2024,10.42513661250325,9.008483655853396,8.180555555555555,0,0.0,0.0,350.0
+leave_one_station_out,LOSO,Kyoto,Yoshino group (assumed where unstated),Pooled Feb-Mar temperature only,357,72,1953,2024,1953,2024,5.11146660054202,5.532838047498541,4.621637772098836,0,,,
+leave_one_station_out,LOSO,Kyoto,Yoshino group (assumed where unstated),Pooled Feb-Mar temperature + latitude,357,72,1953,2024,1953,2024,4.993472905903118,5.8876888047236395,4.846834066602984,0,,,
+leave_one_station_out,LOSO,Kyoto,Yoshino group (assumed where unstated),Forcing only,357,72,1953,2024,1953,2024,11.019590398423148,4.236088342379611,3.3333333333333335,0,,0.0,350.0
+leave_one_station_out,LOSO,Kyoto,Yoshino group (assumed where unstated),Sequential chill + forcing,357,72,1953,2024,1953,2024,11.019590398423148,4.236088342379611,3.3333333333333335,0,0.0,0.0,350.0
+leave_one_station_out,LOSO,Nagano,Yoshino group (assumed where unstated),Pooled Feb-Mar temperature only,357,72,1953,2024,1953,2024,5.174113329964809,5.2665324717418,4.50281816166227,0,,,
+leave_one_station_out,LOSO,Nagano,Yoshino group (assumed where unstated),Pooled Feb-Mar temperature + latitude,357,72,1953,2024,1953,2024,5.17323172017003,5.152600049058359,4.37604523814834,0,,,
+leave_one_station_out,LOSO,Nagano,Yoshino group (assumed where unstated),Forcing only,357,72,1953,2024,1953,2024,10.08909886790622,10.721862400410357,10.51388888888889,0,,0.0,375.0
+leave_one_station_out,LOSO,Nagano,Yoshino group (assumed where unstated),Sequential chill + forcing,357,72,1953,2024,1953,2024,10.08909886790622,10.721862400410357,10.51388888888889,0,0.0,0.0,375.0
+leave_one_station_out,LOSO,Yamagata,Yoshino group (assumed where unstated),Pooled Feb-Mar temperature only,357,72,1953,2024,1953,2024,5.393198750355627,3.5173386932902306,2.811971275933127,0,,,
+leave_one_station_out,LOSO,Yamagata,Yoshino group (assumed where unstated),Pooled Feb-Mar temperature + latitude,357,72,1953,2024,1953,2024,5.305637248224185,3.777901069238397,2.945678856801614,0,,,
+leave_one_station_out,LOSO,Yamagata,Yoshino group (assumed where unstated),Forcing only,357,72,1953,2024,1953,2024,10.086183244269103,10.735455276791944,10.555555555555555,0,,0.0,375.0
+leave_one_station_out,LOSO,Yamagata,Yoshino group (assumed where unstated),Sequential chill + forcing,357,72,1953,2024,1953,2024,10.086183244269103,10.735455276791944,10.555555555555555,0,0.0,0.0,375.0
+leave_one_station_out,LOSO,Aomori,Yoshino group (assumed where unstated),Pooled Feb-Mar temperature only,360,69,1953,2024,1956,2024,4.535054244157996,9.021009218568159,8.22482985738173,0,,,
+leave_one_station_out,LOSO,Aomori,Yoshino group (assumed where unstated),Pooled Feb-Mar temperature + latitude,360,69,1953,2024,1956,2024,4.2709509752744355,13.164886916498757,12.725910187957307,0,,,
+leave_one_station_out,LOSO,Aomori,Yoshino group (assumed where unstated),Forcing only,360,69,1953,2024,1956,2024,10.386690201085875,9.150908721803678,8.927536231884059,0,,0.0,375.0
+leave_one_station_out,LOSO,Aomori,Yoshino group (assumed where unstated),Sequential chill + forcing,360,69,1953,2024,1956,2024,10.386690201085875,9.150908721803678,8.927536231884059,0,0.0,0.0,375.0
+leave_one_station_out,LOSO,Asahikawa,Sargent,Pooled Feb-Mar temperature only,65,72,1953,2024,1953,2024,4.9994038198438595,13.2329899513814,12.186426445489966,0,,,
+leave_one_station_out,LOSO,Asahikawa,Sargent,Pooled Feb-Mar temperature + latitude,65,72,1953,2024,1953,2024,4.999403819843862,9.168481311412009,7.755331718958413,0,,,
+leave_one_station_out,LOSO,Asahikawa,Sargent,Forcing only,65,72,1953,2024,1953,2024,2.1943984632205282,4.561310727801336,4.083333333333333,0,,0.0,275.0
+leave_one_station_out,LOSO,Asahikawa,Sargent,Sequential chill + forcing,65,72,1953,2024,1953,2024,2.1943984632205282,4.561310727801336,4.083333333333333,0,0.0,0.0,275.0
+leave_one_station_out,LOSO,Wakkanai,Sargent,Pooled Feb-Mar temperature only,72,65,1953,2024,1953,2024,5.063519224808588,12.228604797536876,11.147053440861118,0,,,
+leave_one_station_out,LOSO,Wakkanai,Sargent,Pooled Feb-Mar temperature + latitude,72,65,1953,2024,1953,2024,5.06351922480859,8.399628702623575,7.1981596182070025,0,,,
+leave_one_station_out,LOSO,Wakkanai,Sargent,Forcing only,72,65,1953,2024,1953,2024,2.5630927498716165,5.765947783855994,5.184615384615385,0,,0.0,225.0
+leave_one_station_out,LOSO,Wakkanai,Sargent,Sequential chill + forcing,72,65,1953,2024,1953,2024,2.4748737341529163,5.673148630576796,5.076923076923077,0,20.0,0.0,225.0

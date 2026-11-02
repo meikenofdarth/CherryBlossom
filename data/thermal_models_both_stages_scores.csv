@@ -1,0 +1,187 @@
+validation,split,heldout_station,species_group,bloom_stage,model,n_train,n_test,test_start_year,test_end_year,test_rmse_days,censored_after_may_n,chill_threshold_days,forcing_base_c,forcing_threshold_degree_days
+chronological,through_1980,Kagoshima,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,28,14,1981,1994,3.7407343521732925,0,,,
+chronological,through_1980,Kagoshima,Yoshino group (assumed where unstated),First bloom,Forcing only,28,14,1981,1994,5.035587637718447,0,,0.0,550.0
+chronological,through_1980,Kagoshima,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,28,14,1981,1994,8.013381665332416,0,15.0,0.0,550.0
+chronological,through_1990,Kagoshima,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,38,15,1991,2005,3.796213066031758,0,,,
+chronological,through_1990,Kagoshima,Yoshino group (assumed where unstated),First bloom,Forcing only,38,15,1991,2005,5.08592829940284,0,,0.0,550.0
+chronological,through_1990,Kagoshima,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,38,15,1991,2005,4.892170615721955,0,10.0,0.0,550.0
+chronological,through_2005,Kagoshima,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,53,19,2006,2024,5.5568745230700864,0,,,
+chronological,through_2005,Kagoshima,Yoshino group (assumed where unstated),First bloom,Forcing only,53,19,2006,2024,6.805570473787205,0,,0.0,550.0
+chronological,through_2005,Kagoshima,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,53,19,2006,2024,25.929052999939742,3,10.0,0.0,550.0
+chronological,through_1980,Kagoshima,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,28,14,1981,1994,4.059031330764637,0,,,
+chronological,through_1980,Kagoshima,Yoshino group (assumed where unstated),Full bloom,Forcing only,28,14,1981,1994,6.08863109175031,0,,0.0,625.0
+chronological,through_1980,Kagoshima,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,28,14,1981,1994,6.771790225423618,0,15.0,0.0,625.0
+chronological,through_1990,Kagoshima,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,38,15,1991,2005,4.8215282415169884,0,,,
+chronological,through_1990,Kagoshima,Yoshino group (assumed where unstated),Full bloom,Forcing only,38,15,1991,2005,7.928850273946827,0,,0.0,625.0
+chronological,through_1990,Kagoshima,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,38,15,1991,2005,7.425182377109221,0,10.0,0.0,625.0
+chronological,through_2005,Kagoshima,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,53,19,2006,2024,6.614757640538303,0,,,
+chronological,through_2005,Kagoshima,Yoshino group (assumed where unstated),Full bloom,Forcing only,53,19,2006,2024,10.77765720074832,0,,0.0,650.0
+chronological,through_2005,Kagoshima,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,53,19,2006,2024,21.854783891573224,3,10.0,0.0,650.0
+chronological,through_1980,Fukuoka,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,28,14,1981,1994,4.07242739516312,0,,,
+chronological,through_1980,Fukuoka,Yoshino group (assumed where unstated),First bloom,Forcing only,28,14,1981,1994,3.3166247903554,0,,0.0,450.0
+chronological,through_1980,Fukuoka,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,28,14,1981,1994,3.3166247903554,0,0.0,0.0,450.0
+chronological,through_1990,Fukuoka,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,38,15,1991,2005,2.5952062987210938,0,,,
+chronological,through_1990,Fukuoka,Yoshino group (assumed where unstated),First bloom,Forcing only,38,15,1991,2005,2.3664319132398464,0,,0.0,450.0
+chronological,through_1990,Fukuoka,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,38,15,1991,2005,2.3664319132398464,0,0.0,0.0,450.0
+chronological,through_2005,Fukuoka,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,53,19,2006,2024,4.265528992524601,0,,,
+chronological,through_2005,Fukuoka,Yoshino group (assumed where unstated),First bloom,Forcing only,53,19,2006,2024,4.4956118955921305,0,,0.0,450.0
+chronological,through_2005,Fukuoka,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,53,19,2006,2024,4.4956118955921305,0,0.0,0.0,450.0
+chronological,through_1980,Fukuoka,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,27,14,1981,1994,3.733344734832301,0,,,
+chronological,through_1980,Fukuoka,Yoshino group (assumed where unstated),Full bloom,Forcing only,27,14,1981,1994,3.615443067098218,0,,0.0,525.0
+chronological,through_1980,Fukuoka,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,27,14,1981,1994,4.035556254807296,0,20.0,0.0,525.0
+chronological,through_1990,Fukuoka,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,37,15,1991,2005,3.0868900220885807,0,,,
+chronological,through_1990,Fukuoka,Yoshino group (assumed where unstated),Full bloom,Forcing only,37,15,1991,2005,3.669695718539436,0,,0.0,525.0
+chronological,through_1990,Fukuoka,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,37,15,1991,2005,3.669695718539436,0,0.0,0.0,525.0
+chronological,through_2005,Fukuoka,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,52,19,2006,2024,4.051134435504841,0,,,
+chronological,through_2005,Fukuoka,Yoshino group (assumed where unstated),Full bloom,Forcing only,52,19,2006,2024,4.735087394291572,0,,0.0,525.0
+chronological,through_2005,Fukuoka,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,52,19,2006,2024,4.735087394291572,0,0.0,0.0,525.0
+chronological,through_1980,Kyoto,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,28,14,1981,1994,3.1811173145997476,0,,,
+chronological,through_1980,Kyoto,Yoshino group (assumed where unstated),First bloom,Forcing only,28,14,1981,1994,3.082207001484488,0,,0.0,375.0
+chronological,through_1980,Kyoto,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,28,14,1981,1994,3.058944729337694,0,40.0,0.0,375.0
+chronological,through_1990,Kyoto,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,38,15,1991,2005,2.871202811112979,0,,,
+chronological,through_1990,Kyoto,Yoshino group (assumed where unstated),First bloom,Forcing only,38,15,1991,2005,2.265686062395524,0,,0.0,375.0
+chronological,through_1990,Kyoto,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,38,15,1991,2005,2.2949219304078006,0,40.0,0.0,375.0
+chronological,through_2005,Kyoto,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,53,19,2006,2024,3.592697864248761,0,,,
+chronological,through_2005,Kyoto,Yoshino group (assumed where unstated),First bloom,Forcing only,53,19,2006,2024,3.069373328804912,0,,0.0,375.0
+chronological,through_2005,Kyoto,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,53,19,2006,2024,16.540222107590363,1,40.0,0.0,375.0
+chronological,through_1980,Kyoto,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,28,14,1981,1994,3.2432460435221606,0,,,
+chronological,through_1980,Kyoto,Yoshino group (assumed where unstated),Full bloom,Forcing only,28,14,1981,1994,3.6839419880650364,0,,5.0,175.0
+chronological,through_1980,Kyoto,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,28,14,1981,1994,5.284748946598261,0,60.0,5.0,175.0
+chronological,through_1990,Kyoto,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,38,15,1991,2005,2.406444852567886,0,,,
+chronological,through_1990,Kyoto,Yoshino group (assumed where unstated),Full bloom,Forcing only,38,15,1991,2005,2.1134489978863145,0,,0.0,450.0
+chronological,through_1990,Kyoto,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,38,15,1991,2005,16.128649457822974,1,60.0,5.0,150.0
+chronological,through_2005,Kyoto,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,53,19,2006,2024,3.423162545324139,0,,,
+chronological,through_2005,Kyoto,Yoshino group (assumed where unstated),Full bloom,Forcing only,53,19,2006,2024,3.8251246969698154,0,,0.0,450.0
+chronological,through_2005,Kyoto,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,53,19,2006,2024,14.787975200355044,1,40.0,0.0,450.0
+chronological,through_1980,Nagano,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,28,14,1981,1994,2.3214161383490515,0,,,
+chronological,through_1980,Nagano,Yoshino group (assumed where unstated),First bloom,Forcing only,28,14,1981,1994,2.449489742783178,0,,0.0,250.0
+chronological,through_1980,Nagano,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,28,14,1981,1994,2.390457218668787,0,40.0,0.0,250.0
+chronological,through_1990,Nagano,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,38,15,1991,2005,3.1840457017997217,0,,,
+chronological,through_1990,Nagano,Yoshino group (assumed where unstated),First bloom,Forcing only,38,15,1991,2005,1.1832159566199232,0,,0.0,250.0
+chronological,through_1990,Nagano,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,38,15,1991,2005,1.2649110640673518,0,40.0,0.0,250.0
+chronological,through_2005,Nagano,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,53,19,2006,2024,3.234422503278857,0,,,
+chronological,through_2005,Nagano,Yoshino group (assumed where unstated),First bloom,Forcing only,53,19,2006,2024,2.2826577307580465,0,,0.0,250.0
+chronological,through_2005,Nagano,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,53,19,2006,2024,2.0261449005179113,0,40.0,0.0,250.0
+chronological,through_1980,Nagano,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,28,14,1981,1994,2.4920199714170668,0,,,
+chronological,through_1980,Nagano,Yoshino group (assumed where unstated),Full bloom,Forcing only,28,14,1981,1994,2.4201534780139164,0,,0.0,325.0
+chronological,through_1980,Nagano,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,28,14,1981,1994,2.4201534780139164,0,0.0,0.0,325.0
+chronological,through_1990,Nagano,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,38,15,1991,2005,3.8098150852809805,0,,,
+chronological,through_1990,Nagano,Yoshino group (assumed where unstated),Full bloom,Forcing only,38,15,1991,2005,2.6457513110645907,0,,0.0,325.0
+chronological,through_1990,Nagano,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,38,15,1991,2005,2.6457513110645907,0,0.0,0.0,325.0
+chronological,through_2005,Nagano,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,53,19,2006,2024,3.599211754831882,0,,,
+chronological,through_2005,Nagano,Yoshino group (assumed where unstated),Full bloom,Forcing only,53,19,2006,2024,2.5546654946340204,0,,0.0,325.0
+chronological,through_2005,Nagano,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,53,19,2006,2024,2.5546654946340204,0,0.0,0.0,325.0
+chronological,through_1980,Yamagata,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,28,14,1981,1994,2.305863219475602,0,,,
+chronological,through_1980,Yamagata,Yoshino group (assumed where unstated),First bloom,Forcing only,28,14,1981,1994,2.4784787961282104,0,,0.0,250.0
+chronological,through_1980,Yamagata,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,28,14,1981,1994,2.4784787961282104,0,0.0,0.0,250.0
+chronological,through_1990,Yamagata,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,38,15,1991,2005,3.4081627808188326,0,,,
+chronological,through_1990,Yamagata,Yoshino group (assumed where unstated),First bloom,Forcing only,38,15,1991,2005,1.9493588689617927,0,,0.0,250.0
+chronological,through_1990,Yamagata,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,38,15,1991,2005,1.9493588689617927,0,0.0,0.0,250.0
+chronological,through_2005,Yamagata,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,53,19,2006,2024,3.4631368795657527,0,,,
+chronological,through_2005,Yamagata,Yoshino group (assumed where unstated),First bloom,Forcing only,53,19,2006,2024,3.0262013708347473,0,,0.0,250.0
+chronological,through_2005,Yamagata,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,53,19,2006,2024,3.0262013708347473,0,0.0,0.0,250.0
+chronological,through_1980,Yamagata,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,28,14,1981,1994,2.9393470730499334,0,,,
+chronological,through_1980,Yamagata,Yoshino group (assumed where unstated),Full bloom,Forcing only,28,14,1981,1994,2.1213203435596424,0,,5.0,100.0
+chronological,through_1980,Yamagata,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,28,14,1981,1994,2.1213203435596424,0,0.0,5.0,100.0
+chronological,through_1990,Yamagata,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,38,15,1991,2005,3.726426751048244,0,,,
+chronological,through_1990,Yamagata,Yoshino group (assumed where unstated),Full bloom,Forcing only,38,15,1991,2005,2.0,0,,5.0,100.0
+chronological,through_1990,Yamagata,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,38,15,1991,2005,2.0,0,0.0,5.0,100.0
+chronological,through_2005,Yamagata,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,53,19,2006,2024,3.8315854485579526,0,,,
+chronological,through_2005,Yamagata,Yoshino group (assumed where unstated),Full bloom,Forcing only,53,19,2006,2024,2.635786110641877,0,,5.0,100.0
+chronological,through_2005,Yamagata,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,53,19,2006,2024,2.635786110641877,0,0.0,5.0,100.0
+chronological,through_1980,Aomori,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,25,14,1981,1994,3.101866268334922,0,,,
+chronological,through_1980,Aomori,Yoshino group (assumed where unstated),First bloom,Forcing only,25,14,1981,1994,2.1213203435596424,0,,0.0,275.0
+chronological,through_1980,Aomori,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,25,14,1981,1994,2.1213203435596424,0,0.0,0.0,275.0
+chronological,through_1990,Aomori,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,35,15,1991,2005,2.9746172157033115,0,,,
+chronological,through_1990,Aomori,Yoshino group (assumed where unstated),First bloom,Forcing only,35,15,1991,2005,1.8618986725025255,0,,0.0,275.0
+chronological,through_1990,Aomori,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,35,15,1991,2005,1.8618986725025255,0,0.0,0.0,275.0
+chronological,through_2005,Aomori,Yoshino group (assumed where unstated),First bloom,Feb-Mar temperature only,50,19,2006,2024,3.851386011047474,0,,,
+chronological,through_2005,Aomori,Yoshino group (assumed where unstated),First bloom,Forcing only,50,19,2006,2024,2.5546654946340204,0,,0.0,275.0
+chronological,through_2005,Aomori,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,50,19,2006,2024,2.5546654946340204,0,0.0,0.0,275.0
+chronological,through_1980,Aomori,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,25,14,1981,1994,3.900446062399854,0,,,
+chronological,through_1980,Aomori,Yoshino group (assumed where unstated),Full bloom,Forcing only,25,14,1981,1994,2.5213375135318272,0,,0.0,325.0
+chronological,through_1980,Aomori,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,25,14,1981,1994,2.5213375135318272,0,0.0,0.0,325.0
+chronological,through_1990,Aomori,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,35,15,1991,2005,3.383793871140837,0,,,
+chronological,through_1990,Aomori,Yoshino group (assumed where unstated),Full bloom,Forcing only,35,15,1991,2005,1.4375905768565218,0,,5.0,100.0
+chronological,through_1990,Aomori,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,35,15,1991,2005,1.390443574307614,0,60.0,5.0,100.0
+chronological,through_2005,Aomori,Yoshino group (assumed where unstated),Full bloom,Feb-Mar temperature only,50,19,2006,2024,4.569896252526502,0,,,
+chronological,through_2005,Aomori,Yoshino group (assumed where unstated),Full bloom,Forcing only,50,19,2006,2024,1.8496087779795347,0,,0.0,325.0
+chronological,through_2005,Aomori,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,50,19,2006,2024,2.1521103473958814,0,60.0,5.0,100.0
+chronological,through_1980,Asahikawa,Sargent,First bloom,Feb-Mar temperature only,28,14,1981,1994,5.712417791201582,0,,,
+chronological,through_1980,Asahikawa,Sargent,First bloom,Forcing only,28,14,1981,1994,2.2834810518779687,0,,0.0,250.0
+chronological,through_1980,Asahikawa,Sargent,First bloom,Sequential chill + forcing,28,14,1981,1994,2.2834810518779687,0,0.0,0.0,250.0
+chronological,through_1990,Asahikawa,Sargent,First bloom,Feb-Mar temperature only,38,15,1991,2005,5.9430299616333535,0,,,
+chronological,through_1990,Asahikawa,Sargent,First bloom,Forcing only,38,15,1991,2005,2.9776948578836393,0,,0.0,250.0
+chronological,through_1990,Asahikawa,Sargent,First bloom,Sequential chill + forcing,38,15,1991,2005,2.9776948578836393,0,0.0,0.0,250.0
+chronological,through_2005,Asahikawa,Sargent,First bloom,Feb-Mar temperature only,53,19,2006,2024,6.30196226224976,0,,,
+chronological,through_2005,Asahikawa,Sargent,First bloom,Forcing only,53,19,2006,2024,1.8918106058538346,0,,0.0,225.0
+chronological,through_2005,Asahikawa,Sargent,First bloom,Sequential chill + forcing,53,19,2006,2024,1.8353258709644942,0,20.0,0.0,225.0
+chronological,through_1980,Asahikawa,Sargent,Full bloom,Feb-Mar temperature only,28,14,1981,1994,6.472861047622103,0,,,
+chronological,through_1980,Asahikawa,Sargent,Full bloom,Forcing only,28,14,1981,1994,3.854496446637726,0,,0.0,300.0
+chronological,through_1980,Asahikawa,Sargent,Full bloom,Sequential chill + forcing,28,14,1981,1994,3.854496446637726,0,0.0,0.0,300.0
+chronological,through_1990,Asahikawa,Sargent,Full bloom,Feb-Mar temperature only,38,15,1991,2005,6.664592350955425,0,,,
+chronological,through_1990,Asahikawa,Sargent,Full bloom,Forcing only,38,15,1991,2005,2.6076809620810595,0,,0.0,275.0
+chronological,through_1990,Asahikawa,Sargent,Full bloom,Sequential chill + forcing,38,15,1991,2005,2.6708300832013507,0,15.0,0.0,275.0
+chronological,through_2005,Asahikawa,Sargent,Full bloom,Feb-Mar temperature only,53,19,2006,2024,7.019087379889579,0,,,
+chronological,through_2005,Asahikawa,Sargent,Full bloom,Forcing only,53,19,2006,2024,3.008759142727674,0,,0.0,275.0
+chronological,through_2005,Asahikawa,Sargent,Full bloom,Sequential chill + forcing,53,19,2006,2024,3.008759142727674,0,0.0,0.0,275.0
+chronological,through_1990,Wakkanai,Sargent,First bloom,Feb-Mar temperature only,31,15,1991,2005,4.6566300140796955,0,,,
+chronological,through_1990,Wakkanai,Sargent,First bloom,Forcing only,31,15,1991,2005,1.9148542155126762,0,,0.0,275.0
+chronological,through_1990,Wakkanai,Sargent,First bloom,Sequential chill + forcing,31,15,1991,2005,1.9148542155126762,0,0.0,0.0,275.0
+chronological,through_2005,Wakkanai,Sargent,First bloom,Feb-Mar temperature only,46,19,2006,2024,5.869966810389508,0,,,
+chronological,through_2005,Wakkanai,Sargent,First bloom,Forcing only,46,19,2006,2024,2.615741818902985,0,,0.0,275.0
+chronological,through_2005,Wakkanai,Sargent,First bloom,Sequential chill + forcing,46,19,2006,2024,2.615741818902985,0,0.0,0.0,275.0
+chronological,through_1990,Wakkanai,Sargent,Full bloom,Feb-Mar temperature only,29,15,1991,2005,5.3925248200460345,0,,,
+chronological,through_1990,Wakkanai,Sargent,Full bloom,Forcing only,29,15,1991,2005,1.632993161855452,0,,0.0,300.0
+chronological,through_1990,Wakkanai,Sargent,Full bloom,Sequential chill + forcing,29,15,1991,2005,2.463060426921489,0,30.0,0.0,300.0
+chronological,through_2005,Wakkanai,Sargent,Full bloom,Feb-Mar temperature only,44,19,2006,2024,6.522861452642453,0,,,
+chronological,through_2005,Wakkanai,Sargent,Full bloom,Forcing only,44,19,2006,2024,3.2036163775859374,0,,0.0,300.0
+chronological,through_2005,Wakkanai,Sargent,Full bloom,Sequential chill + forcing,44,19,2006,2024,3.73461757360143,0,30.0,0.0,300.0
+leave_one_station_out,LOSO,Kagoshima,Yoshino group (assumed where unstated),First bloom,Pooled Feb-Mar temperature only,357,72,1953,2024,11.37218758004525,0,,,
+leave_one_station_out,LOSO,Kagoshima,Yoshino group (assumed where unstated),First bloom,Forcing only,357,72,1953,2024,20.022296599319247,0,,0.0,325.0
+leave_one_station_out,LOSO,Kagoshima,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,357,72,1953,2024,20.947354646032675,1,5.0,0.0,325.0
+leave_one_station_out,LOSO,Kagoshima,Yoshino group (assumed where unstated),Full bloom,Pooled Feb-Mar temperature only,356,72,1953,2024,11.34994117302855,0,,,
+leave_one_station_out,LOSO,Kagoshima,Yoshino group (assumed where unstated),Full bloom,Forcing only,356,72,1953,2024,22.429828849597186,0,,0.0,400.0
+leave_one_station_out,LOSO,Kagoshima,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,356,72,1953,2024,22.402876799395404,1,5.0,0.0,400.0
+leave_one_station_out,LOSO,Fukuoka,Yoshino group (assumed where unstated),First bloom,Pooled Feb-Mar temperature only,357,72,1953,2024,4.843298643724695,0,,,
+leave_one_station_out,LOSO,Fukuoka,Yoshino group (assumed where unstated),First bloom,Forcing only,357,72,1953,2024,9.008483655853396,0,,0.0,350.0
+leave_one_station_out,LOSO,Fukuoka,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,357,72,1953,2024,9.008483655853396,0,0.0,0.0,350.0
+leave_one_station_out,LOSO,Fukuoka,Yoshino group (assumed where unstated),Full bloom,Pooled Feb-Mar temperature only,357,71,1953,2024,4.259245939616029,0,,,
+leave_one_station_out,LOSO,Fukuoka,Yoshino group (assumed where unstated),Full bloom,Forcing only,357,71,1953,2024,10.383491773408918,0,,0.0,425.0
+leave_one_station_out,LOSO,Fukuoka,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,357,71,1953,2024,10.383491773408918,0,0.0,0.0,425.0
+leave_one_station_out,LOSO,Kyoto,Yoshino group (assumed where unstated),First bloom,Pooled Feb-Mar temperature only,357,72,1953,2024,5.532838047498541,0,,,
+leave_one_station_out,LOSO,Kyoto,Yoshino group (assumed where unstated),First bloom,Forcing only,357,72,1953,2024,4.236088342379611,0,,0.0,350.0
+leave_one_station_out,LOSO,Kyoto,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,357,72,1953,2024,4.236088342379611,0,0.0,0.0,350.0
+leave_one_station_out,LOSO,Kyoto,Yoshino group (assumed where unstated),Full bloom,Pooled Feb-Mar temperature only,356,72,1953,2024,5.150009493799714,0,,,
+leave_one_station_out,LOSO,Kyoto,Yoshino group (assumed where unstated),Full bloom,Forcing only,356,72,1953,2024,4.5353549413959255,0,,0.0,425.0
+leave_one_station_out,LOSO,Kyoto,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,356,72,1953,2024,4.5353549413959255,0,5.0,0.0,425.0
+leave_one_station_out,LOSO,Nagano,Yoshino group (assumed where unstated),First bloom,Pooled Feb-Mar temperature only,357,72,1953,2024,5.2665324717418,0,,,
+leave_one_station_out,LOSO,Nagano,Yoshino group (assumed where unstated),First bloom,Forcing only,357,72,1953,2024,10.721862400410357,0,,0.0,375.0
+leave_one_station_out,LOSO,Nagano,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,357,72,1953,2024,10.721862400410357,0,0.0,0.0,375.0
+leave_one_station_out,LOSO,Nagano,Yoshino group (assumed where unstated),Full bloom,Pooled Feb-Mar temperature only,356,72,1953,2024,5.557512020478634,0,,,
+leave_one_station_out,LOSO,Nagano,Yoshino group (assumed where unstated),Full bloom,Forcing only,356,72,1953,2024,11.40175425099138,0,,0.0,450.0
+leave_one_station_out,LOSO,Nagano,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,356,72,1953,2024,11.40175425099138,0,0.0,0.0,450.0
+leave_one_station_out,LOSO,Yamagata,Yoshino group (assumed where unstated),First bloom,Pooled Feb-Mar temperature only,357,72,1953,2024,3.5173386932902306,0,,,
+leave_one_station_out,LOSO,Yamagata,Yoshino group (assumed where unstated),First bloom,Forcing only,357,72,1953,2024,10.735455276791944,0,,0.0,375.0
+leave_one_station_out,LOSO,Yamagata,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,357,72,1953,2024,10.735455276791944,0,0.0,0.0,375.0
+leave_one_station_out,LOSO,Yamagata,Yoshino group (assumed where unstated),Full bloom,Pooled Feb-Mar temperature only,356,72,1953,2024,4.354908369943629,0,,,
+leave_one_station_out,LOSO,Yamagata,Yoshino group (assumed where unstated),Full bloom,Forcing only,356,72,1953,2024,11.909380056633232,0,,0.0,450.0
+leave_one_station_out,LOSO,Yamagata,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,356,72,1953,2024,11.909380056633232,0,0.0,0.0,450.0
+leave_one_station_out,LOSO,Aomori,Yoshino group (assumed where unstated),First bloom,Pooled Feb-Mar temperature only,360,69,1956,2024,9.021009218568159,0,,,
+leave_one_station_out,LOSO,Aomori,Yoshino group (assumed where unstated),First bloom,Forcing only,360,69,1956,2024,9.150908721803678,0,,0.0,375.0
+leave_one_station_out,LOSO,Aomori,Yoshino group (assumed where unstated),First bloom,Sequential chill + forcing,360,69,1956,2024,9.150908721803678,0,0.0,0.0,375.0
+leave_one_station_out,LOSO,Aomori,Yoshino group (assumed where unstated),Full bloom,Pooled Feb-Mar temperature only,359,69,1956,2024,9.885742336274722,0,,,
+leave_one_station_out,LOSO,Aomori,Yoshino group (assumed where unstated),Full bloom,Forcing only,359,69,1956,2024,10.599425743263478,0,,0.0,450.0
+leave_one_station_out,LOSO,Aomori,Yoshino group (assumed where unstated),Full bloom,Sequential chill + forcing,359,69,1956,2024,10.599425743263478,0,0.0,0.0,450.0
+leave_one_station_out,LOSO,Asahikawa,Sargent,First bloom,Pooled Feb-Mar temperature only,65,72,1953,2024,13.2329899513814,0,,,
+leave_one_station_out,LOSO,Asahikawa,Sargent,First bloom,Forcing only,65,72,1953,2024,4.561310727801336,0,,0.0,275.0
+leave_one_station_out,LOSO,Asahikawa,Sargent,First bloom,Sequential chill + forcing,65,72,1953,2024,4.561310727801336,0,0.0,0.0,275.0
+leave_one_station_out,LOSO,Asahikawa,Sargent,Full bloom,Pooled Feb-Mar temperature only,63,72,1953,2024,14.596029508828812,1,,,
+leave_one_station_out,LOSO,Asahikawa,Sargent,Full bloom,Forcing only,63,72,1953,2024,4.245913067618999,0,,0.0,300.0
+leave_one_station_out,LOSO,Asahikawa,Sargent,Full bloom,Sequential chill + forcing,63,72,1953,2024,4.415880433163924,0,20.0,0.0,300.0
+leave_one_station_out,LOSO,Wakkanai,Sargent,First bloom,Pooled Feb-Mar temperature only,72,65,1953,2024,12.228604797536876,0,,,
+leave_one_station_out,LOSO,Wakkanai,Sargent,First bloom,Forcing only,72,65,1953,2024,5.765947783855994,0,,0.0,225.0
+leave_one_station_out,LOSO,Wakkanai,Sargent,First bloom,Sequential chill + forcing,72,65,1953,2024,5.673148630576796,0,20.0,0.0,225.0
+leave_one_station_out,LOSO,Wakkanai,Sargent,Full bloom,Pooled Feb-Mar temperature only,72,63,1953,2024,13.246655159498095,0,,,
+leave_one_station_out,LOSO,Wakkanai,Sargent,Full bloom,Forcing only,72,63,1953,2024,3.927922024247863,0,,0.0,275.0
+leave_one_station_out,LOSO,Wakkanai,Sargent,Full bloom,Sequential chill + forcing,72,63,1953,2024,6.357098269863257,0,20.0,0.0,250.0

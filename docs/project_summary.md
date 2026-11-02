@@ -15,6 +15,8 @@ The concise continuation guide for a new AI session is [next_chat_handoff.md](ne
 
 The expansion plan for the next stage is documented in [research_architecture_plan.md](research_architecture_plan.md). It defines the canonical data layers, validation gates, degree-day and chilling experiments, joint duration model and final deliverables.
 
+The focused five-step follow-up on loop-like phase-space curves is complete. Across the expanded smoothing audit, climate-adjusted recurrence test, and first-bloom thermal-model validations, the current evidence does not establish a limit cycle. The full results and evidence threshold are in the [dynamical analysis report](dynamical_analysis_report_v2.tex) and [research log entries H31--H35](research_log.md).
+
 The supplied nonlinear-dynamics reference paper is summarized in [reference_paper_notes.md](reference_paper_notes.md). It motivates state variables, moving equilibria, relaxation and regime-change tests, but it does not justify claiming a tipping point in our bloom data.
 
 ## What Has Been Done
@@ -140,7 +142,9 @@ With JMA monthly observations, the moving-equilibrium model has median held-out 
 
 A focused audit of Kyoto, Wakkanai, Kagoshima and Osaka compared first and full bloom separately. Across the four stations, smooth phase-space paths did not consistently close: median endpoint-distance/path-length ratios were **0.418** for the `s/n=25` splines and **0.328** for 7-year Gaussian-kernel paths. Candidate periods after three detrending choices explained about **10--18%** of residual variance; no autocorrelation-aware significance test was performed. In matched chronological holdouts, a training-selected periodic term beat the temperature-only baseline at **1 of 8** station/stage pairs. These findings do not establish a limit cycle or periodic climate response.
 
-The reproducible follow-up outputs are [advanced dynamics station audit](../data/advanced_dynamics_station_audit.csv), [smoothing sensitivity](../data/phase_space_smoothing_sensitivity.csv), [period screen](../data/phase_space_oscillation_screen.csv), [recurrence audit](../data/phase_space_recurrence_audit.csv), and [held-out model scores](../data/recurrence_model_holdout_scores.csv). Details and plot placeholders are in the [dynamical report](dynamical_analysis_report_v2.tex); decisions are recorded in [research log H27--H30](research_log.md).
+The next coverage-selected expansion includes **52 stations** with at least 60 shared first/full-bloom years. Across 104 stage series, median endpoint-distance/path-length ratios were **0.562** for the teammate-style `s/n=25` spline, **0.577** for `s/n=100`, and **0.706** for a seven-year Gaussian smoother. The much smaller `s/n=5` ratio (**0.022**) came with more convoluted paths, illustrating that endpoint proximity depends on smoothing and path geometry. Wakkanai's `s/n=25` ratios were 0.466 (first bloom) and 0.533 (full bloom), so the visually striking example does not show robust closure across smoothing choices. This is descriptive geometry, not evidence for recurrence or an attracting orbit. See [H31](research_log.md), [expanded metrics](../data/expanded_phase_space_audit.csv), and [52 station plots](../plots/expanded_phase_space_audit/).
+
+The reproducible follow-up outputs are [advanced dynamics station audit](../data/advanced_dynamics_station_audit.csv), [smoothing sensitivity](../data/phase_space_smoothing_sensitivity.csv), [period screen](../data/phase_space_oscillation_screen.csv), [recurrence audit](../data/phase_space_recurrence_audit.csv), [held-out model scores](../data/recurrence_model_holdout_scores.csv), and [expanded phase-space metrics](../data/expanded_phase_space_audit.csv). Details and plot placeholders are in the [dynamical report](dynamical_analysis_report_v2.tex); decisions are recorded in [research log H27--H31](research_log.md).
 
 ## What the Work Means
 
@@ -162,10 +166,10 @@ The study should still be presented as observational evidence. It does not estab
 2. **Use the adopted simple equation.** Present $D_{Kyoto} = 119.55 - 2.878T_{March}$ as the empirical physical-response model, with its uncertainty and limitations.
 3. **Retain the regional duration result cautiously.** The trend and temperature-slope latitude analyses are separate exploratory associations, not a causal or spatially independent model.
 4. **Complete the Taiwan cherry analysis separately.** Season-relative dates from January 1 are appropriate, but Taiwan cherry should not be pooled with Yoshino or Sargent cherry.
-5. **Keep the degree-day result as a rejected baseline.** Do not expand into grid-search or chilling models within this project unless a future project is specifically devoted to biological calibration.
+5. **Keep thermal-model results exploratory.** The first-bloom forcing and chilling candidates have now been screened with chronological and station holdouts; they have not displaced the empirical temperature baselines.
 6. **Check source overlap.** Confirm whether recent Aono Kyoto observations overlap the JMA Kyoto station series and avoid treating overlapping observations as independent.
 7. **Confirm species labels.** Verify what Not stated means in the Kaggle/JMA source description rather than relying on the Yoshino assumption.
-8. **Keep nonlinear-dynamics claims limited.** The restoring-force and moving-equilibrium models remain exploratory; the four-station loop follow-up did not validate a closed cycle or show a held-out advantage from a periodic term. No tipping or bifurcation was demonstrated.
+8. **Keep nonlinear-dynamics claims limited.** The expanded recurrence and thermal-model work did not establish a limit cycle or robust climate-adjusted recurrence. No tipping or bifurcation was demonstrated.
 9. **Create one final pipeline.** Combine the cleaned Kyoto, station, coordinate, JMA weather and plotting steps into a documented reproducible workflow. Keep exploratory scripts clearly marked as legacy.
 10. **Prepare the final report.** Use the observed-only Kyoto temperature figure, the cleaned station histogram, the latitude figure and the temperature-duration figure. Do not use the original mixed reconstructed/observed temperature plots.
 
@@ -177,4 +181,4 @@ The original [station_trends.csv](../data/JMA-kaggle_dataest/station_trends.csv)
 
 ## Suggested Overall Conclusion
 
-The evidence supports a clear advance in cherry blossom timing in Japan, strongly linked to warmer spring temperatures in the observed Kyoto era. The geographic analysis suggests that bloom duration responds differently across Japan, with a likely north-south structure that is hidden by national averages. The adopted simple physical-response model is $D_{Kyoto} = 119.55 - 2.878T_{March}$ using official JMA observations. Degree-day and moving-equilibrium models were tested as exploratory comparisons but were not adopted as final equations. The next stage is final verification and presentation, not expansion into a larger biological or tipping-point model.
+The evidence supports a clear advance in cherry blossom timing in Japan, strongly linked to warmer spring temperatures in the observed Kyoto era. The geographic analysis suggests that bloom duration responds differently across Japan, with a likely north-south structure that is hidden by national averages. The adopted simple physical-response model is $D_{Kyoto} = 119.55 - 2.878T_{March}$ using official JMA observations. The expanded limit-cycle follow-up found smoothing-sensitive phase geometry, no climate-adjusted period surviving multiplicity correction, and weak transfer of thermal thresholds to held-out stations. The smooth loops remain useful exploratory figures, but the current evidence does not support calling them limit cycles.

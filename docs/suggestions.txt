@@ -1,0 +1,790 @@
+I am working on a research paper on long-term Japanese cherry blossom phenology using JMA station data, with first-bloom and full-bloom dates across multiple stations and decades.
+
+I am the researcher who performed the analyses and produced the figures/results in the material provided with this prompt. You should treat that existing analysis as the starting point rather than restarting the project.
+
+For this next stage, I want to temporarily set aside the limit-cycle/recurrence question. Do not spend time trying to find additional evidence for or against a limit cycle unless it becomes directly relevant to the physical model.
+
+The main goal now is to develop a physically and biologically interpretable model of cherry phenology and, if possible, arrive at an equation or small system of equations that can ultimately be driven by future climate data to predict future bloom dates.
+
+My professor has suggested investigating:
+
+- distance from the coast
+- humidity
+- altitude
+- Kuroshio Current / ocean influence
+- air pressure
+- whether temperature extremes matter
+
+I want to investigate these suggestions systematically rather than simply adding them as arbitrary regression predictors.
+
+==================================================
+1. EXISTING RESULTS — USE THESE AS CONTEXT
+==================================================
+
+The existing paper/analysis has already found approximately the following:
+
+1. There are strong long-term changes in cherry bloom timing, particularly earlier full bloom in the modern period.
+
+2. Bloom timing is strongly associated with temperature, particularly February–March temperature.
+
+3. Across 46 stations, the leading detrended PCA mode explains approximately:
+   - 70.7% of first-bloom variance
+   - 67.3% of full-bloom variance
+
+   and this common variation is strongly correlated with detrended February–March temperature.
+
+4. Station-specific temperature responses vary geographically.
+
+5. A simple fixed 400 degree-day threshold model performed poorly.
+
+6. More detailed temperature-forcing models can improve chronological within-station prediction, but their performance does not generalize well to completely unseen stations.
+
+7. The response of bloom duration to temperature varies substantially between stations and geographic regions.
+
+8. A simple daily-mean chilling proxy did not provide a consistent improvement over temperature forcing alone.
+
+9. The current physical/dynamical models are not yet sufficiently predictive or mechanistically convincing.
+
+10. The existing results therefore suggest that temperature is important, but the relationship is more complicated than a simple mean-temperature or fixed degree-day model.
+
+The goal now is to understand WHY the temperature response differs across stations and whether a better physical/phenological formulation can explain this.
+
+==================================================
+2. CENTRAL SCIENTIFIC QUESTION
+==================================================
+
+The central question I want to investigate is:
+
+"Does cherry blossom timing depend only on the average or cumulative amount of temperature exposure, or does the temporal distribution and character of that temperature exposure — including moderate temperatures, extremes, variability, warm spells, cold spells, and rapid temperature changes — matter?"
+
+A second question is:
+
+"Can geographic and environmental factors such as altitude, distance from the coast, and oceanic/Kuroshio influence explain why different Japanese stations experience different temperature regimes and therefore different phenological responses?"
+
+Ultimately I want to determine whether the system can be represented approximately as:
+
+environmental conditions
+        ↓
+chilling / dormancy state
+        ↓
+temperature-dependent development
+        ↓
+bloom
+
+rather than merely fitting:
+
+bloom date = statistical function of many environmental variables.
+
+==================================================
+3. FIRST: AUDIT THE EXISTING DATA
+==================================================
+
+Before proposing complicated analyses, determine exactly what data are available in the existing project.
+
+Identify:
+
+- stations
+- station coordinates
+- elevation
+- first-bloom dates
+- full-bloom dates
+- temperature data
+- temperature temporal resolution
+- humidity data
+- pressure data
+- precipitation
+- radiation/sunshine if available
+- any existing climate variables
+- years covered
+- missing data
+- station changes or discontinuities
+- species/cultivar information if available
+
+For every additional variable suggested below, determine:
+
+1. whether it is already available,
+2. whether an external dataset is required,
+3. its spatial resolution,
+4. temporal resolution,
+5. period of coverage,
+6. whether it can realistically be matched to the JMA stations.
+
+Do not recommend analyses that cannot realistically be performed with the available data.
+
+==================================================
+4. TEMPERATURE: GO BEYOND MEAN TEMPERATURE
+==================================================
+
+This is one of the most important parts of the next stage.
+
+I want to determine whether two stations/years with similar mean temperature can nevertheless have different bloom timing because the temperatures were distributed differently through time.
+
+For example:
+
+Station A:
+
+5, 5, 5, 5, 5, 5, 5, ...
+
+Station B:
+
+-2, -2, -2, 12, 12, 12, ...
+
+may have similar average temperature but potentially very different biological effects.
+
+Therefore explicitly investigate:
+
+- daily mean temperature
+- daily minimum temperature
+- daily maximum temperature
+- daily temperature range
+- temperature variance
+- temperature percentiles
+- cumulative degree-days
+- number of days above thresholds
+- number of days below thresholds
+- consecutive warm days
+- consecutive cold days
+- warm-spell duration
+- cold-spell duration
+- late-winter warm events
+- late cold events
+- freeze events
+- abrupt temperature changes
+- rate of temperature change
+- cumulative cold exposure
+- cumulative warm exposure
+- extreme temperature frequency
+- magnitude of extreme events
+
+Do not automatically include everything.
+
+Determine which quantities have a plausible biological mechanism and which can actually be supported by the data.
+
+==================================================
+5. MODERATE VS EXTREME TEMPERATURES
+==================================================
+
+Design an explicit analysis comparing moderate and extreme temperature regimes.
+
+For example, compare whether bloom timing is better explained by:
+
+Model A:
+    mean/cumulative temperature only
+
+Model B:
+    mean/cumulative temperature + temperature variability
+
+Model C:
+    mean/cumulative temperature + extreme-temperature metrics
+
+Model D:
+    a nonlinear temperature-response function
+
+Model E:
+    a mechanistic chilling + forcing model with a nonlinear temperature response
+
+The key question is:
+
+Does knowing the mean/cumulative temperature provide enough information, or does the shape of the temperature exposure contain additional information?
+
+Determine whether extreme temperatures have an effect beyond what would already be predicted by mean temperature and cumulative heat/chilling.
+
+Also investigate whether extreme temperatures matter differently depending on WHEN they occur.
+
+For example:
+
+- an extreme warm event in January
+- an extreme warm event shortly before bloom
+- an extreme cold event during dormancy
+- a late freeze after substantial forcing has accumulated
+
+may have very different biological effects.
+
+Avoid arbitrary threshold fishing.
+
+Prefer thresholds supported by established phenology literature, or use properly cross-validated approaches to estimate them.
+
+==================================================
+6. NONLINEAR TEMPERATURE RESPONSE
+==================================================
+
+Investigate whether the biological response to temperature is nonlinear.
+
+A simple degree-day model assumes something like:
+
+dF/dt = max(T - T_base, 0)
+
+but this may be biologically unrealistic.
+
+Investigate established alternatives where:
+
+- development is minimal at very low temperatures,
+- development increases over a useful temperature range,
+- development may plateau or decline at very high temperatures.
+
+Determine whether an established temperature-response function from plant phenology literature is appropriate for Japanese cherry.
+
+Potential formulations could include nonlinear rate functions, beta-type responses, Wang-Lancashire-type functions, or other established phenological temperature-response models.
+
+Do not choose a nonlinear function simply because it fits better in-sample.
+
+Compare them using out-of-sample validation.
+
+==================================================
+7. CHILLING + FORCING MODEL
+==================================================
+
+Investigate established mechanistic phenology models based on:
+
+winter chilling
+        ↓
+dormancy release
+        ↓
+forcing accumulation
+        ↓
+flowering
+
+Consider established chilling formulations such as:
+
+- chill-day models
+- Utah model
+- Dynamic Model
+- other established chilling models
+
+and established forcing formulations.
+
+Determine which are scientifically appropriate for Japanese cherry.
+
+The objective is to test whether something like:
+
+dC/dt = f_chill(T)
+
+dF/dt = f_force(T, C)
+
+with bloom occurring when:
+
+F(t) >= F*
+
+can provide a better physical representation.
+
+Do NOT assume these exact equations are correct.
+
+Review the literature first and determine what formulation is appropriate for Prunus/cherry phenology.
+
+==================================================
+8. FIRST BLOOM VS FULL BLOOM
+==================================================
+
+Treat first bloom and full bloom separately initially.
+
+Determine whether the same physical mechanism can explain both.
+
+Also investigate whether:
+
+FullBloomDate = FirstBloomDate + BloomDuration
+
+provides a useful decomposition.
+
+If so, investigate whether duration is controlled by post-bloom temperature and environmental conditions.
+
+This could lead to a physically meaningful structure:
+
+winter conditions
+      ↓
+chilling / dormancy
+      ↓
+first bloom
+
+then:
+
+post-bloom temperature
+      ↓
+flower development rate
+      ↓
+full bloom
+
+Determine whether the data support this decomposition.
+
+==================================================
+9. GEOGRAPHIC EFFECTS
+==================================================
+
+Investigate whether station-to-station differences in phenology and temperature sensitivity can be explained by:
+
+- latitude
+- longitude
+- altitude
+- distance from coast
+- oceanic influence
+- climatic regime
+
+Do not simply correlate bloom date with these variables.
+
+Instead ask whether they modify the physical environment or the parameters of the phenological process.
+
+For example:
+
+theta_i =
+theta_0
++ beta_1 * latitude_i
++ beta_2 * altitude_i
++ beta_3 * coastal_distance_i
++ ...
+
+where theta_i could represent a biologically meaningful parameter such as:
+
+- chilling requirement
+- forcing requirement
+- temperature sensitivity
+- development-rate parameter
+
+Only use such formulations if biologically and statistically justified.
+
+==================================================
+10. DISTANCE FROM COAST
+==================================================
+
+Explicitly investigate my professor's suggestion about distance from the coast.
+
+Ask whether coastal proximity affects:
+
+- winter temperature
+- daily temperature range
+- temperature variability
+- frequency of temperature extremes
+- humidity
+- chilling accumulation
+- forcing accumulation
+- bloom timing
+- temperature sensitivity
+
+The preferred physical pathway is:
+
+distance from coast
+        ↓
+maritime vs continental climate
+        ↓
+temperature distribution
+        ↓
+chilling + forcing
+        ↓
+bloom timing
+
+Determine whether the data support this mechanism.
+
+Do not automatically include coastal distance in the final equation if its effect disappears once the actual temperature exposure is modeled.
+
+==================================================
+11. KUROSHIO CURRENT / OCEAN INFLUENCE
+==================================================
+
+Investigate why Kuroshio Current influence might be relevant.
+
+Do NOT simply treat Kuroshio as an arbitrary predictor.
+
+The hypothesis I want investigated is:
+
+Kuroshio / ocean conditions
+        ↓
+coastal sea-surface temperature / maritime influence
+        ↓
+local atmospheric temperature distribution
+        ↓
+moderate vs extreme temperature exposure
+        ↓
+chilling + forcing
+        ↓
+bloom timing
+
+In particular, investigate whether oceanic influence changes the CHARACTER of the temperature regime.
+
+For example, does stronger maritime influence produce:
+
+- fewer extreme cold events?
+- fewer extreme warm events?
+- smaller daily temperature ranges?
+- fewer rapid temperature transitions?
+- more stable winter temperatures?
+- different warm-spell/cold-spell characteristics?
+
+Then ask whether these differences explain differences in phenology.
+
+Potential variables could include:
+
+- sea-surface temperature
+- coastal SST anomaly
+- distance to the Kuroshio
+- Kuroshio position/index
+- coastal/ocean temperature anomaly
+- other established measures of maritime influence
+
+Determine which is scientifically meaningful and realistically available.
+
+The important distinction is:
+
+Kuroshio → bloom directly
+
+versus:
+
+Kuroshio → local climate/temperature distribution → bloom
+
+Prefer the second interpretation unless there is strong evidence for a direct biological effect.
+
+Test whether oceanic variables retain predictive value AFTER accounting for local atmospheric temperature.
+
+If they do not, that does not necessarily make the Kuroshio analysis useless. It may still explain WHY temperature regimes differ geographically.
+
+==================================================
+12. HUMIDITY
+==================================================
+
+Investigate whether humidity has a plausible direct or indirect effect on cherry phenology.
+
+Determine whether humidity:
+
+- directly affects flowering physiology,
+- affects dormancy/development,
+- modifies temperature effects,
+- or merely acts as a proxy for maritime/weather conditions.
+
+Test whether humidity provides additional predictive information after accounting for temperature.
+
+Use biologically meaningful temporal summaries rather than blindly adding daily humidity values.
+
+If humidity does not provide reproducible information, explicitly recommend excluding it from the final physical model.
+
+==================================================
+13. AIR PRESSURE
+==================================================
+
+Investigate whether atmospheric pressure has a plausible role.
+
+Do not assume that raw pressure directly affects flowering.
+
+Consider whether pressure is instead a proxy for:
+
+- synoptic weather regimes,
+- frontal passages,
+- warm/cold air masses,
+- storm systems,
+- temperature changes.
+
+If pressure anomalies or weather-regime indicators are useful, determine whether they add predictive information beyond temperature.
+
+If not, exclude them from the final physical model.
+
+==================================================
+14. BUILD A PHYSICAL EQUATION
+==================================================
+
+This is the most important ultimate objective.
+
+My professor would like us to see whether it is possible to formulate an equation for the system.
+
+I therefore want to move toward the simplest physically defensible mathematical representation of the phenology.
+
+For example, conceptually:
+
+dC/dt = f_chill(T, ...)
+
+dF/dt = f_force(T, C, ...)
+
+Bloom occurs when:
+
+F(t) >= F*
+
+where:
+
+C = chilling/dormancy state
+
+F = developmental/forcing state
+
+T = daily temperature
+
+The final equation should ideally contain interpretable biological parameters such as:
+
+- chilling requirement
+- forcing requirement
+- base temperature
+- optimum temperature
+- temperature-response parameters
+- dormancy parameters
+
+If geographic variables matter, investigate whether they should modify these parameters rather than simply appear as arbitrary additive predictors.
+
+For example:
+
+theta_i = g(latitude, altitude, coastal influence, ...)
+
+The goal is NOT to produce the most complicated equation.
+
+The goal is:
+
+    simplest equation that is biologically defensible,
+    statistically supported,
+    interpretable,
+    generalizable across stations,
+    and capable of future prediction.
+
+==================================================
+15. EXTREMES WITHIN THE PHYSICAL EQUATION
+==================================================
+
+An especially important question is whether the physical model needs to know only the mean/cumulative temperature or whether it must account for the distribution of temperatures.
+
+Investigate whether the forcing function should be:
+
+dF/dt = f(T)
+
+or something more sophisticated where temperature history/state matters:
+
+dF/dt = f(T, C, recent_temperature_history)
+
+or where extreme temperatures have a distinct effect.
+
+For example, determine whether a nonlinear response such as:
+
+f(T)
+
+naturally captures the observed effect of extremes, or whether explicit heat/cold stress terms are necessary.
+
+Do not add stress terms unless the data and biological literature support them.
+
+==================================================
+16. MODEL COMPARISON
+==================================================
+
+Build a hierarchy of models:
+
+1. Simple temperature regression
+
+2. Degree-day model
+
+3. Chilling-only model
+
+4. Forcing-only model
+
+5. Chilling + forcing model
+
+6. Nonlinear chilling + forcing model
+
+7. Chilling + forcing + geographic parameter variation
+
+8. Model including temperature extremes/temperature-distribution effects
+
+9. Model including justified oceanic/geographic modifiers
+
+The purpose is to determine how much scientific value each additional layer provides.
+
+Do not judge models primarily by in-sample R².
+
+==================================================
+17. VALIDATION
+==================================================
+
+Use rigorous out-of-sample validation.
+
+At minimum investigate:
+
+- chronological holdout
+- leave-one-station-out validation
+- spatial/block cross-validation where appropriate
+
+Evaluate:
+
+- RMSE
+- MAE
+- bias
+- prediction intervals
+- calibration
+- performance across climate regimes
+- performance across geographic regions
+
+The key distinction should be between:
+
+1. explaining existing data,
+2. predicting future years at known stations,
+3. predicting completely unseen stations,
+4. predicting future climate scenarios.
+
+A model that fits historical data extremely well but fails on unseen stations should not be considered the final physical model.
+
+==================================================
+18. FUTURE PREDICTION
+==================================================
+
+The final objective is to make the physical model capable of future prediction.
+
+The desired pipeline is:
+
+future daily climate
+        ↓
+chilling calculation
+        ↓
+dormancy state
+        ↓
+temperature-dependent development
+        ↓
+predicted first bloom
+        ↓
+post-bloom development
+        ↓
+predicted full bloom
+
+Investigate whether the model can be driven by:
+
+- CMIP6 projections
+- downscaled climate projections
+- regional climate models
+- other appropriate future daily climate datasets
+
+Determine what spatial and temporal resolution is needed.
+
+Propagate uncertainty from:
+
+- model parameters
+- station differences
+- climate projections
+- daily weather variability
+
+into the final bloom prediction.
+
+Ideally the model should eventually produce something like:
+
+2050:
+First bloom = X ± Y days
+
+2100:
+First bloom = X ± Y days
+
+rather than just a point prediction.
+
+==================================================
+19. IMPORTANT: DO NOT OVERFIT THE STORY
+==================================================
+
+Do not assume that humidity, altitude, pressure, Kuroshio, coastal distance, or extreme temperatures must be important simply because my professor suggested them.
+
+Treat each as a hypothesis.
+
+For every proposed factor answer:
+
+1. What is the biological/physical mechanism?
+2. What data are needed?
+3. Is the effect distinguishable from temperature?
+4. Does it improve out-of-sample prediction?
+5. Does it improve the physical interpretation?
+6. Should it actually appear in the final equation?
+
+It is completely acceptable for the final conclusion to be:
+
+"X was investigated but did not provide independent explanatory or predictive value."
+
+That is preferable to adding unnecessary variables.
+
+==================================================
+20. LITERATURE REVIEW
+==================================================
+
+Use primary scientific literature wherever possible.
+
+Specifically investigate literature on:
+
+- Japanese cherry phenology
+- Prunus phenology
+- chilling and forcing models
+- Dynamic Model / Utah chilling models
+- nonlinear temperature-response functions
+- temperature extremes and phenology
+- warm spells and cold spells
+- dormancy release
+- climate-driven flowering
+- spatial variation in phenological temperature sensitivity
+- coastal/maritime climate effects on phenology
+- sea-surface temperature and Japanese climate
+- Kuroshio influence on Japanese climate
+- mechanistic prediction of cherry blossom timing
+- future climate prediction of flowering dates
+
+Do not merely list papers.
+
+Explain what established biological mechanism each paper supports and whether it is applicable to my dataset.
+
+==================================================
+21. FINAL RESEARCH PLAN
+==================================================
+
+After reviewing the existing project, literature, and available data, give me a prioritized research plan.
+
+Divide it into:
+
+TIER 1 — essential / highest scientific value
+
+TIER 2 — valuable extensions
+
+TIER 3 — exploratory / probably unnecessary
+
+For every proposed analysis give:
+
+- research question
+- hypothesis
+- physical/biological mechanism
+- required variables
+- data source
+- temporal resolution
+- spatial resolution
+- model/method
+- validation method
+- expected interpretation
+- what result would support the hypothesis
+- what result would reject it
+- whether it should enter the final physical equation
+
+Do not give me a huge list of disconnected analyses.
+
+Identify the smallest set of experiments that can answer the major scientific questions.
+
+==================================================
+22. FINAL TARGET
+==================================================
+
+The ideal endpoint of this work is a scientifically defensible chain:
+
+GEOGRAPHY / OCEAN
+        ↓
+LOCAL CLIMATE
+        ↓
+TEMPERATURE DISTRIBUTION
+        ↓
+CHILLING / DORMANCY
+        ↓
+FORCING / DEVELOPMENT
+        ↓
+FIRST BLOOM
+        ↓
+FULL BLOOM
+
+with an interpretable mathematical representation.
+
+For example, something conceptually like:
+
+dC/dt = f_chill(T, history)
+
+dF/dt = f_force(T, C, history)
+
+Bloom when:
+
+F >= F*
+
+with station-specific parameters potentially explained by:
+
+theta_i =
+g(latitude, altitude, coastal influence, oceanic influence, ...)
+
+The exact equations should be determined from the literature and data rather than assumed in advance.
+
+The ultimate test is:
+
+Can this model explain historical observations, generalize across Japanese stations, and be driven by future climate data to predict future first- and full-bloom dates with quantified uncertainty?
+
+Do not focus on the limit-cycle hypothesis for this stage. Focus on finding the simplest physically meaningful, empirically supported, and predictive model of the cherry phenology system.

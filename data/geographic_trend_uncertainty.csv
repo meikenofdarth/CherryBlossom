@@ -1,0 +1,9 @@
+outcome,scenario,latitude_slope,latitude_ci_low,latitude_ci_high,weighted_r2,n_stations,moran_residual_I,moran_permutation_p,hac_note
+full_bloom_trend_days_decade,all_stations,-0.09196304828973638,-0.1693770015209039,-0.014549095058568842,0.1715512148823285,73,0.168523231583521,0.0846,station slope SE uses observed-row HAC lag 3; sensitivity for gaps
+full_bloom_trend_days_decade,without_Hokkaido,-0.13726009183541688,-0.20215707857395004,-0.07236310509688369,0.30306399951521656,71,0.18541622719814263,0.0342,station slope SE uses observed-row HAC lag 3; sensitivity for gaps
+full_bloom_trend_days_decade,without_Okinawa,-0.09196304828973638,-0.1693770015209039,-0.014549095058568842,0.1715512148823285,73,0.168523231583521,0.0996,station slope SE uses observed-row HAC lag 3; sensitivity for gaps
+full_bloom_trend_days_decade,central_30_to_42N,-0.13726009183541688,-0.20215707857395004,-0.07236310509688369,0.30306399951521656,71,0.18541622719814263,0.0338,station slope SE uses observed-row HAC lag 3; sensitivity for gaps
+duration_trend_days_decade,all_stations,-0.07603567907095342,-0.11152016928180328,-0.04055118886010357,0.32539655621822805,73,0.18819443822654264,0.0198,station slope SE uses observed-row HAC lag 3; sensitivity for gaps
+duration_trend_days_decade,without_Hokkaido,-0.09363687364017209,-0.14072445859795382,-0.04654928868239036,0.38361929954624785,71,0.1720530283615822,0.0624,station slope SE uses observed-row HAC lag 3; sensitivity for gaps
+duration_trend_days_decade,without_Okinawa,-0.07603567907095342,-0.11152016928180328,-0.04055118886010357,0.32539655621822805,73,0.18819443822654264,0.0224,station slope SE uses observed-row HAC lag 3; sensitivity for gaps
+duration_trend_days_decade,central_30_to_42N,-0.09363687364017209,-0.14072445859795382,-0.04654928868239036,0.38361929954624785,71,0.1720530283615822,0.0558,station slope SE uses observed-row HAC lag 3; sensitivity for gaps

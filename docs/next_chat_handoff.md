@@ -88,7 +88,7 @@ Key outputs:
 - Overview: [project_summary.md](project_summary.md)
 - Research history: [research_log.md](research_log.md)
 - Architecture: [research_architecture_plan.md](research_architecture_plan.md)
-- Current state: [state.md](state.md)
+- Current summary: [project_summary.md](project_summary.md)
 - Reference paper notes: [reference_paper_notes.md](reference_paper_notes.md)
 - Canonical phenology: `data/station_year_phenology.csv`
 - Canonical JMA weather join: `data/station_year_weather_jma.csv`
@@ -120,8 +120,9 @@ python3 -m py_compile scripts/*.py
 4. Check whether recent Aono Kyoto observations overlap the JMA Kyoto series.
 5. Prepare final figures and presentation.
 6. Keep degree-day, restoring-force and moving-equilibrium results as exploratory comparisons.
-7. Do not add chilling models, grid searches, hierarchical models or tipping-point claims in this project unless the scope is deliberately reopened.
-8. The four-station limit-cycle follow-up did not validate a cycle or improve held-out predictions with a periodic term; any further work should either expand these prespecified checks to the eligible network or prepare the current cautious result for presentation.
+7. The user's five-step limit-cycle/physical-model follow-up is complete. The report and research log summarize the expanded phase-space audit, climate-adjusted recurrence scan, first-bloom chilling/forcing candidates, chronological and station holdouts, and evidence threshold.
+8. No robust climate-adjusted periodic signal survived the multiple-test correction, and the daily-mean thermal models transferred poorly to held-out stations. Do not call the smooth curves limit cycles.
+9. Next work is data/model refinement: verify species labels and Aono/JMA overlap, then pursue hourly-temperature chill/forcing formulations only with nested out-of-sample validation. The user asked to defer documentation until all five steps were complete; the report and project notes have now been updated.
 
 ## Important Warnings
 
@@ -130,3 +131,17 @@ python3 -m py_compile scripts/*.py
 - Do not call the empirical equation a complete biological law.
 - Do not claim that the reference paper proves tipping in the cherry data.
 - Open-Meteo outputs are comparison data; JMA observations are preferred.
+
+## Expanded Limit-Cycle Work (2026-10-04)
+
+All five steps are complete. The 52-station geometry audit showed smoothing-sensitive endpoint/path ratios; the 20-station climate-adjusted period scan found no Holm-significant result among 40 station-stage series; and first-bloom physical candidates across eight JMA stations showed lower median error in chronological forcing tests but poor leave-one-station-out transfer. The sequential chill proxy rarely improved on forcing alone. See H31-H35 in [research_log.md](research_log.md) and the new expanded analysis section in [dynamical_analysis_report_v2.tex](dynamical_analysis_report_v2.tex).
+
+Conclusion: the smooth curves are useful exploratory depictions, but current analyses do not establish recurrence or an attracting limit cycle. Daily mean temperatures and incomplete species labels limit interpretation of the thermal models. Follow-up should prioritize metadata checks and higher-resolution temperature inputs with nested held-out validation.
+
+## Active Continuation (2026-11-02)
+
+The bounded JMA hourly-temperature feasibility check for the Gemini chilling/forcing plan now includes Kyoto 2021--22, Kyoto 2022--23, and Kagoshima 2022--23. The retained one-off analysis is `scripts/h44_hourly_reconstruction_check.py`; it documents timestamp assignment, Linvill and piecewise-linear timing, daily-extrema matching, and chill-hour scoring. Each source file has 5,088 consecutive complete hourly records (quality 8, homogeneity 1), and each 5,040-hour interior season matches existing daily extrema. Correct observed 0--7.2 °C chill-hour counts are 1,790, 1,465, and 606. The piecewise method has lower hourly RMSE in all three seasons, but reconstructed chill counts remain biased and Kagoshima's total-error direction differs from Kyoto. Full metrics and limits are in H44 of `docs/research_log.md` and the corresponding block in `docs/research_roadmap.md`.
+
+**Immediate next step:** The Kagoshima comparison is complete. Keep this as a narrow feasibility result; do not infer cultivar thresholds or launch a broad hourly fetch. If continuing the Gemini plan, use observed hourly data for any chill-portion diagnostic and design validation separately before constructing synthetic hourly histories. The user authorized a small script for this comparison; no additional script is needed for the completed task. The report remains deferred.
+
+**Relevant files:** `docs/research_log.md` (H44), `docs/research_roadmap.md` (hourly feasibility gate), `scripts/h44_hourly_reconstruction_check.py`, `data/jma_daily_extremes.csv`, and the three Kyoto/Kagoshima hourly CSVs under `data/`.

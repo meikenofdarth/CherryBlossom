@@ -7,7 +7,7 @@ import requests
 
 
 STATION_FILE = 'data/jma_daily_station_ids.csv'
-OUTPUT = 'data/jma_daily_observed_streaming.csv'
+OUTPUT = os.environ.get('JMA_OUTPUT', 'data/jma_daily_observed_streaming.csv')
 REQUEST_INTERVAL = 1.0
 
 
@@ -82,7 +82,13 @@ def append_rows(data):
 def main():
     start_year = int(os.environ.get('JMA_START_YEAR', '1953'))
     end_year = int(os.environ.get('JMA_END_YEAR', '2024'))
+    months = tuple(int(value) for value in os.environ.get('JMA_MONTHS', '2,3').split(','))
+    requested_sites = {
+        value.strip() for value in os.environ.get('JMA_SITES', '').split(',') if value.strip()
+    }
     stations = pd.read_csv(STATION_FILE).to_dict('records')
+    if requested_sites:
+        stations = [station for station in stations if station['Site Name'] in requested_sites]
     completed = load_completed()
     session = requests.Session()
     session.headers.update({'User-Agent': 'SakuraBloomResearch/1.0'})
@@ -90,7 +96,7 @@ def main():
 
     for station in stations:
         for year in range(start_year, end_year + 1):
-            for month in (2, 3):
+            for month in months:
                 key = (station['Site Name'], year, month)
                 if key in completed:
                     continue
@@ -123,6 +129,10 @@ def main():
         pd.DataFrame(failures).to_csv('data/jma_daily_streaming_failures.csv', index=False)
         print(f'Failures: {len(failures)}; see data/jma_daily_streaming_failures.csv')
     else:
+        pd.DataFrame(columns=['Site Name', 'Japanese Name', 'Prec_No', 'Block_No',
+                              'Year', 'Month', 'Error']).to_csv(
+                                  'data/jma_daily_streaming_failures.csv', index=False
+                              )
         print('Failures: 0')
 
 

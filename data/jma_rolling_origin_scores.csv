@@ -1,0 +1,4 @@
+Comparison,Paired_Station_Stage_Years,Validation_Years,Station_Stage_Pairs,Temperature_Only_Equal_Year_RMSE_Days,Candidate_Equal_Year_RMSE_Days,RMSE_Difference_Days,Block_Bootstrap_95CI_Lower,Block_Bootstrap_95CI_Upper,Bootstrap_Block_Length_Years,Bootstrap_Replicates
+Trend only minus Temperature only,1846,51,40,4.00198195640039,5.231815505382806,1.2298335489824161,0.7800778981412677,1.7426546971449262,5,2000
+Trend + temperature minus Temperature only,1846,51,40,4.00198195640039,4.042342250028964,0.04036029362857452,-0.0347190983916613,0.11476241431757218,5,2000
+AR(1) + trend + temperature minus Temperature only,1846,51,40,4.00198195640039,4.084924615418246,0.08294265901785636,-0.032624643565201096,0.18929519628310065,5,2000

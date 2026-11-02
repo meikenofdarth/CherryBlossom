@@ -1,0 +1,21 @@
+Site Name,Latitude,Longitude,Elevation_m,Elevation_Source,Coast_Distance_Rough_km,Coast_Bearing_deg,Coast_Distance_km,Is_Coastal,Coast_Distance_Status
+Wakkanai,45.415,141.6783,4.0,Open-Meteo grid metadata,1.7,175.5,,,unvalidated hand-built waypoint trace; exclude from inference
+Asahikawa,43.7567,142.3717,119.0,Open-Meteo grid metadata,70.2,285.7,,,unvalidated hand-built waypoint trace; exclude from inference
+Iwamizawa,43.2117,141.785,42.0,Open-Meteo grid metadata,21.2,326.4,,,unvalidated hand-built waypoint trace; exclude from inference
+Urakawa,42.1617,142.7767,30.0,Open-Meteo grid metadata,8.4,204.8,,,unvalidated hand-built waypoint trace; exclude from inference
+Aomori,40.8217,140.7683,3.0,Open-Meteo grid metadata,20.1,328.7,,,unvalidated hand-built waypoint trace; exclude from inference
+Akita,39.7167,140.0983,7.0,Open-Meteo grid metadata,0.4,21.6,,,unvalidated hand-built waypoint trace; exclude from inference
+Yamagata,38.255,140.345,153.0,Open-Meteo grid metadata,49.8,110.1,,,unvalidated hand-built waypoint trace; exclude from inference
+Nagano,36.6617,138.1917,414.0,Open-Meteo grid metadata,49.2,337.5,,,unvalidated hand-built waypoint trace; exclude from inference
+Fukui,36.055,136.2217,10.0,Open-Meteo grid metadata,7.7,270.9,,,unvalidated hand-built waypoint trace; exclude from inference
+Kyoto,35.0117,135.735,41.0,Open-Meteo grid metadata,2.5,265.6,,,unvalidated hand-built waypoint trace; exclude from inference
+Nara,34.6733,135.8317,90.0,Open-Meteo grid metadata,36.4,321.7,,,unvalidated hand-built waypoint trace; exclude from inference
+Osaka,34.6817,135.5183,25.0,Open-Meteo grid metadata,18.0,322.4,,,unvalidated hand-built waypoint trace; exclude from inference
+Kobe,34.6967,135.2117,4.0,Open-Meteo grid metadata,0.7,177.9,,,unvalidated hand-built waypoint trace; exclude from inference
+Matsue,35.4567,133.065,13.0,Open-Meteo grid metadata,1.5,17.0,,,unvalidated hand-built waypoint trace; exclude from inference
+Kochi,33.5667,133.5483,4.0,Open-Meteo grid metadata,0.4,23.2,,,unvalidated hand-built waypoint trace; exclude from inference
+Fukuoka,33.5817,130.3767,7.0,Open-Meteo grid metadata,0.4,121.7,,,unvalidated hand-built waypoint trace; exclude from inference
+Oita,33.235,131.6183,6.0,Open-Meteo grid metadata,6.0,106.2,,,unvalidated hand-built waypoint trace; exclude from inference
+Miyazaki,31.9383,131.4133,10.0,Open-Meteo grid metadata,1.1,145.6,,,unvalidated hand-built waypoint trace; exclude from inference
+Kagoshima,31.555,130.5467,,missing,2.2,255.5,,,unvalidated hand-built waypoint trace; exclude from inference
+Shizuoka,34.975,138.4033,,missing,2.8,167.6,,,unvalidated hand-built waypoint trace; exclude from inference

@@ -1,0 +1,9 @@
+term,estimate,std_error,ci_low,ci_high,model
+Intercept,4.444900207869794,0.2922003638794195,3.872198018396633,5.017602397342955,random station intercept + temperature slope
+temp_z,3.03484506868281,0.38462266700504005,2.280998493715189,3.7886916436504308,random station intercept + temperature slope
+lat_z,-0.01471961413591521,0.33747658043771145,-0.6761615574195642,0.6467223291477339,random station intercept + temperature slope
+temp_z:lat_z,-1.78872633227971,0.3623706210889286,-2.4989596986694207,-1.0784929658899993,random station intercept + temperature slope
+year_decade,-0.1041590642600429,0.03197291228130713,-0.16682482081226324,-0.041493307707822544,random station intercept + temperature slope
+n_station_years,1355.0,,,,sample
+n_stations,20.0,,,,sample
+temp_z:lat_z,-2.2683896911171715,,,,two-way station/year fixed effects
