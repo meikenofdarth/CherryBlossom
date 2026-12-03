@@ -413,7 +413,7 @@ Run on data through 1950 only, the last training phase extrapolated to 1951--201
 
 \subsection{What this shows}
 
-Dividing the record into phases with their own parameters improves in-sample fit, but did not improve prediction of later years or of unseen stations in any of the five tests. On the long Kyoto record, the phases that Algorithm 1 finds depend on the smoothing level and fit shuffled data just as well; the one boundary that is stable across scales, in the 1830s, marks the start of the modern advance. The paper's tipping analysis (a critical rate $\mu_c$ from Eq.~\eqref{eq:sbk}) was not attempted: the transition rate is not identified in our fits, and annual bloom date, unlike CO$_2$, is not an accumulating quantity: the restoring-force fits in Section~\ref{sec:physical} found almost no dependence of one year's date on the previous year's. These results do not show a regime shift or tipping point in flowering.
+Dividing the record into phases with their own parameters improves in-sample fit, but did not improve prediction of later years or of unseen stations in any of the five tests. On the long Kyoto record, the phases that Algorithm 1 finds depend on the smoothing level and fit shuffled data just as well; the one boundary that is stable across scales, in the 1830s, marks the start of the modern advance. The paper's tipping analysis (a critical rate $\mu_c$ from Eq.~\eqref{eq:sbk}) was not attempted: the transition rate is not identified in our fits, and annual bloom date, unlike CO$_2$, is not an accumulating quantity: the restoring-force fits in Section~\ref{sec:physical} found almost no dependence of one year's date on the previous year's. These results do not show a regime shift or tipping point in flowering. Section~\ref{sec:chill} applies the same idea, a model whose parameters change from one piece to the next, with the pieces defined by winter temperature instead of by time.
 
 \section{Does a warm winter delay bloom?}
 \label{sec:chill}
@@ -425,7 +425,7 @@ With $W$ the mean December--January temperature and $F$ the mean temperature ove
   D_{s,t}=a_s+\beta_F F_{s,t}+\beta_1 W_{s,t}+\beta_2\max(0,\,W_{s,t}-\theta)+e_{s,t},
   \label{eq:hinge}
 \end{equation}
-a straight line in winter temperature that can bend at $\theta$, chosen from 4--10\,$^\circ$C. We compared it with three alternatives:
+a straight line in winter temperature that can bend at $\theta$, chosen from 4--10\,$^\circ$C. This is a two-piece model in the sense of Section~\ref{sec:phasewise}: the winter slope is $\beta_1$ in one piece and $\beta_1+\beta_2$ in the other. The pieces are ranges of winter temperature, not periods of time, and the switch is a sharp bend rather than the paper's logistic ramp. We compared it with three alternatives:
 \begin{itemize}
   \item \textbf{Forcing only:} no $W$ terms.
   \item \textbf{Straight line:} one linear $W$ term.
