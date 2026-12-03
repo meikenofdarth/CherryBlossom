@@ -80,5 +80,5 @@ A cheaper alternative with a clearer biological reading: apply the piecewise log
 
 1. Add a short section "Phase-wise parameter changes (Sunny et al., 2023)": the recipe in 5 lines, what we adapted (breakpoint grid instead of derivative peaks), H55 Kyoto table and H57/H58 one-line summaries, and the 3a caveats.
 2. Optionally add result of §4 (Aono Algorithm 1) as the faithful replication.
-3. Add a references section (Sunny et al. 2023 with DOI; Aono & Kazui 2008; JMA) — the report currently cites in-text only.
-4. Decide with the teammate which of their results go in, and only those that are reproducible from files in this repo.
+3. Keep in-text attribution only (the bibliography was removed at the user's request; see FINAL_REPORT_PLAN.md). Give Sunny, Balakrishnan & Kurths (2023), Chaos 33, 021101 in full once in the text.
+4. Do not describe or cite the teammate's analysis in report.tex (FINAL_REPORT_BRIEF.md rule). Section 3c is for our own discussion only.
