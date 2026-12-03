@@ -67,4 +67,51 @@ Full bloom; a linear year term in M0–M2; Tw as 1 Nov – 31 Jan mean; Ezo-yama
 
 ## Deviations
 
-(none yet)
+1. **Cohort.** 16 stations are Somei-yoshino throughout. Iwamizawa is included only for seasons up to 1980, when its assigned taxon was Somei-yoshino. Total: 17 stations, 1,149 first-bloom seasons. This follows the taxon rule as written; noted because the station count differs from the 20 weather stations.
+2. **Warm/cold groups.** Groups use station mean Tw over the eligible seasons: warm ≥ 7 °C (6 stations), cold < 3 °C (5 stations). The cold threshold of 3 °C is taken from H1; the plan did not say whether the < 3 °C group should also be used for the cold-station side of H3. It is used for both.
+3. **No other changes.** Variables, grids, models, splits, seeds and bootstrap counts are as written. S1 fell outside the pre-specified range; it is reported as is, with no change to the method.
+
+## Results (2026-12-03, `scripts/chill_threshold_pilot.py`)
+
+Figure: `plots/chill_pilot/chill_threshold_pilot.png`. Data: `data/chill_pilot_*.csv`.
+
+**H1 (sign of the winter effect): holds.** First-bloom β_W (days per °C of Dec–Jan mean, M1 per station) is positive at all 6 warm stations: Fukuoka 0.14, Kochi 0.88, Oita 1.05, Shizuoka 1.63, Kagoshima 1.63, Miyazaki 2.24. It is negative at all 5 cold stations: Iwamizawa −0.14, Aomori −0.38, Yamagata −0.56, Akita −0.58, Nagano −1.13. Mid-range stations are near zero, apart from Kobe (0.67) and Osaka (0.56).
+
+**H2 (switch between 4 and 10 °C): partly holds.**
+
+| Estimate | First bloom | Full bloom | + year term | Tw = Nov–Jan |
+|---|---|---|---|---|
+| S1 spatial zero crossing | 2.97 °C (0.87–4.68) | 2.43 (0.61–3.93) | 2.45 (0.31–4.30) | 4.04 (1.49–5.78) |
+| S2 pooled hinge θ | 7.50 °C (5.25–8.00) | 7.00 (4.75–7.75) | 7.50 (5.50–8.00) | 9.25 (7.00–9.75) |
+
+For first bloom, the S2 slope is −0.36 d/°C below θ and +2.62 above it. S2 is inside the range, and its interval is narrow. S1 is below the range. The two estimates answer different questions:
+
+- S1 fits a straight line through station slopes that are flat between about 4 and 6 °C, so it marks where the station average turns positive.
+- S2 marks where the within-station response steepens.
+
+Both are reported. Neither is chosen after seeing the results.
+
+**H3 (warm-winter prediction): holds for M2.** Each cell is the median paired RMSE difference versus M0, with the 95% station-bootstrap interval in brackets and the number of stations improved. V1 holds out the warmest 20% of winters.
+
+| Stage | Model | Warm stations (n = 6), M0 RMSE | Warm stations: Δ | Cold stations (n = 5), M0 RMSE | Cold stations: Δ |
+|---|---|---|---|---|---|
+| First | M1 | 4.77 | −0.14 [−0.18, −0.07], 6/6 | 3.38 | +0.07, 1/5 |
+| First | M2 | 4.77 | −1.42 [−2.64, −0.30], 5/6 | 3.38 | −0.15, 4/5 |
+| First | M3 | 4.77 | −0.72 [−1.80, +0.80], 4/6 | 3.38 | +0.04, 2/5 |
+| Full | M2 | 5.80 | −1.92 [−2.39, −1.14], 6/6 | 3.38 | −0.02, 3/5 |
+| Full | M3 | 5.80 | −1.67 [−2.14, −0.59], 6/6 | 3.38 | +0.48, 2/5 |
+
+Contrasts:
+
+- **Coldest 20% held out.** M1 hurts cold stations (+1.22 d first bloom, +2.08 full bloom), because a single linear winter term transfers badly across the switch. M2 does not (−0.09 first, +0.19 full).
+- **Chronological (train ≤ 1995).** M2 helps both groups modestly: warm −0.38, cold −0.19 (first bloom). M3 helps cold stations most (−0.85 first, −1.88 full).
+
+**Decision.** H1 holds at every warm station, and H3 holds for M2 on both stages. The pre-specified rule therefore says: proceed to the full Somei-yoshino network. There are 81 stations with ≥ 20 Somei-yoshino seasons in the audit; the pilot used 16 of them with daily weather.
+
+**Caveats for the full study**
+
+- Only 6 warm stations.
+- Tw and F are correlated (warm winters tend to precede warm springs), so β_W is a partial effect.
+- The hinge may partly absorb nonlinearity in the forcing response. The full study should add a spline in F as a check.
+- The CD proxy uses daily means, not hourly chill.
+- Hsu, Yun & Kim (2023) must be read in full before any novelty claim.

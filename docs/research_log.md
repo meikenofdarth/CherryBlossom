@@ -801,3 +801,33 @@ The ramp beat the pooled baseline in 15/21 first-bloom and 13/21 full-bloom stat
 **Interpretation:** Good per-phase fits are produced by the method itself. Beyond the onset of the modern advance in the 1830s, the phase structure is not distinguishable from noise, and the extrapolated equilibrium is not identified. μ and μc were not estimated: phases are stitched as steps and the smoothed curve contains no information on switching speed.
 
 **Report:** Added §8.5 with three figures (`plots/piecewise/kyoto_algorithm1_*.png`, drawn by `scripts/plot_piecewise_results.py`) and updated §8.6 and the abstract. Ledger rows CL35–CL37. Local Tectonic build succeeds.
+
+### H61: Chill-threshold pilot — winter warming delays bloom above about 7 °C and a hinge predicts warm winters better — 2026-12-03
+
+**Question:** Pre-specified in `docs/chill_threshold_study_plan.md` (committed before fitting). Does the sign of the winter-temperature effect on Somei-yoshino bloom switch between cold and warm stations, where does it switch, and does a winter term improve prediction of held-out warm winters?
+
+**Method:** `scripts/chill_threshold_pilot.py`. There are 17 stations (1,149 first-bloom seasons) with JMA daily means and the annual Somei-yoshino taxon. Models compared:
+
+- M0: forcing F only (30-day mean ending at the mean bloom date).
+- M1: M0 plus Dec–Jan mean Tw.
+- M2: M0 plus a hinge in Tw, with θ on a 4–10 °C grid.
+- M3: a log-linear chill–forcing requirement predicted by first passage of GDD.
+
+Switch points are S1 (station β_W regressed on station mean Tw) and S2 (pooled hinge), each with 2,000 station bootstraps. Validation uses three holdouts: the warmest 20% of winters per station, the coldest 20%, and training on seasons up to 1995.
+
+**Results:**
+
+- **Sign.** β_W > 0 at all 6 warm stations (mean Tw ≥ 7 °C; range 0.14 to 2.24 d/°C) and < 0 at all 5 cold stations (< 3 °C; range −0.14 to −1.13).
+- **Switch point.** S2 = 7.5 °C (5.25–8.0); the slope is −0.36 below and +2.62 d/°C above. S1 = 2.97 °C (0.87–4.68), below the pre-specified 4–10 °C range.
+- **Warm-winter holdout.** M2 cut median warm-station RMSE by 1.42 d for first bloom (4.77 → 3.22, 5/6 stations) and 1.92 d for full bloom (6/6), with no loss beyond 0.3 d at cold stations.
+- **Other holdouts.** M1 alone hurts cold-winter holdouts (+1.22 d), and M3 helps cold stations chronologically.
+- **Sensitivity.** Full bloom, a year term and a Nov–Jan window move S2 between 7.0 and 9.25 °C.
+
+**Interpretation:** The results meet the pre-specified decision rule, which says to proceed to the full network. This is still a pilot with 6 warm stations; Tw–F correlation and forcing nonlinearity are not yet ruled out.
+
+**Files:**
+
+- `data/chill_pilot_{station_seasons,scores,station_slopes,switch,summary}.csv`
+- `plots/chill_pilot/chill_threshold_pilot.png` (drawn by `scripts/plot_chill_pilot.py`)
+
+`docs/report.tex` is unchanged.
