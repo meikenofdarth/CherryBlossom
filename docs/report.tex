@@ -29,7 +29,7 @@
 \maketitle
 
 \begin{abstract}
-We studied cherry blossom timing in Japan using Kyoto's long full-bloom record, modern bloom observations from 102 stations, and JMA daily weather from 20 stations. Kyoto's full bloom moved earlier after 1850. Full bloom also moved earlier at nearly all stations, while changes in bloom duration differ by region and by season window. On matched holdouts, the shared thermal models we tested did not consistently beat simple temperature regressions. Following Sunny, Balakrishnan and Kurths (2023), we also let model parameters change between time phases; this did not improve held-out predictions at Kyoto, across 74 stations, or for unseen stations, and the paper's phase-finding algorithm applied to the 1,200-year Kyoto record found phases that fit shuffled dates equally well. Our tests for recurring cycles did not reach the threshold needed to claim one.
+We studied cherry blossom timing in Japan using Kyoto's long full-bloom record, modern bloom observations from 102 stations, and JMA daily weather from 20 stations (81 for Section~\ref{sec:chill}). Kyoto's full bloom moved earlier after 1850. Full bloom also moved earlier at nearly all stations, while changes in bloom duration differ by region and by season window. On matched holdouts, the shared thermal models we tested did not consistently beat simple temperature regressions. Following Sunny, Balakrishnan and Kurths (2023), we also let model parameters change between time phases; this did not improve held-out predictions at Kyoto, across 74 stations, or for unseen stations, and the paper's phase-finding algorithm applied to the 1,200-year Kyoto record found phases that fit shuffled dates equally well. Our tests for recurring cycles did not reach the threshold needed to claim one. Winter temperature, however, matters in a way that changes sign: at 81 Somei-yoshino stations, a warmer December--January advances bloom where winters are cold but delays it where winters average above about 7.5\,$^\circ$C, and allowing for this bend improves predictions of bloom after the warmest winters by about one day.
 \end{abstract}
 
 \section{Introduction}
@@ -51,7 +51,7 @@ The assignment was open-ended, so I split it into two linked questions: how temp
 Our Kyoto Aono dataset has 785 valid full-bloom dates, starting around 812~CE. Another modern dataset covers 102 stations from 1953 to 2025 (7,446 station-years). We left missing stages unfilled, put dates on a 365-day scale, and calculated bloom duration from calendar dates. Our comparisons leave out Taiwan and Kurile cherry, and the documented species change at stations like Kutchan.
 % JMA names Somei-Yoshino as its standard but allows regional substitutes, so the species at stations marked ``Not stated'' is unresolved (Japan Meteorological Agency, n.d.-b). The supplied tables also lack complete release metadata.
 
-JMA daily weather data covers 20 stations, from Kagoshima in the south to Wakkanai in the north, from 1953 to 2024. We downloaded daily and hourly data from JMA's Past Weather Data Download tool.
+JMA daily weather data covers 20 stations, from Kagoshima in the south to Wakkanai in the north, from 1953 to 2024. We downloaded daily and hourly data from JMA's Past Weather Data Download tool. For Section~\ref{sec:chill} we downloaded daily mean temperature (November--May) for a further 64 Somei-yoshino stations from the same tool.
 
 \section{How we tested the models}
 
@@ -415,6 +415,55 @@ Run on data through 1950 only, the last training phase extrapolated to 1951--201
 
 Dividing the record into phases with their own parameters improves in-sample fit, but did not improve prediction of later years or of unseen stations in any of the five tests. On the long Kyoto record, the phases that Algorithm 1 finds depend on the smoothing level and fit shuffled data just as well; the one boundary that is stable across scales, in the 1830s, marks the start of the modern advance. The paper's tipping analysis (a critical rate $\mu_c$ from Eq.~\eqref{eq:sbk}) was not attempted: the transition rate is not identified in our fits, and annual bloom date, unlike CO$_2$, is not an accumulating quantity: the restoring-force fits in Section~\ref{sec:physical} found almost no dependence of one year's date on the previous year's. These results do not show a regime shift or tipping point in flowering.
 
+\section{Does a warm winter delay bloom?}
+\label{sec:chill}
+
+Cherry trees need a period of winter cold (chilling) before spring warmth can bring them into flower. If a winter is too warm, bloom can come later rather than earlier; Hsu, Yun and Kim (2023, Agric.\ For.\ Meteorol.\ 339, 109571) report this for Somei-yoshino at low latitudes in Japan. We tested it with a plan written down before any model was fitted. We ran it first on a 17-station pilot, then on all 81 stations with JMA daily weather and at least 20 Somei-yoshino seasons. We added the 64 stations without daily weather from JMA's download tool. The full set has 5,097 first-bloom seasons (1953--2024), and we used only years in which the observed tree was Somei-yoshino.
+
+With $W$ the mean December--January temperature and $F$ the mean temperature over the 30 days before the station's average bloom date, the model is
+\begin{equation}
+  D_{s,t}=a_s+\beta_F F_{s,t}+\beta_1 W_{s,t}+\beta_2\max(0,\,W_{s,t}-\theta)+e_{s,t},
+  \label{eq:hinge}
+\end{equation}
+a straight line in winter temperature that can bend at $\theta$, chosen from 4--10\,$^\circ$C. We compared it with three alternatives:
+\begin{itemize}
+  \item \textbf{Forcing only:} no $W$ terms.
+  \item \textbf{Straight line:} one linear $W$ term.
+  \item \textbf{Chill--forcing:} bloom when the heat sum above 5\,$^\circ$C from February~1 reaches a requirement, and the requirement falls as chill days (daily mean 0--7.2\,$^\circ$C, November--February) increase.
+\end{itemize}
+The main test holds out each station's warmest 20\% of winters.
+
+Fitted separately at each station, a warmer winter delays bloom at all 22 stations with mean winter temperature of at least 7\,$^\circ$C. It advances bloom at all 20 stations below 3\,$^\circ$C (Figure~\ref{fig:chill}a). Pooled, bloom moves slightly earlier as winters warm up to about 7.5\,$^\circ$C, then later by almost 3 days per degree (Figure~\ref{fig:chill}b). On held-out warm winters, adding the bend cuts the median error at warm stations by about one day for first bloom and 1.4 days for full bloom, without hurting cold stations (Figure~\ref{fig:chill}c, Table~\ref{tab:chill}). A single straight-line winter term does badly the other way: on held-out cold winters it adds 0.8--1.5 days of error at cold stations. Splitting stations at weather-station moves and instrument changes leaves these results unchanged.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/chill_threshold_full.png}
+  \caption{Winter temperature and Somei-yoshino first bloom at 81 stations. (a) Effect of December--January temperature on bloom date at each station, with 95\% intervals, against the station's mean winter temperature. A straight line through the station effects crosses zero at 3.8\,$^\circ$C, below the bend, because the effects stay flat until about 4\,$^\circ$C. (b) Bloom date after removing station and spring-temperature effects, with the fitted bend (Eq.~\ref{eq:hinge}); shading is the 95\% station-bootstrap interval for $\theta$. (c) Held-out error on each warm station's warmest 20\% of winters.}
+  \label{fig:chill}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Bent-line model (Eq.~\ref{eq:hinge}) on 81 stations. Intervals are 95\% from 2,000 station bootstraps. RMSE values are medians on each station's warmest 20\% of winters, held out; ``change'' is the median paired difference from the forcing-only model (negative is better).}
+\label{tab:chill}
+\begin{tabular}{lrr}
+\toprule
+ & First bloom & Full bloom \\
+\midrule
+Bend $\theta$ ($^\circ$C) & 7.5 (5.5--8.0) & 7.0 (5.25--7.75) \\
+Slope below / above bend (days per $^\circ$C) & $-0.26$ / $+2.83$ & $-0.22$ / $+2.79$ \\
+Warm stations: RMSE forcing only $\to$ bent line (days) & 4.33 $\to$ 3.37 & 4.44 $\to$ 2.91 \\
+Warm stations: change (days) & $-1.05$ ($-1.26$, $-0.55$) & $-1.40$ ($-1.99$, $-1.26$) \\
+Warm stations improved & 19 of 22 & 22 of 23 \\
+Cold stations: change (days) & $-0.14$ & $-0.09$ \\
+Split at station moves: $\theta$ / warm change & 7.0 / $-1.00$ & 7.0 / $-1.45$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three subtropical island stations (Hachijojima, Miyakejima, Tanegashima) have the largest effects and errors. Warm winters often come before warm springs, so the winter effect is estimated alongside spring temperature, not apart from it. Chill days are counted from daily means, not hourly temperatures. Within these limits, it is the one change to a linear spring-temperature model in this report that consistently improved held-out predictions.
+
 \section{Summary}
 
 The evidence differs by question. The Kyoto chronology describes long-term change. Observed March temperature gives a station-specific association with modest predictive skill.
@@ -423,7 +472,7 @@ Overall, full bloom is earlier in both the historical Kyoto record and the moder
 
 For Kyoto, the March-temperature regression is the clearest single-station result: its 47-year expanding holdout has RMSE 2.52 days and predictive $R^2=0.693$. In the matched comparison with the shared process laws, the chronological station-specific February--March linear baseline has median RMSE 3.41/3.83 days and median predictive $R^2=0.554/0.315$ for first/full bloom. For an unseen station, the best-scoring baseline tested is pooled February--March temperature plus latitude, with LOSO median RMSE 4.46/4.90 days and predictive $R^2=0.363/0.135$. The calibrated degree-day model scores worse: chronological RMSE 5.99/6.01 days and $R^2=-0.482/-0.794$; LOSO RMSE 16.33/16.89 days and $R^2=-8.467/-10.916$.
 
-A separate station-specific window comparison further shows stage dependence: February--March has slightly lower median first-bloom RMSE (3.52 vs. 3.63 days; predictive $R^2=0.491$ vs. 0.427), while March has lower median full-bloom RMSE (3.49 vs. 3.82 days; predictive $R^2=0.366$ vs. 0.295). Thus the overall conclusion is a strong, simple linear-regression baseline whose predictor depends on the validation task, rather than one universal model. The project found neither a limit cycle nor a tipping point.
+A separate station-specific window comparison further shows stage dependence: February--March has slightly lower median first-bloom RMSE (3.52 vs. 3.63 days; predictive $R^2=0.491$ vs. 0.427), while March has lower median full-bloom RMSE (3.49 vs. 3.82 days; predictive $R^2=0.366$ vs. 0.295). Thus the overall conclusion is a strong, simple linear-regression baseline whose predictor depends on the validation task, rather than one universal model. The project found neither a limit cycle nor a tipping point. The one addition that did improve held-out predictions is a bend in the effect of winter temperature (Section~\ref{sec:chill}): above a December--January mean of about 7.5\,$^\circ$C, warmer winters delay Somei-yoshino bloom, and modelling this cuts the error on the warmest winters at warm stations by 1.0--1.4 days.
 
 % \begin{table}[H]
 % \centering
@@ -443,7 +492,7 @@ A separate station-specific window comparison further shows stage dependence: Fe
 
 \section{Limitations and next data}
 
-The historical Kyoto chronology comes from one site, modern station coverage is uneven, and species labels are incomplete. Stations also share regional climate. Confidence intervals and held-out scores describe only the samples and splits we used, so serial, spatial and measurement uncertainty remain. The three hourly seasons only test feasibility and cannot give cultivar thresholds or station-wide chill responses. Chill portions or a Dynamic Model would need longer hourly records and cultivar information. Sea-surface temperature and Kuroshio exposure will be added soon in future work.
+The historical Kyoto chronology comes from one site, modern station coverage is uneven, and species labels are incomplete. Stations also share regional climate. Confidence intervals and held-out scores describe only the samples and splits we used, so serial, spatial and measurement uncertainty remain. The three hourly seasons only test feasibility and cannot give cultivar thresholds. The winter bend in Section~\ref{sec:chill} uses daily means and one cultivar; its estimates for the warmest, subtropical island stations are the least certain. Chill portions or a Dynamic Model would need longer hourly records and cultivar information. Sea-surface temperature and Kuroshio exposure will be added soon in future work.
 
 \appendix
 \section{Extra network and response figure}

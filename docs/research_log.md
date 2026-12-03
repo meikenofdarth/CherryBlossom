@@ -869,3 +869,5 @@ Switch points are S1 (station β_W regressed on station mean Tw) and S2 (pooled 
 - `plots/chill_full/chill_threshold_full.png`
 
 A one-line fix in `chill_threshold_pilot.run_validation` drops test units with no training seasons before computing forcing. It does not change any pilot output.
+
+**Report (2026-12-03):** Added §9 "Does a warm winter delay bloom?" to `report.tex`: Eq. 5, the figure `images/chill_threshold_full.png`, Table 6, and one sentence each in the abstract, data section, summary and limitations. Ledger rows CL38–CL40. Local Tectonic build succeeds with no undefined references.
