@@ -11,6 +11,8 @@ limit-cycle/recurrence investigation.
 
 ## Current status
 
+For the compact current state, read [`PROJECT_STATUS.md`](PROJECT_STATUS.md). H44's three-season hourly pilot and corrected chill-hour totals are now included there and in the research log.
+
 - Historical JMA phenology and daily mean temperatures show strong temperature
   associations, but a simple 400-degree-day rule is not calibrated.
 - Daily JMA mean temperature is available for 20 stations over November--May.
@@ -64,11 +66,26 @@ limit-cycle/recurrence investigation.
    authoritative dataset documentation; do not infer that a covariate matters
    simply because it is available.
 
+## Compact default packet for AI recommendations
+
+For a focused recommendation request, attach no more than these five documents:
+
+1. `PROJECT_STATUS.md` — current evidence and project decision point.
+2. `FINAL_REPORT_BRIEF.md` — scope and scientific guardrails.
+3. `reportNew.tex` — what the report already says.
+4. `claims_ledger.csv` — traceable result summaries and sources.
+5. This handoff — the literature-search task and requested output.
+
+Add `reference_paper_notes.md` only if the model needs the detailed tipping-paper comparison. Add `data_inventory.md` only when asking it to assess data access. Do not attach raw CSVs or scripts for a literature-based recommendation unless the model identifies a specific result that needs checking. `research_log.md` is the audit trail if the compact packet is insufficient.
+
+As of 2026-11-12, analysis is complete through H44 and the project is in report-finalization. After the professor reviews the report, recommendations should compare (a) closing the analysis and preparing the presentation, (b) the gated Kyoto hourly extension requiring at least 25 qualifying seasons, and (c) a separately scoped multi-station study focused on species metadata and out-of-sample transfer.
+
 ## Exact files to attach
 
 ### Essential project context
 
-- `docs/suggestions.txt`
+- `archive/docs/suggestions.txt` (original supplied research prompt; optional context)
+- `docs/PROJECT_STATUS.md`
 - `docs/research_log.md`
 - `docs/data_inventory.md`
 - `docs/research_roadmap.md`
@@ -80,6 +97,9 @@ limit-cycle/recurrence investigation.
 - `data/daily_thermal_baseline_scores.csv`
 - `data/shared_two_threshold_scores.csv`
 - `data/jma_chill_forcing_validation_scores.csv`
+- `data/jma_hourly_kyoto_pilot.csv`
+- `data/jma_hourly_kyoto_2022_23.csv`
+- `data/jma_hourly_kagoshima_2022_23.csv`
 - `data/temp_dist_nested_scores.csv`
 - `data/env_dist_nested_scores.csv`
 - `data/jma_extremes_validation_summary.csv`

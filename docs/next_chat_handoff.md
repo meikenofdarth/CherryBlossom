@@ -1,3 +1,5 @@
+> **Current-session authority:** Use [`FINAL_REPORT_BRIEF.md`](FINAL_REPORT_BRIEF.md) and [`FINAL_REPORT_PLAN.md`](FINAL_REPORT_PLAN.md) for the report scope and next steps. This handoff preserves older continuation notes; its “defer documentation” instruction and open-question list are superseded. H44 is now planned for the main text under the hourly addendum. See [`PROJECT_STATUS.md`](PROJECT_STATUS.md) and [`research_log.md`](research_log.md) for current results.
+
 # Next Chat Handoff
 
 ## Project Goal
@@ -76,39 +78,39 @@ Four representative stations (Kyoto, Wakkanai, Kagoshima and Osaka) were audited
 Key outputs:
 
 - `data/advanced_dynamics_station_audit.csv`
-- `data/phase_space_smoothing_sensitivity.csv`
-- `data/phase_space_oscillation_screen.csv`
-- `data/phase_space_recurrence_audit.csv`
-- `data/recurrence_model_holdout_scores.csv`
-- `data/recurrence_model_holdout_predictions.csv`
+- `archive/data/phase_space_smoothing_sensitivity.csv`
+- `archive/data/phase_space_oscillation_screen.csv`
+- `archive/data/phase_space_recurrence_audit.csv`
+- `archive/data/recurrence_model_holdout_scores.csv`
+- `archive/data/recurrence_model_holdout_predictions.csv`
 - `docs/research_log.md` entries H27-H30
 
 ## Key Files
 
-- Overview: [project_summary.md](project_summary.md)
+- Current project status: [PROJECT_STATUS.md](PROJECT_STATUS.md)
 - Research history: [research_log.md](research_log.md)
-- Architecture: [research_architecture_plan.md](research_architecture_plan.md)
-- Current summary: [project_summary.md](project_summary.md)
+- Research priorities: [research_roadmap.md](research_roadmap.md)
+- Plot lineage: [plot_lineage.md](plot_lineage.md)
 - Reference paper notes: [reference_paper_notes.md](reference_paper_notes.md)
 - Canonical phenology: `data/station_year_phenology.csv`
 - Canonical JMA weather join: `data/station_year_weather_jma.csv`
-- JMA daily data: `data/jma_daily_observed_streaming.csv`
+- JMA November--May daily data: `data/jma_daily_nov_may_available.csv`
 - JMA weather validation: `data/jma_weather_validation.txt`
-- Kyoto equation results: `data/kyoto_jma_degree_day_results.csv`
+- Kyoto equation results: `archive/data/kyoto_jma_degree_day_results.csv`
 - JMA station sensitivity: `data/station_temperature_sensitivity_jma.csv`
 - 73-station duration trend vs latitude: `data/station_duration_slope_latitude_jma.csv`
-- 20-station duration-temperature slope vs latitude: `data/station_duration_temperature_slope_latitude_jma.csv`
-- JMA moving equilibrium: `data/station_moving_equilibrium_jma.csv`
+- 20-station duration-temperature slope vs latitude: `archive/data/station_duration_temperature_slope_latitude_jma.csv`
+- JMA moving equilibrium: `archive/data/station_moving_equilibrium_jma.csv`
 
 ## Main Commands
 
 ```bash
 python3 scripts/build_station_year_table.py
 python3 scripts/build_jma_weather_table.py
-WEATHER_FILE=data/station_year_weather_jma.csv python3 scripts/station_physical_analysis.py
+WEATHER_FILE=data/station_year_weather_jma.csv python3 archive/scripts/station_physical_analysis.py
 WEATHER_FILE=data/station_year_weather_jma.csv python3 scripts/jma_temperature_sensitivity.py
-WEATHER_FILE=data/station_year_weather_jma.csv python3 scripts/station_moving_equilibrium.py
-python3 scripts/jma_degree_day_model.py
+WEATHER_FILE=data/station_year_weather_jma.csv python3 archive/scripts/station_moving_equilibrium.py
+python3 archive/scripts/jma_degree_day_model.py
 python3 -m py_compile scripts/*.py
 ```
 
@@ -142,6 +144,6 @@ Conclusion: the smooth curves are useful exploratory depictions, but current ana
 
 The bounded JMA hourly-temperature feasibility check for the Gemini chilling/forcing plan now includes Kyoto 2021--22, Kyoto 2022--23, and Kagoshima 2022--23. The retained one-off analysis is `scripts/h44_hourly_reconstruction_check.py`; it documents timestamp assignment, Linvill and piecewise-linear timing, daily-extrema matching, and chill-hour scoring. Each source file has 5,088 consecutive complete hourly records (quality 8, homogeneity 1), and each 5,040-hour interior season matches existing daily extrema. Correct observed 0--7.2 °C chill-hour counts are 1,790, 1,465, and 606. The piecewise method has lower hourly RMSE in all three seasons, but reconstructed chill counts remain biased and Kagoshima's total-error direction differs from Kyoto. Full metrics and limits are in H44 of `docs/research_log.md` and the corresponding block in `docs/research_roadmap.md`.
 
-**Immediate next step:** The Kagoshima comparison is complete. Keep this as a narrow feasibility result; do not infer cultivar thresholds or launch a broad hourly fetch. If continuing the Gemini plan, use observed hourly data for any chill-portion diagnostic and design validation separately before constructing synthetic hourly histories. The user authorized a small script for this comparison; no additional script is needed for the completed task. The report remains deferred.
+**Immediate next step:** The Kagoshima comparison is complete. Keep this as a narrow feasibility result; do not infer cultivar thresholds or launch a broad hourly fetch. If continuing the Gemini plan, use observed hourly data for any chill-portion diagnostic and design validation separately before constructing synthetic hourly histories. The user authorized a small script for this comparison; no additional script is needed for the completed task. Report writing was later authorized. Current direction: follow `docs/PROJECT_STATUS.md` and `docs/FINAL_REPORT_PLAN.md`; the H44 analysis is complete and the active report is `docs/reportNew.tex`. Finish the claim-to-ledger audit, then compile in Overleaf.
 
 **Relevant files:** `docs/research_log.md` (H44), `docs/research_roadmap.md` (hourly feasibility gate), `scripts/h44_hourly_reconstruction_check.py`, `data/jma_daily_extremes.csv`, and the three Kyoto/Kagoshima hourly CSVs under `data/`.

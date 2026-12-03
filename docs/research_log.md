@@ -12,9 +12,9 @@ For each major analysis, record:
 - **Decision:** how the result affects the project.
 - **Files:** scripts, data and plots used.
 
-The project summary in [project_summary.md](project_summary.md) is the current presentation and report overview. This log is the more detailed history behind it.
+The compact current synthesis is in [PROJECT_STATUS.md](PROJECT_STATUS.md). Older summaries are preserved in `../archive/docs/`. This log is the detailed history behind the current status.
 
-The forward-looking modelling architecture is in [research_architecture_plan.md](research_architecture_plan.md). Use it to choose the next experiment, then record the result here.
+Use [research_roadmap.md](research_roadmap.md) for current priorities. The earlier architecture plan is preserved in `../archive/docs/` as historical context.
 
 ## Current Workflow
 
@@ -39,7 +39,7 @@ The forward-looking modelling architecture is in [research_architecture_plan.md]
 
 **Decision:** **Supported for the modern period.** The data do not show a strong uniform trend throughout the entire 1200-year record, but they do show a clear modern advance, especially after approximately 1850.
 
-**Files:** [kyoto_master_analysis.py](../scripts/kyoto_master_analysis.py), [kyoto_results.txt](../data/kyoto_results.txt), [step1_doy_vs_year.png](../plots/step1_doy_vs_year.png), [doy_trends_split.png](../plots/doy_trends_split.png).
+**Files:** [kyoto_master_analysis.py](../archive/scripts/kyoto_master_analysis.py), [kyoto_results.txt](../archive/data/kyoto_results.txt), [step1_doy_vs_year.png](../plots/step1_doy_vs_year.png), [doy_trends_split.png](../plots/doy_trends_split.png).
 
 ### H2: Warmer March temperatures are associated with earlier Kyoto bloom
 
@@ -49,7 +49,7 @@ The forward-looking modelling architecture is in [research_architecture_plan.md]
 
 **Decision:** **Strongly supported as an observational association.** It is not a claim that temperature is the only cause.
 
-**Files:** [kyoto_master_analysis.py](../scripts/kyoto_master_analysis.py), [kyoto_corrected_analysis.py](../scripts/kyoto_corrected_analysis.py), [kyoto_results.txt](../data/kyoto_results.txt), [kyoto_observed_doy_vs_temperature.png](../plots/kyoto_observed_doy_vs_temperature.png).
+**Files:** [kyoto_master_analysis.py](../archive/scripts/kyoto_master_analysis.py), [kyoto_corrected_analysis.py](../scripts/kyoto_corrected_analysis.py), [kyoto_results.txt](../archive/data/kyoto_results.txt), [kyoto_observed_doy_vs_temperature.png](../plots/kyoto_observed_doy_vs_temperature.png).
 
 ### H3: The original very high Kyoto temperature fit was valid
 
@@ -59,7 +59,7 @@ The forward-looking modelling architecture is in [research_architecture_plan.md]
 
 **Decision:** **Rejected.** Temperature claims use observed-temperature years only. The old mixed-temperature figures are retained as exploratory history but excluded from final evidence.
 
-**Files:** [step2_doy_vs_temp.png](../plots/step2_doy_vs_temp.png), [step2_temp_residuals.png](../plots/step2_temp_residuals.png), [kyoto_corrected_analysis.py](../scripts/kyoto_corrected_analysis.py).
+**Files:** [step2_doy_vs_temp.png](../archive/plots/step2_doy_vs_temp.png), `step2_temp_residuals.png` (not present in the current tree), [kyoto_corrected_analysis.py](../scripts/kyoto_corrected_analysis.py).
 
 ### H4: The observed Kyoto temperature model has major residual dependence or an unexplained recent shift
 
@@ -69,7 +69,7 @@ The forward-looking modelling architecture is in [research_architecture_plan.md]
 
 **Decision:** **No strong evidence found.** The model is not perfect, but these checks do not show strong autocorrelation or a statistically clear recent residual shift.
 
-**Files:** [kyoto_master_analysis.py](../scripts/kyoto_master_analysis.py), [kyoto_corrected_analysis.py](../scripts/kyoto_corrected_analysis.py), [residuals_vs_year_observed.png](../plots/residuals_vs_year_observed.png).
+**Files:** [kyoto_master_analysis.py](../archive/scripts/kyoto_master_analysis.py), [kyoto_corrected_analysis.py](../scripts/kyoto_corrected_analysis.py); `residuals_vs_year_observed.png` is not present in the current `plots/` tree.
 
 ### H5: The temperature sensitivity changed after 1950
 
@@ -79,7 +79,7 @@ The forward-looking modelling architecture is in [research_architecture_plan.md]
 
 **Decision:** **Not supported by this test.** There is no strong evidence that the March-temperature slope changed after 1950.
 
-**Files:** [kyoto_master_analysis.py](../scripts/kyoto_master_analysis.py), [kyoto_results.txt](../data/kyoto_results.txt).
+**Files:** [kyoto_master_analysis.py](../archive/scripts/kyoto_master_analysis.py), [kyoto_results.txt](../archive/data/kyoto_results.txt).
 
 ### H6: Most Japanese stations show earlier full bloom
 
@@ -91,7 +91,7 @@ The result is stable across additional windows. For Not stated stations, the neg
 
 **Decision:** **Strongly supported as a consistent station-network pattern.** This is reported using station shares and medians, not as 90 independent tests.
 
-**Files:** [jma_deep_checks.py](../scripts/jma_deep_checks.py), [jma_window_robustness.py](../scripts/jma_window_robustness.py), [jma_trend_histogram.py](../scripts/jma_trend_histogram.py), [histogram_full_trends.png](../plots/histogram_full_trends.png).
+**Files:** [jma_deep_checks.py](../archive/scripts/jma_deep_checks.py), [jma_window_robustness.py](../scripts/jma_window_robustness.py), [jma_trend_histogram.py](../scripts/jma_trend_histogram.py), [histogram_full_trends.png](../plots/histogram_full_trends.png).
 
 ### H7: Bloom duration has no meaningful geographic structure
 
@@ -103,7 +103,7 @@ The national duration median is window-sensitive: Not stated values are **+0.30,
 
 **Decision:** **Rejected in its simple national form.** A near-zero national median does not mean duration is spatially uniform. The regional pattern is promising but needs a model that accounts for temperature, latitude, station history and shared weather.
 
-**Files:** [jma_latitude_analysis.py](../scripts/jma_latitude_analysis.py), [jma_window_robustness.py](../scripts/jma_window_robustness.py), [latitude_regressions.png](../plots/latitude_regressions.png), [aikawa_trend.png](../plots/aikawa_trend.png), [sparse_trend.png](../plots/sparse_trend.png).
+**Files:** [jma_latitude_analysis.py](../scripts/jma_latitude_analysis.py), [jma_window_robustness.py](../scripts/jma_window_robustness.py), [latitude_regressions.png](../plots/latitude_regressions.png), [aikawa_trend.png](../archive/plots/aikawa_trend.png), [sparse_trend.png](../archive/plots/sparse_trend.png).
 
 ### H8: The station coordinates are accurate enough for geographic analysis
 
@@ -133,7 +133,7 @@ The national duration median is window-sensitive: Not stated values are **+0.30,
 
 **Decision:** **Not supported in the current implementation.** The thermal-sum idea remains biologically meaningful, but the threshold, base temperature, starting date and chilling treatment need calibration. The comparison should later be repeated with out-of-sample evaluation.
 
-**Files:** [step4_physical_equation.py](../scripts/step4_physical_equation.py), [step4_physical_equation.png](../plots/step4_physical_equation.png).
+**Files:** [step4_physical_equation.py](../archive/scripts/step4_physical_equation.py), [step4_physical_equation.png](../archive/plots/step4_physical_equation.png).
 
 ### H11: Aikawa is representative of the national station trend
 
@@ -143,7 +143,7 @@ The national duration median is window-sensitive: Not stated values are **+0.30,
 
 **Decision:** **Rejected as a station-level generalization.** Aikawa is a useful counterexample showing that national consistency does not mean every station has the same trend.
 
-**Files:** [aikawa_trend.png](../plots/aikawa_trend.png).
+**Files:** [aikawa_trend.png](../archive/plots/aikawa_trend.png).
 
 ### H12: The sparsest station can support a strong trend conclusion
 
@@ -153,7 +153,7 @@ The national duration median is window-sensitive: Not stated values are **+0.30,
 
 **Decision:** **Rejected.** Sparse station results are descriptive only and should not carry the main conclusion.
 
-**Files:** [sparse_trend.png](../plots/sparse_trend.png).
+**Files:** [sparse_trend.png](../archive/plots/sparse_trend.png).
 
 ### H13: A canonical station-year table can provide one consistent input for later models
 
@@ -193,7 +193,7 @@ The national duration median is window-sensitive: Not stated values are **+0.30,
 
 **Decision:** **Not supported as a useful raw annual station model.** The phase-space figure remains diagnostic, but annual bloom DOY is dominated by external forcing and noise rather than a simple autonomous restoring force.
 
-**Files:** [station_physical_analysis.py](../scripts/station_physical_analysis.py), [station_restoring_force.csv](../data/station_restoring_force.csv), [station_phase_space_selected.png](../plots/station_phase_space_selected.png).
+**Files:** [station_physical_analysis.py](../archive/scripts/station_physical_analysis.py), [station_restoring_force.csv](../archive/data/station_restoring_force.csv), [station_phase_space_selected.png](../archive/plots/station_phase_space_selected.png).
 
 ### H17: The simple 400-degree model beats the linear model on a proper held-out split
 
@@ -203,7 +203,7 @@ The national duration median is window-sensitive: Not stated values are **+0.30,
 
 **Decision:** **Inconclusive but honestly validated.** The fixed degree-day model has lower test RMSE on this split but is not proven generally superior.
 
-**Files:** [station_physical_analysis.py](../scripts/station_physical_analysis.py), [step4_physical_equation.png](../plots/step4_physical_equation.png).
+**Files:** [station_physical_analysis.py](../archive/scripts/station_physical_analysis.py), [step4_physical_equation.png](../archive/plots/step4_physical_equation.png).
 
 ### H18: The reference tipping-point model can be transferred directly to cherry bloom data
 
@@ -213,7 +213,7 @@ The national duration median is window-sensitive: Not stated values are **+0.30,
 
 **Decision:** **Not directly transferable as a tipping-point claim.** Use the paper to motivate a simple temperature-forced moving-equilibrium model as a future exploratory comparison, not to claim that cherry flowering has already demonstrated a climatic tipping point.
 
-**Files:** [reference_paper_notes.md](reference_paper_notes.md), [jb_etal_chaos_tippingpts.pdf](jb_etal_chaos_tippingpts.pdf), [station_physical_analysis.py](../scripts/station_physical_analysis.py), [station_restoring_force.csv](../data/station_restoring_force.csv).
+**Files:** [reference_paper_notes.md](reference_paper_notes.md), [jb_etal_chaos_tippingpts.pdf](jb_etal_chaos_tippingpts.pdf), [station_physical_analysis.py](../archive/scripts/station_physical_analysis.py), [station_restoring_force.csv](../archive/data/station_restoring_force.csv).
 
 ### H19: A temperature-forced moving-equilibrium model improves station dynamics
 
@@ -229,7 +229,7 @@ using only consecutive years, training through 1990 and testing after 1990. Here
 
 **Decision:** **Exploratory only.** The model provides a useful bridge to the reference paper's moving-equilibrium language and is slightly better on median held-out error, but the improvement is not decisive and its parameters are uncertain. One station's interval excludes zero, while the other 18 include zero. No tipping point or regime change is demonstrated.
 
-**Files:** [station_moving_equilibrium.py](../scripts/station_moving_equilibrium.py), [station_moving_equilibrium.csv](../data/station_moving_equilibrium.csv), [station_moving_equilibrium.png](../plots/station_moving_equilibrium.png).
+**Files:** [station_moving_equilibrium.py](../archive/scripts/station_moving_equilibrium.py), [station_moving_equilibrium.csv](../archive/data/station_moving_equilibrium.csv), [station_moving_equilibrium.png](../archive/plots/station_moving_equilibrium.png).
 
 ### H20: Official JMA daily temperatures can replace the Open-Meteo weather layer
 
@@ -249,7 +249,7 @@ using only consecutive years, training through 1990 and testing after 1990. Here
 
 **Decision:** **Supported as a regional association, with source-corrected coefficients.**
 
-**Files:** [station_physical_analysis.py](../scripts/station_physical_analysis.py), [station_temperature_sensitivity_jma.csv](../data/station_temperature_sensitivity_jma.csv), [station_year_weather_jma.csv](../data/station_year_weather_jma.csv).
+**Files:** [station_physical_analysis.py](../archive/scripts/station_physical_analysis.py), [station_temperature_sensitivity_jma.csv](../data/station_temperature_sensitivity_jma.csv), [station_year_weather_jma.csv](../data/station_year_weather_jma.csv).
 
 ### H22: The fixed 400-degree model is accurate with official JMA daily temperatures
 
@@ -259,7 +259,7 @@ using only consecutive years, training through 1990 and testing after 1990. Here
 
 **Decision:** **Rejected as an accurate fixed model.** It remains a transparent mechanistic baseline, not a final physical equation.
 
-**Files:** [jma_degree_day_model.py](../scripts/jma_degree_day_model.py), [kyoto_jma_degree_day_results.csv](../data/kyoto_jma_degree_day_results.csv).
+**Files:** [jma_degree_day_model.py](../archive/scripts/jma_degree_day_model.py), [kyoto_jma_degree_day_results.csv](../archive/data/kyoto_jma_degree_day_results.csv).
 
 ### H23: The moving-equilibrium model is superior with official JMA temperatures
 
@@ -269,7 +269,7 @@ using only consecutive years, training through 1990 and testing after 1990. Here
 
 **Decision:** **Rejected as a final superior model.** Retain as exploratory dynamics framing only.
 
-**Files:** [station_moving_equilibrium.py](../scripts/station_moving_equilibrium.py), [station_moving_equilibrium_jma.csv](../data/station_moving_equilibrium_jma.csv), [station_moving_equilibrium_jma.png](../plots/station_moving_equilibrium_jma.png).
+**Files:** [station_moving_equilibrium.py](../archive/scripts/station_moving_equilibrium.py), [station_moving_equilibrium_jma.csv](../archive/data/station_moving_equilibrium_jma.csv), [station_moving_equilibrium_jma.png](../archive/plots/station_moving_equilibrium_jma.png).
 
 ### H24: The two latitude coefficients are duplicate calculations
 
@@ -279,17 +279,17 @@ using only consecutive years, training through 1990 and testing after 1990. Here
 
 **Decision:** **Resolved.** Both are exploratory regional associations, but they should be reported as separate analyses with separate tables.
 
-**Files:** [station_duration_slope_latitude_jma.csv](../data/station_duration_slope_latitude_jma.csv), [station_duration_temperature_slope_latitude_jma.csv](../data/station_duration_temperature_slope_latitude_jma.csv), [station_physical_analysis.py](../scripts/station_physical_analysis.py).
+**Files:** [station_duration_slope_latitude_jma.csv](../data/station_duration_slope_latitude_jma.csv), [station_duration_temperature_slope_latitude_jma.csv](../archive/data/station_duration_temperature_slope_latitude_jma.csv), [station_physical_analysis.py](../archive/scripts/station_physical_analysis.py).
 
 ### H25: The fixed degree-day RMSE ordering indicates a code bug
 
-**Test:** Recompute the saved JMA degree-day RMSE values directly from [kyoto_jma_degree_day_results.csv](../data/kyoto_jma_degree_day_results.csv), separating fixed degree-day predictions from the linear model fitted only on training years.
+**Test:** Recompute the saved JMA degree-day RMSE values directly from [kyoto_jma_degree_day_results.csv](../archive/data/kyoto_jma_degree_day_results.csv), separating fixed degree-day predictions from the linear model fitted only on training years.
 
 **Result:** The reported values reproduce exactly: fixed degree-day RMSE **9.3941** train and **7.2938** test; linear RMSE **2.3138** train and **4.0473** test. The degree-day prediction is fixed and not fitted on the training data, so its test error being lower than its train error is possible by chance and is not, by itself, a bug.
 
 **Decision:** **Resolved, but the model remains weak.** The fixed 400-degree model is not adopted as the final equation because its JMA test error is worse than the linear model.
 
-**Files:** [jma_degree_day_model.py](../scripts/jma_degree_day_model.py), [kyoto_jma_degree_day_results.csv](../data/kyoto_jma_degree_day_results.csv).
+**Files:** [jma_degree_day_model.py](../archive/scripts/jma_degree_day_model.py), [kyoto_jma_degree_day_results.csv](../archive/data/kyoto_jma_degree_day_results.csv).
 
 ### H26: The simple JMA linear temperature equation is the most defensible final model
 
@@ -315,7 +315,7 @@ The slope 95% CI is **[−3.305, −2.450]** days/$^\circ$C. This model is simpl
 
 **Decision:** **Limit-cycle interpretation remains unsubstantiated.** Treat the smooth curves as exploratory phase-space summaries. Continue by separating long-term trends from possible recurrence, then test recurrence in the observations and against independent climate drivers.
 
-**Files:** [phase_space_smoothing_sensitivity.py](../scripts/phase_space_smoothing_sensitivity.py), [phase_space_smoothing_sensitivity.csv](../data/phase_space_smoothing_sensitivity.csv), [station audit](../data/advanced_dynamics_station_audit.csv), [sensitivity plots](../plots/phase_space_smoothing_sensitivity/).
+**Files:** [phase_space_smoothing_sensitivity.py](../scripts/phase_space_smoothing_sensitivity.py), [phase_space_smoothing_sensitivity.csv](../archive/data/phase_space_smoothing_sensitivity.csv), [station audit](../data/advanced_dynamics_station_audit.csv), [sensitivity plots](../plots/phase_space_smoothing_sensitivity/).
 
 ### H28: Detrended annual bloom dates contain candidate periodic peaks, not validated cycles
 
@@ -325,7 +325,7 @@ The slope 95% CI is **[−3.305, −2.450]** days/$^\circ$C. This model is simpl
 
 **Decision:** **No validated periodic component established.** These results prioritize follow-up recurrence and climate-driver tests, rather than support a limit-cycle claim. Candidate periods should not be reported as estimated biological cycles at this stage.
 
-**Files:** [phase_space_oscillation_screen.py](../scripts/phase_space_oscillation_screen.py), [phase_space_oscillation_screen.csv](../data/phase_space_oscillation_screen.csv), [screen plots](../plots/phase_space_oscillation_screen/).
+**Files:** [phase_space_oscillation_screen.py](../scripts/phase_space_oscillation_screen.py), [phase_space_oscillation_screen.csv](../archive/data/phase_space_oscillation_screen.csv), [screen plots](../plots/phase_space_oscillation_screen/).
 
 ### H29: Smoothed phase-space paths show repeatable closed cycles
 
@@ -335,7 +335,7 @@ The slope 95% CI is **[−3.305, −2.450]** days/$^\circ$C. This model is simpl
 
 **Decision:** **No repeatable closed orbit established.** Endpoint proximity and close state returns vary with representation, while raw derivative paths are noisy. The temperature plane supports the already observed inverse bloom-temperature relationship but does not demonstrate a recurring forced cycle.
 
-**Files:** [phase_space_recurrence_audit.py](../scripts/phase_space_recurrence_audit.py), [phase_space_recurrence_audit.csv](../data/phase_space_recurrence_audit.csv), [recurrence plots](../plots/phase_space_recurrence_audit/).
+**Files:** [phase_space_recurrence_audit.py](../scripts/phase_space_recurrence_audit.py), [phase_space_recurrence_audit.csv](../archive/data/phase_space_recurrence_audit.csv), [recurrence plots](../plots/phase_space_recurrence_audit/).
 
 ### H30: Periodic models improve held-out bloom-date predictions
 
@@ -345,7 +345,7 @@ The slope 95% CI is **[−3.305, −2.450]** days/$^\circ$C. This model is simpl
 
 **Decision:** **No held-out evidence that a periodic bloom component improves prediction.** Temperature-only remains the strongest median baseline in this small representative set. The result is exploratory, with four stations and one temporal split; the periodic search is not evidence for an autonomous limit cycle.
 
-**Files:** [validate_recurrence_models.py](../scripts/validate_recurrence_models.py), [holdout scores](../data/recurrence_model_holdout_scores.csv), [test predictions](../data/recurrence_model_holdout_predictions.csv), [prediction plots](../plots/recurrence_model_holdout/).
+**Files:** [validate_recurrence_models.py](../scripts/validate_recurrence_models.py), [holdout scores](../archive/data/recurrence_model_holdout_scores.csv), [test predictions](../archive/data/recurrence_model_holdout_predictions.csv), [prediction plots](../plots/recurrence_model_holdout/).
 
 ### H31: Do Wakkanai's loop-like phase paths generalize across well-sampled stations?
 
@@ -422,7 +422,7 @@ When a substantial new analysis is completed:
 
 **Decision:** Do not adopt this as a validated physiological model. Carry the candidates into held-out tests and compare with the empirical temperature baseline.
 
-**Files:** [candidate script](../scripts/jma_chill_forcing_candidates.py), [candidate scores](../data/jma_chill_forcing_candidates.csv), [predictions](../data/jma_chill_forcing_candidate_predictions.csv), [plot](../plots/jma_chill_forcing_candidates.png), [seasonal JMA extension](../data/jma_daily_seasonal_extension.csv).
+**Files:** [candidate script](../scripts/jma_chill_forcing_candidates.py), [candidate scores](../data/jma_chill_forcing_candidates.csv), [predictions](../archive/data/jma_chill_forcing_candidate_predictions.csv), [plot](../plots/jma_chill_forcing_candidates.png), [seasonal JMA extension](../data/jma_daily_seasonal_extension.csv).
 
 ### H34: Thermal-threshold models transfer poorly across stations
 
@@ -432,7 +432,7 @@ When a substantial new analysis is completed:
 
 **Decision:** The chronological comparison suggests a possible within-station benefit from a tuned thermal threshold, but the cross-station result does not generalize. The chill proxy adds no consistent value. Keep the station-specific temperature regression as the reliable baseline and treat the physical candidates as exploratory.
 
-**Files:** [validation script](../scripts/validate_chill_forcing_models.py), [scores](../data/jma_chill_forcing_validation_scores.csv), [predictions](../data/jma_chill_forcing_validation_predictions.csv), [plot](../plots/jma_chill_forcing_validation.png).
+**Files:** [validation script](../scripts/validate_chill_forcing_models.py), [scores](../data/jma_chill_forcing_validation_scores.csv), [predictions](../archive/data/jma_chill_forcing_validation_predictions.csv), [plot](../plots/jma_chill_forcing_validation.png).
 
 ### H35: Expanded five-step follow-up does not support a limit-cycle claim
 
@@ -460,7 +460,7 @@ When a substantial new analysis is completed:
 
 **Limitations and decision:** Candidates were nominated using an exploratory screen of the full record, including chronological test years. These are exploratory holdout comparisons, not an untouched confirmatory test. The many nominal intervals are not multiplicity-adjusted, and Open-Meteo humidity/sunshine/DTR have not yet been validated against JMA. The evidence suggests small gains may exist, especially for JMA-derived temperature-distribution features, but does not establish a generally improved predictor. Validate weather variables against JMA and freeze a compact feature set before a new confirmatory temporal split.
 
-**Files:** [validation script](../scripts/validate_temp_distribution_models.py), [scores](../data/temp_dist_model_scores.csv), [predictions](../data/temp_dist_model_predictions.csv), [paired bootstrap summary](../data/temp_dist_model_summary.csv).
+**Files:** [validation script](../scripts/validate_temp_distribution_models.py), [scores](../data/temp_dist_model_scores.csv), [predictions](../archive/data/temp_dist_model_predictions.csv), [paired bootstrap summary](../data/temp_dist_model_summary.csv).
 
 ### H37: Broad chill/forcing grid is exploratory and does not validate a chilling benefit
 
@@ -470,7 +470,7 @@ When a substantial new analysis is completed:
 
 **Decision:** Retain the earlier leakage-controlled result (H34) as the interpretable evidence: the simple chilling term did not improve transfer over forcing-only, and both performed worse than the temperature-plus-latitude baseline in LOSO. Do not infer a chilling benefit from the grid winners. A defensible follow-up would select model settings entirely within training data and compare only a small prespecified set against the linear baseline on an untouched temporal period.
 
-**Files:** [grid script](../scripts/fit_chill_force_grid.py), [scores](../data/chill_force_grid_scores.csv), [predictions](../data/chill_force_grid_predictions.csv).
+**Files:** [grid script](../archive/scripts/fit_chill_force_grid.py), [scores](../data/chill_force_grid_scores.csv), [predictions](../archive/data/chill_force_grid_predictions.csv).
 
 ### H38: Training-only selection of JMA temperature-distribution features gives small, mixed gains
 
@@ -480,7 +480,7 @@ When a substantial new analysis is completed:
 
 **Decision:** JMA mean-temperature distribution summaries may add modest predictive information, but this is not a stable physical response law and does not establish a strong improvement. These folds reduce leakage from feature selection; the candidate pool was still motivated by an earlier full-record exploratory screen. See the scores, per-fold predictions, and summary files.
 
-**Files:** [nested validation script](../scripts/validate_temp_distribution_nested.py), [scores](../data/temp_dist_nested_scores.csv), [predictions](../data/temp_dist_nested_predictions.csv), [summary](../data/temp_dist_nested_summary.csv).
+**Files:** [nested validation script](../scripts/validate_temp_distribution_nested.py), [scores](../data/temp_dist_nested_scores.csv), [predictions](../archive/data/temp_dist_nested_predictions.csv), [summary](../data/temp_dist_nested_summary.csv).
 
 ### H39: Open-Meteo maximum temperature is a repeated nested predictor; other environmental features are inconclusive
 
@@ -490,11 +490,11 @@ When a substantial new analysis is completed:
 
 **Limitations and decision:** This is promising evidence that the daily temperature distribution, especially its maximum, may carry information beyond the JMA February--March mean. It remains exploratory: the candidate pool was informed by prior full-record screening; there are only 16--18 test stations; and Open-Meteo daily max/min have not been validated against JMA station observations. The project’s official daily file currently stores JMA daily mean temperature only. JMA’s archive offers daily maximum and minimum temperature observations, but retrieving the historical station-month series requires a separate substantial request. Validate the grid Tmax/Tmin against JMA before making a biological claim. No direct JMA comparison exists for the Open-Meteo humidity/pressure/sunshine variables in the current files.
 
-**Files:** [nested environmental validation script](../scripts/validate_env_distribution_nested.py), [scores](../data/env_dist_nested_scores.csv), [predictions](../data/env_dist_nested_predictions.csv), [summary](../data/env_dist_nested_summary.csv), [weather-source validation summary](../data/weather_source_daily_validation_summary.csv).
+**Files:** [nested environmental validation script](../scripts/validate_env_distribution_nested.py), [scores](../data/env_dist_nested_scores.csv), [predictions](../archive/data/env_dist_nested_predictions.csv), [summary](../data/env_dist_nested_summary.csv), [weather-source validation summary](../data/weather_source_daily_validation_summary.csv).
 
 ### H40: File audit narrows the proposed JMA max/min fetch
 
-**Audit:** The workspace currently contains 85 Python scripts and 117 CSV files. Most CSVs are derived scores, predictions, bootstrap samples, or intermediate tables rather than independent source data. A practical file map and current working set are in `docs/project_file_audit.md`.
+**Audit:** At the time of this 2026-10-23 audit, the workspace contained 85 Python scripts and 117 CSV files. Most CSVs are derived scores, predictions, bootstrap samples, or intermediate tables rather than independent source data. The historical audit is preserved in `../archive/docs/project_file_audit.md`; current inventories are `docs/data_inventory.md` and `docs/plot_lineage.md`.
 
 **Correction to earlier data notes:** The current Open-Meteo multivariable file has 20 sites, while only 18 have complete pre-bloom Tmax/Tmin features and enter the nested environmental screen. The JMA max/min output is already partially populated. Its manifest grew during this audit; at the latest read it contained 620 completed keys (Wakkanai 504, Asahikawa 116), so a fetch appears to be in progress. The default fetch script would request 10,080 station-month pages (20 sites × 72 years × 7 months), not the previously stated 9,072. I did not start or stop the fetch.
 
@@ -510,7 +510,7 @@ When a substantial new analysis is completed:
 
 **Decision:** The direct comparison confirms material station-dependent offsets in Open-Meteo extrema. The nested test supports JMA-observed pre-bloom Tmax as a useful candidate for later-period bloom-date prediction, while the earlier fold does not replicate the gain. Treat this as a promising, period-dependent predictive result. Do not fetch additional extrema for this analysis; move the avenue to synthesis and literature review.
 
-**Files:** [source-validation script](../scripts/validate_jma_extremes_vs_openmeteo.py), [source-validation summary](../data/jma_extremes_validation_summary.csv), [station details](../data/jma_extremes_prebloom_validation_by_station.csv), [station-year pairs](../data/jma_extremes_prebloom_feature_validation.csv), [nested model script](../scripts/validate_jma_extremes_nested.py), [nested scores](../data/jma_extremes_nested_scores.csv), [predictions](../data/jma_extremes_nested_predictions.csv), [summary](../data/jma_extremes_nested_summary.csv).
+**Files:** [source-validation script](../scripts/validate_jma_extremes_vs_openmeteo.py), [source-validation summary](../data/jma_extremes_validation_summary.csv), [station details](../data/jma_extremes_prebloom_validation_by_station.csv), [station-year pairs](../data/jma_extremes_prebloom_feature_validation.csv), [nested model script](../scripts/validate_jma_extremes_nested.py), [nested scores](../data/jma_extremes_nested_scores.csv), [predictions](../archive/data/jma_extremes_nested_predictions.csv), [summary](../data/jma_extremes_nested_summary.csv).
 
 ### H42: Professor's tipping paper read; distinguish its phase fitting from the existing Kyoto transition fit
 
@@ -522,7 +522,7 @@ When a substantial new analysis is completed:
 
 **Decision / next test:** Do not transplant the CO2 logistic equation or its rate-induced-tipping claim to annual bloom dates. Continue the paper-inspired work as a modest regime-change test: compare a constant temperature-response slope with a single smooth time-varying slope in a Kyoto bloom-on-temperature model, alongside a no-temperature trend baseline. Select/estimate the transition within training data, score chronologically held-out years, and report block-aware uncertainty and sensitivity to the temperature window. Check the observed-temperature overlap and sample size first. Interpret any result as a changing statistical association, not tipping or causation. Do not create another script until the existing transition code/data are checked for reuse; ask the user before any new script as requested.
 
-**Gemini-plan data gate:** The supplied `Cherry Phenology Research Plan.md` proposes reconstructing hourly temperatures with Linvill interpolation and calculating chill portions. Its statement that Open-Meteo Tmax is +1.78 °C relative to JMA reverses the comparison: H41 defines bias as JMA minus Open-Meteo, which is +1.78 °C (and +0.62 °C for Tmin). Existing daily JMA Tmax/Tmin make a small feasibility pilot possible without a new broad daily download. However, “gapless synthetic hourly” is still modeled weather, and the Dynamic Model's hourly sensitivity and cultivar thresholds cannot be assumed valid from annual bloom dates alone. No observed-hourly dataset is currently present in the project inventory. Before building that model, identify a small observed-hourly validation sample and establish its actual coverage. Any large external data request must be surfaced for the user to run; none was started here.
+**Gemini-plan data gate:** The supplied plan (now preserved at `../archive/docs/Cherry Phenology Research Plan.md`) proposed reconstructing hourly temperatures and calculating chill portions. Its statement that Open-Meteo Tmax is +1.78 °C relative to JMA reverses the comparison: H41 defines bias as JMA minus Open-Meteo, which is +1.78 °C (and +0.62 °C for Tmin). The plan's “gapless synthetic hourly” framing overstates what modeled weather establishes; the Dynamic Model's hourly sensitivity and cultivar thresholds cannot be assumed valid from annual bloom dates alone. H44 later completed a three-season observed-hourly feasibility comparison; see the current H44 entry rather than treating this historical gate as current status.
 
 **Status:** Paper read and project direction recorded. No new script, fetch, or model fit was run in this entry. See the next-step update in `research_roadmap.md` and the existing transition results in `data/kyoto_transition_models.csv` and `data/kyoto_transition_bootstrap.csv`.
 
@@ -549,3 +549,231 @@ When a substantial new analysis is completed:
 **Kagoshima 2022--23:** Observed hourly chill count is 606. Linvill scores bias +0.208 °C, MAE 1.192 °C, RMSE 1.630 °C, and correlation 0.9656; it estimates 652 chill hours (46 more), with daily-count MAE 0.676 hours. The piecewise curve scores +0.342/1.107/1.496 °C (r=0.9672), estimates 546 chill hours (60 fewer), with daily-count MAE 0.781 hours. Here the piecewise method has lower hourly MAE and RMSE, while Linvill has lower daily chill-count MAE. The methods differ in the direction of their total chill-hour error.
 
 **Interpretation and limits:** Recounting the source data corrects the earlier Kyoto observed totals: they are 1,790 and 1,465, not 1,810 and 1,524. Earlier reconstruction statistics are superseded by the reproducible calculation above. This remains two consecutive seasons at Kyoto and one at Kagoshima. It shows that daily-extrema reconstructions can have useful hourly temperature fit yet materially misstate chill-hour totals; neither curve is validated as input for cultivar-specific chill portions or a Dynamic Model. Linvill's source is Linvill (1990), “Calculating Chilling Hours and Chill Units from Daily Maximum and Minimum Temperature Observations,” [HortScience 25(1):14–16](https://journals.ashs.org/downloadpdf/view/journals/hortsci/25/1/article-p14.pdf). Do not infer a biological threshold or broad station generality. Report writing remains deferred.
+
+
+## Week 1 editorial audit — 2026-11-04 (existing outputs)
+
+The saved Aono/JMA overlap table contains 58 shared nonmissing years (1953–2010), with 13 exact normalized-DOY matches. These records overlap and are not independent confirmations. The saved nested JMA window table contains 47 outer test years (1978–2024), selected March in every fold, and gives RMSE 2.524 days for March versus 3.002 for February–March. Reproduction of the adopted Kyoto JMA model from the existing 72-row joined table gives intercept 119.5477, slope −2.8777 days/°C (95% CI [−3.3051, −2.4503]), and R² 0.7204.
+
+JMA's biological-seasonal observation guideline specifies Somei-yoshino as the standard cherry target, with substitute species in regions where it does not grow. This does not resolve every historical “Not stated” record; the Yoshino-group label remains an assumption. See the official [JMA guideline](https://www.data.jma.go.jp/sakura/data/shishin.pdf).
+
+The H34 2.48-day forcing result is an eight-station first-bloom chronological pilot with thresholds selected by training bloom-date error; the later 20-station shared-response comparison has two bloom stages and fits rate curves by accumulated-exposure consistency. Their test populations and training objectives differ, so the scores are not contradictory. The claims ledger and discrepancy audit record the detailed scores and sources. H44 hourly provenance was added to `data_inventory.md`; the H44 interpretation remains the bounded three-season result above. Report writing, previously deferred in H44, is now authorized by `FINAL_REPORT_BRIEF.md`.
+
+## Follow-on study: annual species/status metadata audit — 2026-11-26
+
+**Scope:** This is separate follow-on work after the report freeze. It does not revise report claims or create a new H-number for the submitted report. No analysis script was created.
+
+**Sources and join:** Downloaded the official JMA cherry-flowering and full-bloom cumulative CSVs from the [JMA annual CSV page](https://www.data.jma.go.jp/sakura/data/download_ruinenchi.html): `data/jma_sakura_004.csv` and `data/jma_sakura_005.csv`. They are preserved in JMA's Shift-JIS/CP932 encoding. Matched local English station series to JMA numbered/Japanese stations using the combined first- and full-bloom date fingerprints. The match is one-to-one for 102 sites; all 12,407 nonmissing local stage/year dates exactly match the official values. Yakushima has only two total matched dates (one per stage) and is the low-confidence station crosswalk. The joined 7,446-row audit is `data/station_year_species_audit.csv`.
+
+**Code interpretation:** JMA's [CSV format guide](https://www.data.jma.go.jp/sakura/data/ruinenchi/format_ruinenchi.pdf) defines `rm=6/7` as substitute target on-premises/nearby and `rm=8/9` as regular target on-premises/nearby. Some nearby observations before 1988 may be coded as on-premises. For cherry flowering, JMA says codes 3/4 are not used in statistics. The source panel contains one such dated record: Ishigaki Island, first bloom 1987, `rm=4`; it is retained in the audit as quality-excluded. `rm=0` indicates no annual observation. The annual code does not name the exact species.
+
+**Panel results:** In 1953–2025, first-bloom codes comprise 5,179 regular, 1,068 substitute, 1,198 no-observation, and one quality-excluded record; full-bloom codes comprise 5,148 regular, 1,011 substitute, and 1,287 no-observation records. All 6,115 station-years with both stage codes have the same exact `rm` code for first and full bloom. All 81 stations with no Kaggle species note are regular-target-coded in every observed year, including all observed years for the 73 “Not stated” stations in the 1961–2010 report cohort. Per JMA's general policy, Somei-yoshino is the likely target for this group, but the annual codes do not identify the exact specimen tree.
+
+**Named-note audit:** All observed Taiwan-cherry and Kurile-cherry note station-years are substitute-coded. Nine of ten Sargent-cherry note stations are substitute-coded in every observed year; Iwamizawa is regular-coded through 1980, then substitute-coded from 1981 through its last observed years in 2006. Kutchan's first-bloom status aligns with its source note at the category level: 41 observed years through 1994 are substitute-coded, and all 12 observed years from 1995–2006 are regular-coded. “Yoshino Cherry” remains exact-cultivar ambiguous; no taxon is extrapolated past the note's 2006 endpoint.
+
+**Weather overlap:** The existing JMA weather-matched panel (`data/station_year_weather_jma.csv`) has 1,355 station-years over 20 sites (1953–2024), with 1,137 regular and 218 substitute target records per stage. Sixteen stations are regular-only, three are substitute-only (Wakkanai, Asahikawa, Urakawa), and Iwamizawa transitions. All substitute-coded station-years in this 20-site weather panel have Sargent-cherry notes. Hikan-zakura and Kurile-cherry transfer cannot be estimated from this weather panel without adding sites/weather series.
+
+**Decision and limits:** The “Not stated” series can now be treated as annual JMA regular-target class rather than an unsupported Yoshino-group assumption; exact specimen identity remains unverified. The regular-vs-Ezo/Sargent split is feasible for an initial 20-site transfer pilot, but the substitute group has only four station identities (three substitute-only plus the transitioning Iwamizawa), and the other named taxa lack weather overlap. Next work should source specimen-tree and observation-site histories, beginning with Iwamizawa's 1981 status transition and Kutchan's 1994/1995 change, then decide whether to expand daily weather to the full phenology network before modeling. Leave `report.tex` frozen.
+
+### Follow-on addendum: JMA confirms Kutchan species interval
+
+JMA's historical [flowering table for 1991–2000](https://www.data.jma.go.jp/sakura/data/sakura003_04.html) and [full-bloom table for 1981–1990](https://www.data.jma.go.jp/sakura/data/sakura004_03.html) explicitly state that Kutchan observed Ezo-yamazakura through 1994 and Somei-yoshino from 1995 through 2006. This resolves the cultivar ambiguity in Kaggle's “Yoshino Cherry” wording within that interval. The joined annual codes agree: observed 1994 data are substitute-coded and 1995–2006 data regular-coded. I updated the Kutchan stage-specific `Candidate_Taxon` fields in `data/station_year_species_audit.csv` to reflect the official dated note. No species is assigned after 2006.
+
+### Follow-on addendum: official decade tables resolve annual JMA target taxa — 2026-11-26
+
+Parsed all eight official JMA historical flowering tables covering 1953–2026 (`sakura003_00.html` through `_07.html`). Each page lists the station's alternative species, and JMA states that a blank alternative means Somei-yoshino. A length-prioritized Japanese station-name match validates exactly 102/102 stations on every page; the alternative list is identical across all eight decades: 10 Ezo-yamazakura, 9 Hikan-zakura, 1 Chishima-zakura, and 82 blank/default Somei-yoshino entries (Kutchan is separately footnoted). The official tables include the explicit Kutchan note: Ezo-yamazakura through 1994, Somei-yoshino 1995–2006.
+
+Updated `data/station_year_species_audit.csv` with `JMA_Decadal_Alternative_Species`, `First_Bloom_Assigned_Target_Taxon`, `Full_Bloom_Assigned_Target_Taxon`, and `Taxon_Assignment_Evidence`. For annual records, `rm=8/9` maps to the regular Somei-yoshino target; `rm=6/7` maps to that station's named alternative. Kutchan's explicit dated exception is applied. No-observation years remain labeled as such; the Ishigaki 1987 code-4 quality-excluded target is retained as Hikan-zakura but remains excluded from statistical use. The target crosswalk resolves annual JMA species labels, not specimen-tree identity, replacement history, or taxonomic confirmation of each observed tree.
+
+This corrects the earlier provisional inference that the decade alternative table still left all substitute-year taxa unresolved. It also sharpens the Iwamizawa history: the Ezo alternative is listed in the decade table, but its annual target was Somei-yoshino while regular-coded through 1980 and Ezo-yamazakura while substitute-coded from 1981. Project status, data inventory, and study plan were updated accordingly; `report.tex` remains untouched and frozen. Sources: [JMA 1953–1960 table](https://www.data.jma.go.jp/sakura/data/sakura003_00.html), [1961–1970](https://www.data.jma.go.jp/sakura/data/sakura003_01.html), [1971–1980](https://www.data.jma.go.jp/sakura/data/sakura003_02.html), [1981–1990](https://www.data.jma.go.jp/sakura/data/sakura003_03.html), [1991–2000](https://www.data.jma.go.jp/sakura/data/sakura003_04.html), [2001–2010](https://www.data.jma.go.jp/sakura/data/sakura003_05.html), [2011–2020](https://www.data.jma.go.jp/sakura/data/sakura003_06.html), [2021–2026](https://www.data.jma.go.jp/sakura/data/sakura003_07.html).
+
+**Next:** audit observation-site and specimen-tree continuity for the 20 weather-matched stations, prioritizing Iwamizawa and Kutchan; then freeze the defensible transfer cohort before any model fitting.
+
+### H45: Priority report section documents how Sunny, Balakrishnan, and Kurths informed the project — 2026-12-01
+
+**User direction:** The user reopened the sole report and asked that the professor's paper be treated as an explicit priority, with a clear account of how it informed the work. They also supplied the teammate's `nld_dynamics_summary.pdf` and asked us to take it into account. No large data import or new analysis script was requested or needed.
+
+**Report change:** Added a standalone section to `docs/report.tex` with the full Sunny, Balakrishnan, and Kurths (2023) citation and DOI. It describes the paper's generalized-logistic CO2 state and logistic parameter ramp, its rate-induced and basin/transition threshold conditions, and explicitly distinguishes that system from the annual bloom-date analyses. It records the teammate's phasewise tanh-to-NLD parameter mapping and two-equilibrium limitation, then connects the paper to the already completed moving-equilibrium analysis (H23) and Kyoto varying-slope transition test (H43), with their bounded results. The report also says the teammate summary's 49 gradual / 52 optimizer-bound station curve groups are exploratory and not evidence of tipping.
+
+**Interpretation and caveat:** The paper informed model framing and motivated tests; it did not supply direct evidence that cherry flowering has tipped. The phasewise tanh parameter mapping is a derivation reported in the companion summary. The underlying `nld_dynamics_insights.py` named by that summary is not in the repository, so the 49/52 station classifications are attributed to the companion team analysis and marked as requiring reproduction before stronger claims. H23 and H43 already have project result files and detailed research-log entries.
+
+**Documentation:** Updated `PROJECT_STATUS.md`, `FINAL_REPORT_PLAN.md`, `reference_paper_notes.md`, and appended claims CL29–CL33 to the report claims ledger. `report.tex` remains the sole report. Overleaf compilation and layout are user-managed and have not been run here. Next: user reviews the new section in Overleaf; separately recover/reproduce the teammate NLD analysis implementation before expanding its numerical conclusions. Continue the species-aware station-history work after this priority synthesis.
+
+**H45 clarification (2026-12-01):** The report does not present the teammate summary's 49/52 station-count classifications as numerical findings, because the named fitting script and its outputs are not archived in the repository. The report now includes only the summary's qualitative optimizer-bound caveat, explicitly attributes it to the teammate's companion analysis, and states that station-count claims await code/output recovery and audit. The 49/52 figures remain logged as a reproduction target, not a report claim.
+
+**H45 document-scope note (2026-12-01):** A read-only folder audit also found `docs/dynamical_analysis_report_v2.tex`, an older coauthored draft by Sanchit Dogra and Siddharth. It was not edited or moved; `docs/report.tex` remains the user's sole authoritative report. This note prevents confusion when opening the project folder.
+
+### H46: Phasewise logistic solution does not improve later-year station predictions — 2026-12-01
+
+**Question and paper connection:** Sunny, Balakrishnan, and Kurths (2023) use a generalized logistic state equation with time-varying parameters and a smooth logistic ramp. During a phase with fixed parameters, the state trajectory has a tanh form. I independently tested that phasewise solution against the modern JMA station bloom series. This is equation-level use of the paper; it is not a fit of its full coupled CO2/parameter-ramp model and does not estimate a rate-induced tipping threshold.
+
+**Cohort and fit:** Joined `station_year_phenology.csv` to the annual target taxa in `station_year_species_audit.csv` and retained observed Somei-yoshino target years. Per station/stage, trained on years through 1990 and evaluated in 1991 onward, requiring at least 25 training and 10 test observations; 74 stations qualified for each stage. The NLD phasewise solution was (D=c_0+c\tanh[a((t-1990)/10-T)]). It was fitted with 18 train-only multistart least-squares initializations and bounds (c_0\in[0,220]) DOY, (c\in[-100,100]) days, (a\in[0.005,8]) per decade, and (T\in[-15,8]) decades relative to 1990. The baseline was a station-specific OLS linear trend on the same training records. No external data were imported and no script was created.
+
+**Results:** First bloom used 2,108 test station-years; median station RMSE was 6.31 days for linear versus 10.64 for tanh. The median paired tanh-minus-linear RMSE difference was +4.33 days (10,000-resample station-bootstrap 95% interval +3.69 to +5.53); tanh won at 11/74 stations. Full bloom used 2,125 test station-years; median RMSE was 5.53 versus 10.82 days, paired median difference +4.83 days (bootstrap interval +3.97 to +5.77), and tanh won at 9/74 stations. The station bootstrap ignores spatial dependence and is descriptive. The fitted steepness hit its imposed upper bound at 70/74 first-bloom and 68/74 full-bloom sites, indicating that these transition-rate estimates are not identified under this fit.
+
+**Bound sensitivity and interpretation:** A coarse refit with upper steepness caps of 1 and 2 per decade led to much larger and substantially different held-out errors than the cap-8 fits. This confirms that fitted future equilibria and errors depend strongly on imposed bounds. The phasewise tanh solution did not produce a reliable predictive gain; apparent plateaus are consequences of the chosen functional form, not measured biological equilibria. No tipping, bifurcation, or causal climate transition is established.
+
+**Outputs and report:** Saved station/stage scores and fitted parameters to `data/paper_nld_tanh_holdout_scores.csv`, stage summaries to `data/paper_nld_tanh_holdout_summary.csv`, and cap sensitivity summaries to `data/paper_nld_tanh_cap_sensitivity.csv`. Added a new section based only on this original analysis to `docs/report.tex`; it contains no mention of teammate work. The previously added section summarizing the teammate's analysis was removed. Updated data inventory, project status, report plan, standing brief, and claims ledger. Overleaf compilation/layout remains user-managed and was not run here.
+
+### H47: Initial specimen-tree and observation-history audit — 2026-12-01
+
+**Question:** Do the known Iwamizawa and Kutchan target-species transitions also establish sample-tree replacement, station relocation, or another break in the observation process?
+
+**Method:** Reviewed JMA's biological-seasonal guidance and public historical flowering records, the Sapporo regional biological-season page, and available Kutchan town publications. JMA guidance says standard-tree replacements should be documented with the change date/reason, old and new tree locations, comparison observations, and photos; tree transplants are reported regardless of distance. This specifies the metadata one should seek, but does not establish station-specific history. The regional page provides past bloom dates but no tree-change history for either site.
+
+**Findings:** (1) Iwamizawa's annual codes and official alternative-species table show a target switch from Somei-yoshino to Ezo-yamazakura in 1981. The reviewed public material does not establish the individual sample-tree identity, a replacement date, or a site move. Treat it as a species-transition case; do not treat `rm` changes alone as evidence of a move. (2) Kutchan's target interval is Ezo-yamazakura through 1994 and Somei-yoshino from 1995 through the JMA record's 2006 endpoint. A Kutchan town publication says municipal staff continued observing the old station's Somei-yoshino sample tree after the observatory closed in 2006. This supports continuity of a named local sample tree after closure, but does not establish exact coordinates, keeper logs, or its individual-tree continuity across the 1994/1995 taxon change. Observer/administrative continuity changes after 2006.
+
+**Transfer-cohort diagnostic:** Joined the annual taxon audit to `station_year_weather_jma.csv`. For each stage, the current panel contains 1,137 Somei-yoshino station-years across 17 stations and 218 Ezo-yamazakura/Sargent station-years across four stations. The Ezo-target sites span 42.16°–45.42°N (median 43.76°N); Somei-target years span 31.56°–43.21°N (median 34.98°N). Three Ezo stations are Ezo-only; Iwamizawa contributes 26 years per target taxon across the 1980/1981 transition, so the taxa have no contemporaneous within-site overlap. Hikan-zakura and Kurile-cherry groups are absent from this 20-station weather match. Saved the stage-specific counts, station lists, and latitude summaries in `data/species_transfer_overlap_summary.csv`.
+
+**Decision:** Saved a two-site evidence matrix to `data/station_history_audit.csv`. Kutchan is outside the weather-matched cohort. The current 20-station data support a descriptive regular-target versus Ezo-target transfer challenge, but do **not** identify an independent species effect: taxon is nearly separated by latitude/site, with no contemporaneous within-station taxon overlap. Any initial analysis must frame species as a transfer stratum, not a causal species coefficient. Before fitting, audit the other 18 station histories and assess whether adding species-diverse stations/weather can produce geographic overlap. Do not use Kuroshio/SST as the next step until this cohort is frozen.
+
+**Sources:** [JMA biological seasonal observation guidance (sample-tree changes and relocations)](https://www.data.jma.go.jp/sakura/shishin.pdf#page=6); [JMA Sapporo regional biological-season page](https://www.data.jma.go.jp/sapporo/tenki/kansoku/seibutukisetu/life.html); [JMA 1981–1990 flowering table](https://www.data.jma.go.jp/sakura/data/sakura003_03.html); [Kutchan town 2015 publication](https://www.town.kutchan.hokkaido.jp/file/contents/1969/16940/2015_06_Part2.pdf#page=1); [Kutchan town 2020 publication](https://www.town.kutchan.hokkaido.jp/file/contents/3634/40274/2020_06.pdf#page=2). The local-government PDFs support only the post-closure observation statement; they do not prove continuity through 1995.
+
+**Next:** Complete the audit across the remaining weather stations, distinguishing (a) explicit documented changes, (b) source searched with no station-specific history found, and (c) not yet audited. Then quantify taxon-by-station/year overlap and decide whether the existing 20-station design supports any interpretable transfer comparison. No report edit, large data import, or new script was made.
+
+### H48: Separate JMA weather-station moves from sample-tree history — 2026-12-01
+
+**Question:** Can historical weather-site changes in the 20-station input be checked independently of cherry sample-tree changes?
+
+**Sources reviewed:** JMA's official observation-overview page says it publishes a station-location history file (coordinates and instrument metadata) and a separate statistical-discontinuity file for relocations. Focused regional JMA histories were found for Osaka, Fukuoka, Kochi, and Nagano. The machine-readable files could not be fetched from this environment (DNS resolution unavailable), so a complete station-ID join is pending; the source URLs and file requirement are documented below.
+
+**Findings:** The Osaka regional history records observation-site moves on 1968-08-01 and 1993-02-01, both inside the phenology panel period, and its station-history PDF lists coordinates. Kochi's official history records a move to the current government building in March 1977, also inside the panel period. Fukuoka moved in 1931 before the study period and records a 1968 building move within the premises. Nagano's station moved in 1917, before the study period; its new building opened in 1953 at the current site. These are meteorological station/office histories; they do not establish where a cherry sample tree was located. The exact match between each narrative office and the JMA weather block used in the panel should be checked against the machine-readable history file.
+
+**Audit-matrix change:** `data/station_history_audit.csv` now lists all 20 weather-matched stations plus Kutchan. It has separate columns for sample-tree/site evidence and weather-station location history. Focused review remains partial: the other station rows are explicitly marked pending, not “no change.”
+
+**Decision:** Potential weather-site discontinuities at Osaka and Kochi should be checked against the exact station block and daily-temperature series before station-year eligibility is frozen. Do not censor years solely from a narrative office move; use JMA metadata/official discontinuity flags and evaluate only confirmed changes. Taxon transfer remains descriptive due to geographic separation; this weather-history check will improve exposure comparability, not solve species confounding.
+
+**Sources:** [JMA station history and discontinuity file index](https://www.data.jma.go.jp/stats/data/mdrr/man/kansoku_gaiyou.html); [Osaka office movement chronology](https://www.data.jma.go.jp/osaka/an-nai/history/cont/01_kansho.pdf); [Osaka surface-observation history](https://www.data.jma.go.jp/osaka/an-nai/history/cont/03_kansoku.pdf); [Kochi history](https://www.data.jma.go.jp/kochi/enkaku.html); [Fukuoka history](https://www.data.jma.go.jp/fukuoka/somu/history.html); [Nagano history](https://www.data.jma.go.jp/nagano/shosai/rekishi_nagano/rekishi_nagano.html).
+
+**Next action requiring local network access:** download JMA's station-location history archive and statistical-discontinuity CSV, then join by JMA block/station number and date. JMA's linked endpoints are `https://www.data.jma.go.jp/stats/data/mdrr/chiten/meta/smaster.index.zip` and `https://www.data.jma.go.jp/stats/data/mdrr/chiten/meta/discnt_sfc.csv`. The shell in this environment cannot resolve `www.data.jma.go.jp`; the user can fetch these compact metadata files locally. No report changes, model fits, or bulk weather imports were made.
+
+### H49: Official JMA sources identify three sample-tree/site epochs in the weather panel — 2026-12-01
+
+**Question:** Can current public JMA sources identify sample-tree/site changes in the 20-station panel, beyond station-level species labels?
+
+**Findings:** (1) Asahikawa changed its Ezo-yamazakura target from Kaguraoka Park to a new tree in the government-office compound for 2020. JMA says it had compared the two trees' dates and found small differences. The existing weather-matched panel has 67 years before the change (1953–2019) and only five after (2020–2024). (2) Kobe reports a Somei-yoshino sample-tree change on 2023-02-01, with the official location at Kobe Oji Zoo; the notice does not identify the old specimen or state whether its exact plot changed. Only two weather-matched years (2023–2024) follow. (3) Osaka says its current Somei-yoshino sample tree has been used at Osaka Castle Park Nishinomaru Garden since 1977; the previous sample-tree location and the mechanism of that change remain unspecified. The weather-matched panel has 16 years before 1977 (1957–1976) and 48 from 1977–2024.
+
+**Cohort consequence:** Preserve these as distinct phenology epochs. Do not pool across Asahikawa 2020 or Kobe 2023 without an explicit sensitivity analysis; those post-change samples are too short to estimate new station-level calibration. For Osaka, exclude or separately flag the 1957–1976 segment for same-tree/site analyses until its earlier sample location is resolved. These target-tree events do not establish changes at the paired weather station; independently, Osaka's weather station moved in 1968 and 1993. The updated rows and sources are in `data/station_history_audit.csv`.
+
+**Sources:** [Asahikawa JMA tree-change notice](https://www.data.jma.go.jp/asahikawa/shosai/houdou/houdou_file/houdou200325.pdf); [Kobe JMA tree-change notice](https://www.data.jma.go.jp/kobe-c/press/2023/2023020101/sakura_hyouhonboku.pdf); [Osaka JMA flowering notice](https://www.data.jma.go.jp/osaka/topics/R07/20250327_sakurakaika.pdf).
+
+**Next:** Continue searching the remaining station-specific JMA/municipal histories, prioritizing explicit sample-tree change notices; then join the JMA weather-site metadata when available. Keep “not located in this search” distinct from “no change.”
+
+### H50: Nagano's 2024 sample-tree replacement falls in the final observed season — 2026-12-01
+
+JMA reports that Nagano's aged Somei-yoshino standard tree was replaced on 2024-02-01 by another Somei-yoshino within the same office compound. JMA reports comparison observations found no difference in flowering/full-bloom dates. Since the new tree was in place before bloom season, the 2024 observation is a new sample-tree epoch; the current weather-matched panel has only that one post-change season through 2024. Record the event and use 2024 as a sensitivity exclusion for analyses requiring a stable individual tree. This does not imply a site relocation. Source: [Nagano Local Meteorological Office, 2024 sample-tree change](https://www.data.jma.go.jp/nagano/shosai/shinchaku/document/20240201_sakura.pdf). Added to `data/station_history_audit.csv`.
+
+### H51: JMA station metadata join completes; Osaka 1993 is wind-only — 2026-12-01
+
+**Method:** Parsed JMA's station-location history archive and surface discontinuity CSV, joined the station history to the 20 weather stations by the JMA block/station suffix, and verified each joined Japanese station name against the local station crosswalk. Matched dated category-10 relocation records to station-year bloom observations where available.
+
+**Result:** All 20 station IDs and Japanese names match. The 1953–2024 panel contains 14 category-10 whole-site relocation events across 11 stations. Their JMA per-element codes for mean, maximum, and minimum temperature indicate series connection (2), relocation correction (3), or no temperature event (0). These are JMA statistical-continuity classifications; this audit does not establish whether the downloaded daily series already incorporates the documented correction. Category-11 events are wind-instrument changes and are kept separate from temperature-site relocations.
+
+**Correction to H48/H49:** Osaka's category-10 temperature-site relocation in this panel is 1968-08-01. The 1993-02-01 entry is a category-11 wind-anemometer move (53.0 m to 94.2 m), not a whole weather-site relocation. The earlier H48/H49 wording that treated 1993 as a weather-station move was incorrect. Osaka's sample-tree history since 1977 is a separate phenology-observation issue and is not resolved by the weather metadata.
+
+**Timing and decision:** The event table records each move's relation to the station's first/full bloom in that calendar year; those comparisons are descriptive and do not imply the move affected bloom. Do not automatically delete a move year. Keep weather-site events separate from sample-tree/site epochs and assess sensitivity after checking the daily series and analysis window. The species transfer limitation remains: the existing Ezo/Sargent and Somei cohorts are geographically separated, so this is a transfer challenge rather than an identified causal species effect.
+
+**Files:** `data/jma_weather_station_history_summary.csv`, `data/jma_weather_station_move_events.csv`, and updated `data/station_history_audit.csv`. Source format: [JMA surface-station discontinuity format](https://www.data.jma.go.jp/stats/data/mdrr/man/surface_discon_format.pdf); metadata index: [JMA station history and discontinuity files](https://www.data.jma.go.jp/stats/data/mdrr/man/kansoku_gaiyou.html).
+
+**Next:** Finish reviewing the remaining sample-tree/site audit rows, then freeze a station-year cohort with explicit flags for target-taxon transitions, phenology epochs, and weather discontinuities. Before fitting transfer models, confirm whether JMA's correction flags are reflected in the daily temperature product and preserve a matched linear baseline with both chronological and leave-one-station-out validation.
+
+### H52: Aomori phenology site changed in 2009; Nara's 2017 weather move needs exposure alignment — 2026-12-01
+
+**Sources and findings:** JMA Aomori states that its current Somei-yoshino sample tree on the meteorological office grounds has been observed since 2009; before that, observations used cherry trees in Gappo Park. This establishes a phenology observation-site epoch, but not individual-tree continuity or an exact transition date within 2009. Nara's JMA weather station moved about 2.4 km on 2017-03-09, and JMA's seasonal-observation page notes a building move that day. The local phenology panel contains Nara first/full bloom on 2017-04-03/08. The reviewed sources do not establish whether the sample tree or observation location moved with the weather station.
+
+**Decision:** Flag Aomori 2009 as a phenology-site break and compare pre/post segments separately when stable-site comparability matters. For Nara, retain the recorded 2017 bloom values but flag their weather exposure as uncertain until sample-tree location is checked. Do not treat either event as evidence of a biological change or assume that a weather-site relocation also moved the phenology tree.
+
+**Files:** Updated `data/station_history_audit.csv`. Sources: [JMA Aomori seasonal-observation note](https://www.data.jma.go.jp/aomori/pub-relations/pdf/saijiki/saijiki2022_01a.pdf); [JMA Nara seasonal-observation page](https://www.data.jma.go.jp/nara/kansoku/seibutsu.html); JMA discontinuity data in `data/jma_station_discontinuities.csv`.
+
+**Next:** Continue station-specific history checks for the unresolved rows, prioritizing Wakkanai, Akita, Yamagata, Kyoto, Fukui, and the southern sites. Then produce a cohort table with explicit stable-epoch eligibility and sensitivity flags before model fitting.
+
+### H53: Station-specific JMA March regressions show stage- and city-dependent performance — 2026-12-02
+
+**Question:** Does Kyoto's JMA March-temperature regression provide a general “best model” result across the other weather-matched stations, and what do station-specific $R^2$ values show?
+
+**Method:** Joined the 1,355 rows in `station_year_weather_jma.csv` to the official annual assigned-target taxa in `station_year_species_audit.csv` by station and year; all rows matched. Fit separate OLS models of first- and full-bloom day-of-year on that station-year's JMA March mean temperature. Iwamizawa is split into its Somei-yoshino (1953–1980) and Ezo-yamazakura (1981–2006) target intervals, producing 21 station–taxon strata across 20 stations. Calculated full-record in-sample $R^2$, then evaluated March-only and February–March-mean regressions with the existing three chronological holdout windows (training through 1980, 1990, or 2005). Predictive $R^2$ is computed within each held-out station/fold group against that group's observed mean. The first two test windows overlap during 1991–1994.
+
+**Results:** Full-record March-only in-sample $R^2$ had a median of 0.581 for first bloom (range 0.069–0.779) and 0.503 for full bloom (0.039–0.774). The city-level values are tabulated in `docs/report.tex` and row-level results are in `data/station_march_temperature_model_scores.csv`. These fit statistics vary widely, can reflect shared trends, and do not measure transfer. Across 58 held-out station/fold groups per stage, March-only median RMSE was 3.63 days for first bloom and 3.49 for full bloom, versus 3.52 and 3.82 for February–March mean. Median predictive $R^2$ was 0.427/0.366 for March and 0.491/0.295 for February–March (first/full). March had lower RMSE in 26/58 first-bloom groups and 35/58 full-bloom groups.
+
+**Decision:** The Kyoto March model remains a strong Kyoto-specific result, but must not be described as a universally best model for all cities. The all-station check finds no single March-only winner for both stages: February–March mean has a slightly lower median first-bloom error, while March performs better on median full-bloom error. These are station-calibrated temporal tests, not unseen-city transfer. For cross-city generalization, retain the leave-one-station-out comparison as the relevant validation design. Keep RMSE primary; report in-sample and held-out $R^2$ with their distinct definitions and grouping.
+
+**Files:** `scripts/analyze_station_march_temperature.py`, `data/station_march_temperature_model_scores.csv`, updated `docs/report.tex`.
+
+### H54: Best-supported predictive approach is linear regression, with no universal winner — 2026-12-02
+
+**Question:** Which model should the report identify as best overall across the tested bloom-date prediction tasks?
+
+**Comparison basis:** Use matched held-out RMSE as the primary criterion and the corresponding within-test-group predictive $R^2$ as a secondary metric. Keep task-specific comparisons separate: Kyoto expanding-window prediction; chronological station-level prediction; and leave-one-station-out (LOSO) transfer. These validation designs answer different questions and must not be collapsed into one score.
+
+**Conclusion:** The best-supported model family is simple linear regression using observed temperature. The Kyoto March-only regression is the strongest dedicated single-station result (47 held-out years: RMSE 2.524 days, predictive $R^2=0.693$). In the matched 20-station comparison, the chronological station-specific February--March linear baseline scores 3.41/3.83 days RMSE and 0.554/0.315 median predictive $R^2$ for first/full bloom. The pooled LOSO February--March temperature-plus-latitude linear baseline scores 4.46/4.90 days RMSE and 0.363/0.135 median predictive $R^2$. The calibrated degree-day model is poor in that matched comparison (chronological RMSE 5.99/6.01, predictive $R^2=-0.482/-0.794$; LOSO RMSE 16.33/16.89, predictive $R^2=-8.467/-10.916$).
+
+**Qualification from H53:** When station-specific March-only and February--March-mean fits are compared across three chronological windows, results are stage-dependent. February--March has lower median first-bloom RMSE (3.52 vs 3.63 days; median predictive $R^2$ 0.491 vs 0.427); March has lower median full-bloom RMSE (3.49 vs 3.82; median predictive $R^2$ 0.366 vs 0.295). Thus report linear regression as the strongest model family, identify Kyoto-March and matched linear baselines for their respective tasks, and avoid calling one window/model universally best. The simple station-specific fits do not establish unseen-city transfer; LOSO results are the relevant evidence for that question.
+
+**Files:** `docs/report.tex`, `data/shared_two_threshold_scores.csv`, `data/shared_two_threshold_predictions.csv`, `data/station_march_temperature_model_scores.csv`.
+
+### H55: Smooth phase-specific parameter changes do not improve Kyoto holdout predictions — 2026-12-02
+
+**Question:** Can the professor's phasewise approach in Sunny, Balakrishnan, and Kurths (2023) be operationalized on Kyoto bloom dates by dividing the chronology into phases and allowing parameters to change smoothly between them?
+
+**Model and paper connection:** Fit Kyoto full-bloom day-of-year from observed March temperature and year. The empirical regression analogue allows zero, one, or two logistic ramps. Each ramp changes the intercept, secular trend, and March-temperature slope. This tests the paper's idea of phase-dependent parameters and a smooth logistic transition, but it is not the paper's generalized-logistic CO2 ODE: bloom date is not modeled as a dynamical state, and no equilibria, basin boundaries, or tipping rate is estimated.
+
+**Evaluation:** Paired Kyoto full-bloom and March-temperature observations provide 118 years (1881–2005). At each of four expanding chronological cutoffs (1960, 1970, 1980, 1990), fit the 0/1/2-transition candidates using training years only and score later years. Breakpoint midpoints are constrained to leave at least 15 observations in each phase; transition scales are searched over 2, 5, 10, 20, and 40 years. AICc selects midpoint and scale within each transition-count model. AICc here is an in-training comparison across candidate fits; test periods overlap across cutoffs and are not independent replications.
+
+**Results:** The zero-transition model had the lowest training AICc at every cutoff. Its held-out RMSE / predictive $R^2$ were 2.789 / 0.615 (1960), 2.824 / 0.571 (1970), 2.953 / 0.605 (1980), and 2.147 / 0.593 (1990). One-transition RMSE / predictive $R^2$ were 4.258 / 0.103, 2.929 / 0.538, 2.938 / 0.609, and 4.727 / −0.974. Two-transition values were 3.042 / 0.542, 2.809 / 0.575, 5.082 / −0.170, and 3.017 / 0.196. The multi-transition fits therefore show no consistent predictive gain; in some folds they perform substantially worse.
+
+**Parameter stability and interpretation:** Selected midpoints often fall near 1896 and 1915–1918, but the scales and resulting phase slopes vary, and later folds select different or extremely broad transitions (up to a 176-year 10–90% ramp). The repeated early midpoints are exploratory features of this grid and objective, not evidence of historical tipping events. This result supports retaining the constant-response Kyoto baseline for this task; it does not rule out phase effects in other stations or different biological variables.
+
+**Files:** `scripts/kyoto_piecewise_parameter_phases.py`, `data/kyoto_piecewise_phase_model_scores.csv`, and `data/kyoto_piecewise_phase_model_predictions.csv`. Report unchanged, per instruction to set it aside.
+
+### H56: Teammate's detailed NLD report reviewed; temperature coupling is the useful next bridge — 2026-12-02
+
+**Document reviewed:** Root-level `nld_detailed_report.pdf`, describing first-bloom-only fits at 101 JMA stations. Its approach fits a one-segment tanh curve and a two-segment smooth blend of tanh curves, selects by BIC, and presents fitted year-by-year scores. It also explicitly names a spring-temperature correction as future work. This is useful context for our paper-inspired work: H46 already tested a phasewise tanh curve against a linear trend on later station years; H55 tests smooth changes in the year and temperature coefficients on the long Kyoto series.
+
+**What can be carried forward:** The report gives a clear candidate to test next: whether annual observed spring temperature improves a trend-only sigmoid or phasewise-sigmoid model on held-out years. H55 already answers a narrower Kyoto question with March temperature in the regression and finds no stable benefit from changing its parameters. A useful follow-up should compare temperature-free and temperature-adjusted versions on identical chronological folds, against the established linear temperature baseline, and report RMSE plus predictive $R^2$. Keep first and full bloom separate and use species-resolved station years where the modern network is involved.
+
+**Audit cautions:** The PDF's 6,247 station-year predictions and per-station tables appear to be fitted/evaluated on the same full records; its RMSE/$R^2$ are therefore fit summaries, not held-out predictive performance. Its own results say BIC selects one regime for 98/101 stations (97%), while two-regime $R^2$ gains for selected representative cities are forced-model in-sample comparisons; those gains do not establish predictive benefit. A fitted sigmoid or a change in curvature does not by itself demonstrate multiple stable states, a bifurcation, or rate-induced tipping. The reported clustering of breakpoints is not causal evidence for a climate regime shift. The promised `piecewise_nld_model.ipynb`, `piecewise_nld_parameters.csv`, and `piecewise_predictions_vs_actual.csv` are not present in the workspace, so the reported numbers and phase-space diagnostics cannot currently be reproduced or audited. Do not import the report's numerical claims into our results without those artifacts and an out-of-sample reanalysis.
+
+**Decision:** Use the teammate report to motivate the temperature-coupling comparison only. H46/H55 remain our independent analyses; neither currently supports a tipping claim. No changes made to `docs/report.tex`.
+
+### H57: Temperature coupling helps sigmoid fits, but piecewise sigmoid does not beat the linear benchmark — 2026-12-02
+
+**Question:** Does adding observed annual March-temperature variation improve the trend-only and piecewise sigmoid curves, and do those models beat the existing linear March baseline on held-out years?
+
+**Data and species handling:** Joined `station_year_weather_jma.csv` to annual JMA first/full-bloom target-taxon assignments. The analysis retained 19 of the 20 weather-matched stations and fit each stage and assigned-taxon stratum separately; the Iwamizawa Somei-yoshino (28 observations) and Ezo-yamazakura/Sargent (26 observations) intervals were below the 30-record eligibility threshold. Cutoffs were 1980, 1990, and 2005, with test windows 1981–1994, 1991–2005, and 2006–2024. Across these cutoffs there are 100 station-stage-taxon-fold comparisons. The first two test windows overlap in 1991–1994 and are stability checks, not independent replications. Scores are conditional on observed March temperatures in test years, so they test bloom-date prediction given that year's temperature, not a forecast of future temperature and bloom date jointly.
+
+**Models:** (1) the station/taxon-specific linear regression on observed March temperature used in H53; (2) a single tanh bloom-time curve; (3) the same curve plus a March-temperature anomaly; (4) a smooth blend of two tanh curves; and (5) that two-phase curve plus the anomaly. Anomaly is observed March temperature minus a linear temperature trend estimated on the training years only. Two-phase midpoint candidates are placed at 40%, 50%, and 60% of training chronology, with transition scales of 3, 8, or 15 years; AICc chooses among them using training records. The nonlinear sigmoid fits use bounded multistart least squares. These are empirical curves inspired by the paper and teammate report, not the generalized-logistic CO2 state equation.
+
+**Results:** Median held-out RMSE / predictive $R^2$ by training cutoff were:
+
+| Cutoff | Linear March | One sigmoid | One sigmoid + temp anomaly | Two-phase sigmoid | Two-phase + temp anomaly |
+|---|---:|---:|---:|---:|---:|
+| 1980 | 3.49 / 0.462 | 5.73 / −0.257 | 4.52 / 0.184 | 8.47 / −1.765 | 5.66 / −0.635 |
+| 1990 | 3.18 / 0.427 | 32.98 / −49.905 | 5.56 / −0.788 | 49.62 / −107.168 | 20.70 / −18.180 |
+| 2005 | 4.08 / 0.288 | 5.32 / −0.089 | 4.55 / 0.141 | 5.89 / −0.191 | 4.46 / 0.266 |
+
+Adding the anomaly lowered paired median RMSE relative to the same sigmoid without it in every window: from 5.73 to 4.52, 32.98 to 5.56, and 5.32 to 4.55 days for the one-curve version; and from 8.47 to 5.66, 49.62 to 20.70, and 5.89 to 4.46 days for the two-phase version. However, linear March regression remained the better median predictor in all three cutoffs. It had the lowest training AICc in 97 of 100 station-stage-taxon-fold comparisons. Two-phase plus temperature beat linear March in 5/28, 9/36, and 12/36 paired groups across the three windows. Several tanh forecasts were extreme, especially with training through 1990, and predictive $R^2$ was strongly negative; this is evidence of extrapolation instability, not forecast skill.
+
+**Interpretation and next decision:** Annual March-temperature anomalies improve the sigmoid fits relative to trend-only versions, matching the teammate report's identified limitation. That improvement does not rescue the structural model against the linear temperature benchmark. The test therefore provides the intended piecewise exploration and a useful negative predictive result. Keep the piecewise curves exploratory; do not infer a climate regime change or tipping from their chosen breakpoints. If continuing this line, prioritize the more stable H55 coefficient-ramp model and parameter-stability/uncertainty checks rather than expanding the two-sigmoid search. This is chronological within-station evaluation, not leave-one-station-out transfer.
+
+**Files:** `scripts/species_piecewise_temperature_test.py`, `data/species_piecewise_temperature_scores.csv`, and `data/species_piecewise_temperature_predictions.csv`. `docs/report.tex` unchanged.
+
+### H58: Species-stratified LOSO offers little overall gain from smooth parameter ramps — 2026-12-02
+
+**Question:** Does a smooth phase change in bloom level, time trend, and temperature sensitivity improve transfer to a station excluded from fitting?
+
+**Design:** Used the common-case rows in `station_year_weather_jma.csv`, joined to annual first/full-bloom target taxa, and fit separate species groups and bloom stages. Twenty physical stations contributed 21 station-by-taxon cohorts (17 Somei-yoshino and four Ezo-yamazakura/Sargent; Iwamizawa contributes records to both cohorts). Each outer fold held out a whole station within its assigned-taxon group. The reference model was refit on the same records as pooled February–March temperature plus latitude. A second model added a common linear time trend. The phase-ramp model adds a smooth logistic shift to the bloom-date level, time trend, and temperature slope. Its midpoint candidates (training-year quantiles 0.35/0.50/0.65) and scale candidates (3/8/15 years) were selected by inner leave-one-station-out RMSE on outer-training stations only. Predictive $R^2$ is calculated within each held-out station. No held-out station records contributed to model coefficients or transition selection.
+
+**Results:** Median held-out station RMSE / predictive $R^2$ across the 21 station-taxon cohorts were:
+
+| Bloom stage | Pooled temperature + latitude | Linear temperature + latitude + year | Phase ramp |
+|---|---:|---:|---:|
+| First bloom | 4.382 / 0.343 | 4.244 / 0.420 | 4.283 / 0.401 |
+| Full bloom | 4.713 / 0.114 | 4.662 / 0.085 | 4.856 / 0.094 |
+
+The ramp beat the pooled baseline in 15/21 first-bloom and 13/21 full-bloom station folds, but median paired RMSE changes were small (−0.107 and −0.272 days). Against the trend-enhanced linear model, it won 11/21 folds for each stage, with median paired RMSE changes of −0.008 days (first) and −0.065 days (full). Thus the ramp does not show a consistent transfer advantage.
+
+**Taxon and transition caveats:** Within the 17 Somei-yoshino station cohorts, phase-ramp RMSE was 4.192/4.187 days (first/full), close to the linear trend model at 4.080/4.252. The four Ezo/Sargent cohorts had much poorer transfer: phase-ramp RMSE 12.297/12.751 days and median predictive $R^2$ −5.876/−6.280. These groups are geographically separated, and four held-out stations are too few to isolate a taxon effect. Inner selection favored a midpoint near 1999 for most Somei folds; Ezo/Sargent selected midpoints near 1978 or 1999. These are tuning outcomes, not evidence of a common regime change. After selecting the transition, each ramp was refit on the complete outer-training set. Do not assign biological meaning to these dates.
+
+**Interpretation:** This is the intended species-aware transfer test of smoothly changing parameters. It finds no clear overall held-out advantage for the phase ramp over pooled linear temperature models. It is not a tipping-point test and does not reproduce the paper's coupled CO2 dynamics. The baseline was refit on the same complete-case monthly-weather records for a matched comparison; its scores therefore need not equal the earlier daily-coverage-gated LOSO benchmark. The species-stratified scores are observational transfer summaries, not causal species comparisons.
+
+**Files:** `scripts/loso_species_phase_ramp.py`, `data/loso_species_phase_ramp_scores.csv`, and `data/loso_species_phase_ramp_predictions.csv`. `docs/report.tex` unchanged.

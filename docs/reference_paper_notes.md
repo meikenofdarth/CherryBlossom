@@ -1,3 +1,5 @@
+> **Status note (2026-12-01):** This document preserves the paper summary and earlier project suggestions. The proposed Kyoto transition test has since been completed as H43, and the bounded hourly feasibility check as H44. The user asked for original work rather than a summary of teammate work. `report.tex` now contains a direct phasewise logistic/tanh holdout test, distinct from the paper's full parameter-ramp system; see `FINAL_REPORT_PLAN.md` and H46 in `research_log.md`. The “Suggested Minimal Next Model” is historical, not a current instruction.
+
 # Reference Paper and Its Use in This Project
 
 Reference: Sunny, Balakrishnan and Kurths, **Predicting climatic tipping points**, *Chaos* 33, 021101 (2023), doi: 10.1063/5.0135266. The supplied PDF is [jb_etal_chaos_tippingpts.pdf](jb_etal_chaos_tippingpts.pdf).

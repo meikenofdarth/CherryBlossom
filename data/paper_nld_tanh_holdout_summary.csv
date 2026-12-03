@@ -1,0 +1,3 @@
+Stage,Eligible_Stations,Test_Station_Years,Median_Training_Years,Median_Test_Years,Median_Linear_RMSE_Days,Median_Tanh_RMSE_Days,Median_Paired_Difference_Tanh_Minus_Linear,Site_Bootstrap_95_Lower,Site_Bootstrap_95_Upper,Tanh_Wins,Tanh_Steepness_At_Upper_Bound,Bootstrap_N,Bootstrap_Seed
+First,74,2108,38,35,6.311045,10.635360,4.334107,3.689949,5.525066,11,70,10000,20261201
+Full,74,2125,38,35,5.529074,10.819614,4.827389,3.967405,5.771837,9,68,10000,20261201

@@ -15,6 +15,7 @@ if not os.path.exists(coords_file):
 
 coords = pd.read_csv(coords_file)
 coords['Latitude'] = pd.to_numeric(coords['Latitude'], errors='coerce')
+coords['Longitude'] = pd.to_numeric(coords['Longitude'], errors='coerce')
 if coords['Latitude'].isna().all():
     print("Error: Latitude column is empty. Please fill in the coordinates in the CSV first.")
     exit()
@@ -134,3 +135,33 @@ axes[2].set_ylabel('Duration Trend (days/decade)')
 plt.tight_layout()
 plt.savefig('plots/latitude_regressions.png', dpi=300)
 print("\nPlots saved to plots/latitude_regressions.png")
+
+# --- 5. Map the 20 stations in the JMA daily-weather analysis ---
+station_ids = pd.read_csv('data/jma_daily_station_ids.csv')
+station_map = station_ids[['Site Name']].drop_duplicates().merge(
+    coords[['Site Name', 'Latitude', 'Longitude']], on='Site Name', how='left', validate='one_to_one'
+)
+missing = station_map[station_map[['Latitude', 'Longitude']].isna().any(axis=1)]['Site Name'].tolist()
+if missing:
+    raise ValueError(f"Missing numeric coordinates for JMA analysis stations: {missing}")
+
+fig, ax = plt.subplots(figsize=(8, 10))
+ax.scatter(station_map['Longitude'], station_map['Latitude'], s=36, color='#176b87',
+           edgecolor='white', linewidth=.6, zorder=2)
+label_offsets = {
+    'Kobe': (4, 10), 'Osaka': (4, -13), 'Nara': (4, -2),
+    'Kyoto': (4, 9), 'Kagoshima': (4, 7), 'Miyazaki': (4, -10),
+}
+for _, row in station_map.iterrows():
+    offset = label_offsets.get(row['Site Name'], (4, 3))
+    ax.annotate(row['Site Name'], (row['Longitude'], row['Latitude']),
+                xytext=offset, textcoords='offset points', fontsize=7)
+ax.set(xlabel='Longitude (°E)', ylabel='Latitude (°N)',
+       title=f"JMA weather stations used in the daily analysis (n={len(station_map)})")
+ax.grid(alpha=.25)
+ax.set_xlim(station_map['Longitude'].min() - 1.5, station_map['Longitude'].max() + 1.5)
+ax.set_ylim(station_map['Latitude'].min() - 1.5, station_map['Latitude'].max() + 1.5)
+fig.tight_layout()
+fig.savefig('plots/jma_weather_station_map.png', dpi=300)
+plt.close(fig)
+print("Station map saved to plots/jma_weather_station_map.png")
