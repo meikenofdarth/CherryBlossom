@@ -1,0 +1,30 @@
+station,break_date,source
+Aikawa,1995-11-01,obsdl homogeneity number
+Hachijojima,2003-11-01,obsdl homogeneity number
+Hamamatsu,2012-11-15,obsdl homogeneity number
+Hiroshima,1988-01-01,obsdl homogeneity number
+Iida,2002-05-27,obsdl homogeneity number
+Itsuhara,1991-11-01,obsdl homogeneity number
+Kanazawa,1991-11-01,obsdl homogeneity number
+Maizuru,1974-11-01,obsdl homogeneity number
+Niigata,2012-11-01,obsdl homogeneity number
+Okayama,1982-11-01,obsdl homogeneity number
+Okayama,2015-03-05,obsdl homogeneity number
+Oshima,1991-12-18,obsdl homogeneity number
+Saga,1995-11-01,obsdl homogeneity number
+Sakata,1970-03-06,obsdl homogeneity number
+Shinjo,1985-11-01,obsdl homogeneity number
+Shiomizumaki,2011-11-17,obsdl homogeneity number
+Sumoto,2017-11-30,obsdl homogeneity number
+Tanegashima,2004-12-01,obsdl homogeneity number
+Tokyo,2014-12-02,obsdl homogeneity number
+Tottori,1977-11-01,obsdl homogeneity number
+Toyooka,1962-05-01,obsdl homogeneity number
+Uwajima,1993-02-01,obsdl homogeneity number
+Asahikawa,2004-09-10,"JMA move event, status 3"
+Aomori,1956-01-01,"JMA move event, status 3"
+Kobe,1999-09-01,"JMA move event, status 3"
+Osaka,1968-08-01,"JMA move event, status 3"
+Nara,2017-03-09,"JMA move event, status 3"
+Kagoshima,1994-02-25,"JMA move event, status 3"
+Miyazaki,2000-05-24,"JMA move event, status 3"

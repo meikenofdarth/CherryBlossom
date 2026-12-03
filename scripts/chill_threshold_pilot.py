@@ -188,6 +188,7 @@ def run_validation(panel, series, variant, stage, year=False):
     for how in ("warm20", "cold20", "chrono1995"):
         test_mask = split_masks(panel, how)
         train, test = panel[~test_mask], panel[test_mask]
+        test = test[test.station.isin(train.station.unique())]  # units with no training seasons
         mean_doy = train.groupby("station").D.mean()
         train, test = add_forcing(train, series, mean_doy), add_forcing(test, series, mean_doy)
         train, test = train.dropna(subset=["F"]), test.dropna(subset=["F"])

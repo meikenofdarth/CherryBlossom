@@ -1,0 +1,13 @@
+stage,variant,estimate,value_c,ci_low,ci_high,share_boot_defined,detail
+first,primary,S1 spatial crossing,3.775,3.1146,4.3639,1,beta_W = -0.820 + 0.217 * meanTw
+first,primary,S2 pooled hinge,7.5,5.5,8,0.9995,"theta=7.50, slope below=-0.256, above=2.830 d/C"
+full,primary,S1 spatial crossing,3.0949,2.4363,3.6999,1,beta_W = -0.785 + 0.254 * meanTw
+full,primary,S2 pooled hinge,7,5.25,7.75,0.974,"theta=7.00, slope below=-0.222, above=2.794 d/C"
+first,year_term,S1 spatial crossing,3.5686,2.8255,4.2154,1,beta_W = -0.760 + 0.213 * meanTw
+first,year_term,S2 pooled hinge,7,5.5,7.75,0.999,"theta=7.00, slope below=-0.311, above=2.349 d/C"
+first,Tw_Nov_Jan,S1 spatial crossing,4.7343,4.0384,5.3969,1,beta_W = -1.479 + 0.312 * meanTw
+first,Tw_Nov_Jan,S2 pooled hinge,8.75,7.25,9.25,0.906,"theta=8.75, slope below=-0.169, above=2.863 d/C"
+first,homog,S1 spatial crossing,3.7997,3.1526,4.3579,1,beta_W = -0.831 + 0.219 * meanTw
+first,homog,S2 pooled hinge,7,5.5,7.75,1,"theta=7.00, slope below=-0.388, above=2.193 d/C"
+full,homog,S1 spatial crossing,3.1563,2.535,3.8165,1,beta_W = -0.791 + 0.251 * meanTw
+full,homog,S2 pooled hinge,7,5.5,7.5,0.992,"theta=7.00, slope below=-0.255, above=2.675 d/C"

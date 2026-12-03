@@ -1,4 +1,8 @@
-"""Figures for the chill-threshold pilot (outputs of chill_threshold_pilot.py)."""
+"""Figures for the chill-threshold study.
+
+Default: pilot (outputs of chill_threshold_pilot.py) -> plots/chill_pilot/.
+`--full`: full network (outputs of chill_threshold_full.py) -> plots/chill_full/.
+"""
 
 from pathlib import Path
 import sys
@@ -9,10 +13,16 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-OUT = ROOT / "plots" / "chill_pilot"
+FULL = "--full" in sys.argv
+PREFIX = "chill_full" if FULL else "chill_pilot"
+OUT = ROOT / "plots" / PREFIX
 OUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT / "scripts"))
+import chill_threshold_pilot as cp  # noqa: E402
 from chill_threshold_pilot import build_panel, add_forcing, fit_linear  # noqa: E402
+if FULL:
+    from chill_threshold_full import load_daily_full  # noqa: E402
+    cp.load_daily = load_daily_full
 
 BLUE, ORANGE, AQUA, MAGENTA = "#257de0", "#f47230", "#00b894", "#ee7fac"
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
@@ -24,14 +34,14 @@ plt.rcParams.update({
 
 
 def main():
-    sl = pd.read_csv(DATA / "chill_pilot_station_slopes.csv")
-    sw = pd.read_csv(DATA / "chill_pilot_switch.csv")
-    sc = pd.read_csv(DATA / "chill_pilot_scores.csv")
+    sl = pd.read_csv(DATA / f"{PREFIX}_station_slopes.csv")
+    sw = pd.read_csv(DATA / f"{PREFIX}_switch.csv")
+    sc = pd.read_csv(DATA / f"{PREFIX}_scores.csv")
     s = sl[(sl.stage == "first") & (sl.variant == "primary")].sort_values("mean_Tw")
     s1 = sw[(sw.stage == "first") & (sw.variant == "primary") & (sw.estimate.str.startswith("S1"))].iloc[0]
     s2 = sw[(sw.stage == "first") & (sw.variant == "primary") & (sw.estimate.str.startswith("S2"))].iloc[0]
 
-    fig, axes = plt.subplots(1, 3, figsize=(14, 4.2), gridspec_kw={"width_ratios": [1.1, 1.1, 1]})
+    fig, axes = plt.subplots(1, 3, figsize=(14, 4.2 if not FULL else 5.2), gridspec_kw={"width_ratios": [1.1, 1.1, 1]})
     # (a) station slopes
     ax = axes[0]
     ax.axhline(0, color=INK2, lw=1)
@@ -42,9 +52,13 @@ def main():
     b = np.polyfit(s.mean_Tw, s.beta_W, 1, w=np.sqrt(w))
     xx = np.linspace(s.mean_Tw.min() - 0.3, s.mean_Tw.max() + 0.3, 50)
     ax.plot(xx, np.polyval(b, xx), color=INK, lw=1.5)
+    named = ("Kagoshima", "Miyazaki", "Shizuoka", "Kyoto", "Nagano", "Aomori", "Iwamizawa", "Fukuoka")
+    if FULL:
+        named = tuple(s.nlargest(3, "beta_W").station) + (s.nsmallest(1, "beta_W").station.iloc[0], "Kyoto", "Tokyo")
     for _, r in s.iterrows():
-        if r.station in ("Kagoshima", "Miyazaki", "Shizuoka", "Kyoto", "Nagano", "Aomori", "Iwamizawa", "Fukuoka"):
-            off = {"Shizuoka": (-48, 6), "Kagoshima": (6, -12)}.get(r.station, (5, 4))
+        if r.station in named:
+            off = {"Shizuoka": (-48, 6), "Kagoshima": (6, -12), "Kyoto": (6, -12), "Tokyo": (-38, 8),
+                   "Matsumoto": (-20, -16)}.get(r.station, (5, 4))
             ax.annotate(r.station, (r.mean_Tw, r.beta_W), xytext=off, textcoords="offset points", fontsize=8, color=INK2)
     ax.set_xlabel("Station mean Dec–Jan temperature (°C)")
     ax.set_ylabel("Winter-temperature effect β_W (days/°C)")
@@ -82,6 +96,8 @@ def main():
     v = sc[(sc.stage == "first") & (sc.variant == "primary") & (sc.split == "warm20")]
     p = v.pivot_table(index="station", columns="model", values="rmse")
     p = p.loc[s.station[s.station.isin(p.index)]]
+    if FULL:  # warm stations only; 80 rows would not be readable
+        p = p.loc[[st for st in p.index if s.set_index("station").mean_Tw[st] >= 7]]
     y = np.arange(len(p))
     ax.hlines(y, p[["M0", "M2"]].min(axis=1), p[["M0", "M2"]].max(axis=1), color="#d0d0d0", lw=2)
     ax.plot(p.M0, y, "o", color="#9a9a9a", ms=6, label="M0 forcing only")
@@ -90,13 +106,13 @@ def main():
     ax.set_yticks(y)
     ax.set_yticklabels([f"{st} ({t:.1f})" for st, t in zip(p.index, s.set_index("station").loc[p.index].mean_Tw)], fontsize=8)
     ax.set_xlabel("Held-out RMSE, warmest 20% of winters (days)")
-    ax.set_title("(c) Warm-winter holdout, first bloom\n(station, mean winter °C)")
+    ax.set_title("(c) Warm-winter holdout, first bloom\n(" + ("stations with mean winter ≥ 7 °C" if FULL else "station") + ", mean winter °C)")
     ax.legend(fontsize=8, loc="lower right")
     ax.grid(axis="y", visible=False)
     fig.tight_layout()
-    fig.savefig(OUT / "chill_threshold_pilot.png")
+    fig.savefig(OUT / ("chill_threshold_full.png" if FULL else "chill_threshold_pilot.png"))
     plt.close(fig)
-    print("wrote", OUT / "chill_threshold_pilot.png")
+    print("wrote", OUT)
 
 
 if __name__ == "__main__":

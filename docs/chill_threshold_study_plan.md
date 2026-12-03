@@ -126,3 +126,51 @@ The pilot met the decision rule, so the same analysis is run on all Somei-yoshin
   - **Breaks at the pilot stations:** JMA relocation events whose mean-temperature status is 3 ("relocation correction"), from `jma_weather_station_move_events.csv`. Events with status 2 ("series connection") count as no break. This is an assumption: the bulk download's homogeneity numbers are not available for these stations.
   - **Seasons crossing a break:** a season whose 1 Nov – 31 May window contains a break is dropped.
   - **Short segments:** segments with fewer than 20 seasons are dropped.
+
+## Full-network results (2026-12-03, `scripts/chill_threshold_full.py`)
+
+Figure: `plots/chill_full/chill_threshold_full.png`. Data: `data/chill_full_*.csv`.
+
+The cohort is 81 stations and 5,097 first-bloom seasons (5,066 full bloom): 22 warm stations (mean Tw ≥ 7 °C) and 20 cold (< 3 °C). The pooled-hinge bootstrap uses within-station demeaning instead of station dummies. This gives the same least-squares fit, and `--check-pilot` reproduces every pilot switch-point value and interval.
+
+**H1 (sign of the winter effect): holds at every station.** β_W > 0 at all 22 warm stations, from Fukuoka 0.14 to Hachijojima 5.05 d/°C. β_W < 0 at all 20 cold stations, from −0.14 to −1.24.
+
+**H2 (switch between 4 and 10 °C): S2 holds; S1 again falls just below 4 °C.**
+
+| Variant | S1 spatial crossing | S2 pooled hinge θ | Hinge slopes (below / above, d/°C) |
+|---|---|---|---|
+| First bloom | 3.78 (3.12–4.36) | 7.50 (5.50–8.00) | −0.26 / +2.83 |
+| Full bloom | 3.10 (2.44–3.70) | 7.00 (5.25–7.75) | −0.22 / +2.79 |
+| First, + year term | 3.57 (2.83–4.22) | 7.00 (5.50–7.75) | −0.31 / +2.35 |
+| First, Tw = Nov–Jan | 4.73 (4.04–5.40) | 8.75 (7.25–9.25) | −0.17 / +2.86 |
+| First, split at homogeneity breaks (90 units) | 3.80 (3.15–4.36) | 7.00 (5.50–7.75) | −0.39 / +2.19 |
+| Full, split at homogeneity breaks | 3.16 (2.54–3.82) | 7.00 (5.50–7.50) | −0.26 / +2.68 |
+
+The intervals are about half as wide as in the pilot. Station slopes are flat below about 4 °C and rise steeply above about 6–7 °C (panel a), so a straight line crosses zero below the point where the response bends. The hinge is the better description of the bend.
+
+**H3 (warm-winter prediction): holds for M2, and for M3 on full bloom.** The table gives the change in median RMSE versus M0 when the warmest 20% of winters are held out, with the 95% interval in brackets and the number of stations improved.
+
+| Stage / variant | Model | Warm stations | Cold stations |
+|---|---|---|---|
+| First / primary | M1 | −0.11 [−0.13, −0.08], 22/22 | +0.05 |
+| First / primary | M2 | −1.05 [−1.26, −0.55], 19/22 | −0.14 |
+| First / primary | M3 | −0.27 [−0.80, +0.32], 14/22 | −0.14 |
+| Full / primary | M2 | −1.40 [−1.99, −1.26], 22/23 | −0.09 |
+| Full / primary | M3 | −0.83 [−1.28, −0.19], 19/23 | −0.07 |
+| First / homog | M2 | −1.00 [−1.23, −0.67], 23/26 | −0.15 |
+| Full / homog | M2 | −1.45 [−2.02, −1.20], 25/26 | −0.09 |
+
+Baseline RMSE (M0) at warm stations is 4.33 days for first bloom and 4.44 days for full bloom.
+
+**Contrasts:**
+
+- **Coldest winters held out.** M1 hurts cold stations (+0.83 first, +1.47 full), as in the pilot. M2 costs cold stations +0.06 (first) and +0.40 (full). The full-bloom figure exceeds 0.3 days, but this split is not part of the H3 rule.
+- **Chronological (train ≤ 1995).** M2 helps both groups (warm −0.65, cold −0.08, first bloom). M3 helps cold stations (−0.45 first, −1.60 full) and hurts warm stations at full bloom (+0.67).
+
+**Verdict.** H1 and H3 are confirmed on the full network. H2 is confirmed for the pooled hinge, but not for the straight-line spatial crossing, which sits at 3.1–3.8 °C (4.7 °C with the Nov–Jan window). Splitting stations at homogeneity breaks changes no conclusion.
+
+**Caveats:**
+
+- Three subtropical island stations (Hachijojima, Miyakejima, Tanegashima; mean Tw 10.9–12.7 °C) carry the largest slopes and residuals, and their M0 holdout errors are 5.8–10.9 days. A check without them has not been run, because it was not pre-specified. It should be added as a declared exploratory analysis.
+- Tw–F correlation, forcing nonlinearity and the daily-mean chill proxy remain as listed for the pilot.
+- Hsu, Yun & Kim (2023) must still be read in full before any claim that the result is new.

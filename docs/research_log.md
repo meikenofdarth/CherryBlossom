@@ -840,3 +840,32 @@ Switch points are S1 (station β_W regressed on station mean Tw) and S2 (pooled 
 - **Agreement with the page fetch.** On 6,124 overlapping days the two sources agree exactly.
 - **Short records.** Four stations start late: Tateyama in May 1968 (57 seasons), Fukue in May 1962 and Nobeoka in Nov 1961 (63 each), and Shinjo in Nov 1957 (67).
 - **Homogeneity breaks.** 21 stations have one in the window: a relocation or instrument change, from JMA's homogeneity number. The pilot ignored these. Before the full-network fit, decide whether to add a step at each break as a sensitivity check; log it as a deviation if so.
+
+### H62: The chill threshold holds on the full network of 81 Somei-yoshino stations — 2026-12-03
+
+**Question:** The pre-specified chill-threshold study (H61), rerun on all stations with JMA daily weather.
+
+**Method:** `scripts/chill_threshold_full.py`, using the pilot functions unchanged plus a faster pooled-hinge bootstrap that reproduces the pilot exactly. Cohort: 81 stations and 5,097 first-bloom seasons. Sensitivity (fixed before fitting, commit `d670114`): stations split at homogeneity breaks into 90 units. Breaks are taken from the bulk download's homogeneity number for the 64 new stations and from JMA relocations with status 3 for the pilot stations.
+
+**Results:**
+
+- **Sign of the winter effect.** β_W > 0 at all 22 warm stations and < 0 at all 20 cold ones.
+- **Switch point.** The pooled hinge puts it at 7.5 °C (5.5–8.0) for first bloom and 7.0 °C (5.25–7.75) for full bloom. Below it the slope is −0.26 d/°C; above it, +2.83. The straight-line spatial crossing is lower: 3.8 °C (3.1–4.4) for first bloom and 3.1 °C for full bloom.
+- **Warm-winter holdout.** The hinge model cuts median warm-station RMSE by 1.05 days for first bloom (19/22 stations) and 1.40 days for full bloom (22/23), with no loss beyond 0.14 days at cold stations.
+- **Homogeneity sensitivity.** Hinge at 7.0 °C; RMSE gains of 1.00 and 1.45 days.
+
+**Interpretation:** The pilot's findings replicate with intervals about half as wide. H1 and H3 hold. H2 holds for the hinge, while the straight-line crossing again falls below 4 °C because station slopes are flat until about 4 °C and rise steeply above about 7 °C.
+
+**Open:**
+
+- The influence of the three subtropical islands has not been checked.
+- Tw–F correlation is not yet addressed.
+- The full text of Hsu, Yun & Kim (2023) has not been read.
+- `report.tex` is unchanged.
+
+**Files:**
+
+- `data/chill_full_{breaks,station_seasons,scores,station_slopes,switch,summary}.csv`
+- `plots/chill_full/chill_threshold_full.png`
+
+A one-line fix in `chill_threshold_pilot.run_validation` drops test units with no training seasons before computing forcing. It does not change any pilot output.
