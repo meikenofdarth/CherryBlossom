@@ -831,3 +831,5 @@ Switch points are S1 (station β_W regressed on station mean Tw) and S2 (pooled 
 - `plots/chill_pilot/chill_threshold_pilot.png` (drawn by `scripts/plot_chill_pilot.py`)
 
 `docs/report.tex` is unchanged.
+
+**H61 follow-up (data step):** Added `scripts/fetch_jma_daily_full_network.py` for the 64 Somei-yoshino stations with ≥ 20 seasons that have no JMA daily weather yet. It finds each station's prefecture code from JMA's prefecture pages, then fetches daily mean temperature for Nov–May, 1952–2024, one request per second, resumably. A single test (Tokyo, Nov 1952, 30 days) parsed correctly. The full fetch is run by the user and is not yet done.
