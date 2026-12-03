@@ -871,3 +871,20 @@ Switch points are S1 (station β_W regressed on station mean Tw) and S2 (pooled 
 A one-line fix in `chill_threshold_pilot.run_validation` drops test units with no training seasons before computing forcing. It does not change any pilot output.
 
 **Report (2026-12-03):** Added §9 "Does a warm winter delay bloom?" to `report.tex`: Eq. 5, the figure `images/chill_threshold_full.png`, Table 6, and one sentence each in the abstract, data section, summary and limitations. Ledger rows CL38–CL40. Local Tectonic build succeeds with no undefined references.
+
+### H63: Exploratory checks — the winter bend survives curved forcing; its location depends on the island stations — 2026-12-03
+
+**Question:** Two checks declared before running (commit `0155b59`). E1 drops Hachijojima, Miyakejima and Tanegashima. E2 replaces linear forcing with a cubic.
+
+**Method:** `scripts/chill_threshold_checks.py`, self-tested against `chill_full_switch.csv`.
+
+**Results:**
+
+- **E2 (cubic forcing): passes.** θ = 7.5/7.0 °C for first/full bloom. The warm-holdout gain is 0.93/1.42 days.
+- **E1 (no islands): fails the declared location criterion.** θ = 5.75 °C (5.25–7.0) for first bloom and 6.0 °C (4.98–7.0) for full, against the pre-set 6.5–8.5 °C. The slope above the bend is gentler (+1.25/+1.78 d/°C).
+- **E1 on prediction: passes.** The warm-holdout gain is still 0.76/1.20 days, with intervals excluding 0.
+- **Sign pattern:** holds in both checks (19/19 warm stations positive, 20/20 cold negative without islands).
+
+**Interpretation:** The bend is not an artefact of spring-forcing curvature. Its location is pulled up by the three subtropical islands. Mainland evidence puts it near 6 °C, so the report now gives about 6–7.5 °C.
+
+**Report:** §9 text and Table 6 (two new rows); abstract and summary changed from 7.5 °C to 6–7.5 °C. Ledger rows CL41–CL42; CL39 caveat updated.

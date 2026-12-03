@@ -181,3 +181,20 @@ These checks were not in the original plan. They are added because they test the
 
 - **E1, without the subtropical islands.** Drop Hachijojima, Miyakejima and Tanegashima, and rerun first/primary and full/primary unchanged. The result counts as supported if S2 stays within 6.5–8.5 °C and the warm-station M2 gain in V1 is still ≥ 0.3 days, with its interval excluding 0.
 - **E2, curved forcing.** Replace β_F·F with a cubic in F, using Fc = F − 10 °C: β_F1·Fc + β_F2·Fc² + β_F3·Fc³. Apply this in M0, M1 and M2 and in the per-station slopes, then rerun first/primary and full/primary. Same criteria as E1. If the winter bend were only absorbing curvature in the spring response, S2 should move or vanish and the M2 gain should shrink below 0.3 days.
+
+### Exploratory check results (2026-12-03, `scripts/chill_threshold_checks.py`)
+
+The script was self-tested first: with no extra forcing terms it reproduces `chill_full_switch.csv` to rounding.
+
+| Check | Stage | S2 θ (95%) | Slopes below / above | Warm-station M2 change in V1 | Cold-station change | Sign pattern |
+|---|---|---|---|---|---|---|
+| E1, no islands (78 stations) | First | **5.75 (5.25–7.0)** | −0.58 / +1.25 | −0.76 [−0.98, −0.49], 18/19 | −0.13 | 19/19 warm positive, 20/20 cold negative |
+| E1, no islands | Full | **6.0 (4.98–7.0)** | −0.42 / +1.78 | −1.20 [−1.52, −0.91], 19/20 | −0.07 | — |
+| E2, cubic forcing | First | 7.5 (5.25–7.75) | −0.19 / +2.68 | −0.93 [−1.09, −0.55], 21/22 | −0.11 | 22/22, 20/20 |
+| E2, cubic forcing | Full | 7.0 (5.0–7.5) | −0.12 / +2.65 | −1.42 [−1.89, −1.30], 22/23 | −0.09 | — |
+
+**E2 passes.** Curvature in the spring-forcing response does not explain the winter bend.
+
+**E1 passes on prediction but fails the declared location criterion** (S2 within 6.5–8.5 °C). Without the three islands, the bend sits at 5.75–6.0 °C, with a gentler slope above it. The 7.5 °C estimate is pulled up by the islands' very warm winters and steep delays. The winter effect is real and improves prediction on the mainland, but its switch point is known only to within about 6–7.5 °C.
+
+`report.tex` §9, the abstract and the summary were corrected to "about 6–7.5 °C" and "0.8–1.4 days", and Table 6 gained two rows.
