@@ -115,3 +115,14 @@ Contrasts:
 - The hinge may partly absorb nonlinearity in the forcing response. The full study should add a spline in F as a check.
 - The CD proxy uses daily means, not hourly chill.
 - Hsu, Yun & Kim (2023) must be read in full before any novelty claim.
+
+## Full-network run: additions fixed before fitting (2026-12-03)
+
+The pilot met the decision rule, so the same analysis is run on all Somei-yoshino stations. The script functions, variables, grids, splits, seeds and bootstrap counts are unchanged. The cohort and warm/cold groups follow the rules above, and H1–H3 are evaluated again on the larger set.
+
+- **Weather.** The 20 pilot stations use `jma_daily_nov_may_available.csv`, as before. The 64 new stations use `jma_daily_full_network_obsdl.csv`, keeping only JMA quality code 8 (normal), which matches the pilot pages.
+- **Sensitivity: homogeneity breaks** (chosen by the user before fitting; reported, not used for decisions). Each station is split into segments between breaks, and each segment is treated as its own unit: own intercept, own slope, own warm/cold holdout. Rules:
+  - **Breaks at the 64 new stations:** a change in JMA's homogeneity number in the bulk download.
+  - **Breaks at the pilot stations:** JMA relocation events whose mean-temperature status is 3 ("relocation correction"), from `jma_weather_station_move_events.csv`. Events with status 2 ("series connection") count as no break. This is an assumption: the bulk download's homogeneity numbers are not available for these stations.
+  - **Seasons crossing a break:** a season whose 1 Nov – 31 May window contains a break is dropped.
+  - **Short segments:** segments with fewer than 20 seasons are dropped.
