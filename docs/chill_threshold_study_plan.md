@@ -174,3 +174,10 @@ Baseline RMSE (M0) at warm stations is 4.33 days for first bloom and 4.44 days f
 - Three subtropical island stations (Hachijojima, Miyakejima, Tanegashima; mean Tw 10.9–12.7 °C) carry the largest slopes and residuals, and their M0 holdout errors are 5.8–10.9 days. A check without them has not been run, because it was not pre-specified. It should be added as a declared exploratory analysis.
 - Tw–F correlation, forcing nonlinearity and the daily-mean chill proxy remain as listed for the pilot.
 - Hsu, Yun & Kim (2023) must still be read in full before any claim that the result is new.
+
+## Exploratory checks after the full-network results (declared before running, 2026-12-03)
+
+These checks were not in the original plan. They are added because they test the two most obvious alternative explanations of the results above. They are labelled exploratory and do not change the verdict.
+
+- **E1, without the subtropical islands.** Drop Hachijojima, Miyakejima and Tanegashima, and rerun first/primary and full/primary unchanged. The result counts as supported if S2 stays within 6.5–8.5 °C and the warm-station M2 gain in V1 is still ≥ 0.3 days, with its interval excluding 0.
+- **E2, curved forcing.** Replace β_F·F with a cubic in F, using Fc = F − 10 °C: β_F1·Fc + β_F2·Fc² + β_F3·Fc³. Apply this in M0, M1 and M2 and in the per-station slopes, then rerun first/primary and full/primary. Same criteria as E1. If the winter bend were only absorbing curvature in the spring response, S2 should move or vanish and the M2 gain should shrink below 0.3 days.
