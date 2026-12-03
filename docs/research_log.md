@@ -777,3 +777,15 @@ The ramp beat the pooled baseline in 15/21 first-bloom and 13/21 full-bloom stat
 **Interpretation:** This is the intended species-aware transfer test of smoothly changing parameters. It finds no clear overall held-out advantage for the phase ramp over pooled linear temperature models. It is not a tipping-point test and does not reproduce the paper's coupled CO2 dynamics. The baseline was refit on the same complete-case monthly-weather records for a matched comparison; its scores therefore need not equal the earlier daily-coverage-gated LOSO benchmark. The species-stratified scores are observational transfer summaries, not causal species comparisons.
 
 **Files:** `scripts/loso_species_phase_ramp.py`, `data/loso_species_phase_ramp_scores.csv`, and `data/loso_species_phase_ramp_predictions.csv`. `docs/report.tex` unchanged.
+
+### H59: Phase-wise results written into the report with figures — 2026-12-03
+
+**Change:** Added Section 8, "Phase-wise parameter changes", to `docs/report.tex`. It states the Sunny, Balakrishnan & Kurths (2023) parameter-ramp model, the bloom-date adaptation (Eq. 4: intercept, trend and March slope each shifted by logistic ramps), and the four held-out tests: Kyoto ramps (H55, table), tanh solution at 74 stations (H46), temperature-coupled phase sigmoids (H57) and species-stratified LOSO ramps (H58). Abstract and Summary each gained one sentence. No teammate work is described.
+
+**Figures:** `scripts/plot_piecewise_results.py` reads only saved outputs, except that the Kyoto panel refits the H55 model with its own functions to draw the time-varying slope; it reproduces the saved held-out RMSE values. At the 1980 cutoff, the two-transition fit selected a 40-year second ramp, so its slope path drifts over a century rather than stepping.
+
+**Checks:** All quoted numbers were recomputed from the score CSVs. A local Tectonic build of the report completed with no errors or undefined references; the only overfull boxes are in pre-existing lines. Ledger rows CL31–CL34 added; CL29–CL30 now point to §8.2.
+
+**Housekeeping:** `FINAL_REPORT_BRIEF.md`, `FINAL_REPORT_PLAN.md` and `professor_note_draft.md` were deleted at the user's request, and references to them were updated.
+
+**Next:** Algorithm 1 on the smoothed Kyoto Aono record (`piecewise_review.md` §4).

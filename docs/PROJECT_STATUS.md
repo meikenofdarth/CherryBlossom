@@ -3,7 +3,11 @@
 **Reviewed:** 2026-12-02  
 **Purpose:** compact, AI-readable account of the research question, evidence, decisions, and next decision. This is a synthesis, not a replacement for analysis records.
 
-## Current phase (2026-12-02)
+## Current phase (2026-12-03)
+
+`report.tex` now has Section 8, "Phase-wise parameter changes", reporting H46, H55, H57 and H58 with four new figures from `scripts/plot_piecewise_results.py` (`plots/piecewise/`; upload to Overleaf `images/`). The old editorial brief, plan and professor-note draft were deleted at the user's request; the Week 4–5 packaging items are dropped. Next: run the paper's Algorithm 1 (smoothed derivative vs state, phase identification) on the long Kyoto Aono record — see `piecewise_review.md` §4.
+
+## Earlier phase (2026-12-02)
 
 The user reverted the sole report, `docs/report.tex`, to an earlier version and asked for a defensible model ranking with RMSE and $R^2$. The current report now evaluates the JMA March-temperature regression across all 20 weather stations, reports station/taxon-specific in-sample $R^2$, and distinguishes Kyoto prediction, within-station chronology, and leave-one-station-out transfer. Its conclusion is that simple observed-temperature linear regression is the strongest supported model family; the selected temperature window depends on outcome and validation task. The phasewise NLD-inspired experiment remains in the research log but is not in this current report version. User compiles the report in Overleaf with `images/`; compilation and layout remain user-managed and have not been checked after the latest edits.
 
@@ -23,8 +27,7 @@ Do not import large external datasets without first giving the user a terminal c
 3. [`research_roadmap.md`](research_roadmap.md) contains completed work, guardrails, and candidate next steps.
 4. [`data_inventory.md`](data_inventory.md) describes data provenance and derived tables.
 5. [`plot_lineage.md`](plot_lineage.md) maps every retained plot to its producer and data source.
-6. [`FINAL_REPORT_BRIEF.md`](FINAL_REPORT_BRIEF.md) is the standing editorial brief; re-read it at the start of each work session.
-7. [`FINAL_REPORT_PLAN.md`](FINAL_REPORT_PLAN.md) tracks the weekly report work.
+6. [`piecewise_review.md`](piecewise_review.md) explains the professor's phase-wise request and critiques the tests.
 8. [`claims_ledger.csv`](claims_ledger.csv) traces report claims; [`discrepancies.md`](discrepancies.md) records Week 1 audit results.
 
 Use the log and source tables to verify any number quoted here. Do not assume that a script's presence means its method was adopted or validated.

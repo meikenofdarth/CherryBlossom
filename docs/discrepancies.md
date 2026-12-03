@@ -36,7 +36,7 @@ JMA's [Biological Seasonal Observation Guidelines](https://www.data.jma.go.jp/sa
 - The active draft now has a complete abstract and data/study-design section, a dedicated geographic section, explicit methods/validation descriptions, H44 in the main text, supplementary H34 and dynamics figures. A bibliography section is currently omitted at the user’s request; source attributions remain in the text. Obsolete commented report sections were removed after their relevant content was incorporated into live prose.
 - The prior spline medians in the claims ledger were reconciled with `shared_two_threshold_scores.csv`: chronological monotone-spline medians are 5.44/5.16 days (first/full). The broader 90-station histogram is now distinguished from the 73-station common-window analysis.
 - The previous arbitrary figure/table cap has been removed from the report brief and plan. No figure count is imposed; usefulness, verification, legibility, and redundancy guide selection.
-- The active `next_chat_handoff.md` retains older workflow language. For this editorial phase, `FINAL_REPORT_BRIEF.md` and `FINAL_REPORT_PLAN.md` are authoritative.
+- The active `next_chat_handoff.md` retains older workflow language. (The former `FINAL_REPORT_BRIEF.md` and `FINAL_REPORT_PLAN.md` were deleted on 2026-12-03; `PROJECT_STATUS.md` is now the reference.)
 
 ## 4. Inventory outputs with no research-log filename entry
 

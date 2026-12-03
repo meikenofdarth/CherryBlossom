@@ -69,3 +69,14 @@ The 169 images not referenced by either current report draft have been moved, no
 Two moved figures, `archive/plots/aikawa_trend.png` and `archive/plots/sparse_trend.png`, still lack a recoverable producer and exact input record; they were archived because neither report uses them. Their lineage remains unresolved.
 
 Some scripts regenerate candidate report images, but the TeX drafts still prepend a nonexistent `images/` directory to many paths. Repair and compile the chosen report before removing any of the 32 retained candidates. Some scripts fetch external weather on rerun; consult this map and the script before execution.
+
+## Phase-wise parameter figures (report §8, added 2026-12-03)
+
+All four are produced by `scripts/plot_piecewise_results.py` into `plots/piecewise/`; upload them to Overleaf `images/`.
+
+| Plot | Source data / upstream result | Role |
+|---|---|---|
+| `plots/piecewise/kyoto_phase_ramps.png` | `data/kyoto2010flower.txt`, `data/kyoto2010temp.txt` (refit with H55 functions); `data/kyoto_piecewise_phase_model_scores.csv` | Fig. 6, Kyoto phase-wise slope and held-out RMSE |
+| `plots/piecewise/tanh_station_holdout.png` | `data/paper_nld_tanh_holdout_scores.csv`, `data/station_year_phenology.csv` | Fig. 7, tanh vs linear trend (H46) |
+| `plots/piecewise/sigmoid_temperature_holdout.png` | `data/species_piecewise_temperature_scores.csv` | Fig. 8, H57 median RMSE |
+| `plots/piecewise/loso_phase_ramp.png` | `data/loso_species_phase_ramp_scores.csv` | Fig. 9, H58 paired LOSO differences |

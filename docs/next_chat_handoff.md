@@ -1,4 +1,4 @@
-> **Current-session authority:** Use [`FINAL_REPORT_BRIEF.md`](FINAL_REPORT_BRIEF.md) and [`FINAL_REPORT_PLAN.md`](FINAL_REPORT_PLAN.md) for the report scope and next steps. This handoff preserves older continuation notes; its “defer documentation” instruction and open-question list are superseded. H44 is now planned for the main text under the hourly addendum. See [`PROJECT_STATUS.md`](PROJECT_STATUS.md) and [`research_log.md`](research_log.md) for current results.
+> **Current-session authority:** Use [`PROJECT_STATUS.md`](PROJECT_STATUS.md) for the report scope and next steps. This handoff preserves older continuation notes; its “defer documentation” instruction and open-question list are superseded. H44 is now planned for the main text under the hourly addendum. See [`PROJECT_STATUS.md`](PROJECT_STATUS.md) and [`research_log.md`](research_log.md) for current results.
 
 # Next Chat Handoff
 

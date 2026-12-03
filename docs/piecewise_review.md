@@ -35,7 +35,7 @@ The paper's *claim*, though, rests on steps 6–7, not on the piecewise fit by i
 | H58 | Species-stratified LOSO with a smooth parameter ramp | Small, inconsistent gains (≈0.0–0.3 d); Ezo/Sargent cohorts transfer badly |
 | Teammate | `nld_detailed_report.pdf`, `nld_dynamics_summary.pdf`: 1- and 2-regime tanh on 101 stations, BIC, fixed-point/potential analysis | BIC picks 1 regime at 98/101; scores are in-sample; 52 stations hit the steepness bound |
 
-**None of these is currently in `report.tex`.** H46 was added and then removed when the report was reverted. The report mentions the paper once (§7, moving-equilibrium model, "loosely following") and has no reference list.
+**Update 2026-12-03:** H46, H55, H57 and H58 are now in `report.tex` Section 8 with four figures. The report mentions the paper once (§7, moving-equilibrium model, "loosely following") and has no reference list.
 
 ## 3. Critique
 
@@ -80,5 +80,5 @@ A cheaper alternative with a clearer biological reading: apply the piecewise log
 
 1. Add a short section "Phase-wise parameter changes (Sunny et al., 2023)": the recipe in 5 lines, what we adapted (breakpoint grid instead of derivative peaks), H55 Kyoto table and H57/H58 one-line summaries, and the 3a caveats.
 2. Optionally add result of §4 (Aono Algorithm 1) as the faithful replication.
-3. Keep in-text attribution only (the bibliography was removed at the user's request; see FINAL_REPORT_PLAN.md). Give Sunny, Balakrishnan & Kurths (2023), Chaos 33, 021101 in full once in the text.
-4. Do not describe or cite the teammate's analysis in report.tex (FINAL_REPORT_BRIEF.md rule). Section 3c is for our own discussion only.
+3. Keep in-text attribution only (the bibliography was removed at the user's request). Give Sunny, Balakrishnan & Kurths (2023), Chaos 33, 021101 in full once in the text.
+4. Do not describe or cite the teammate's analysis in report.tex (user's rule). Section 3c is for our own discussion only.

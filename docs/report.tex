@@ -29,7 +29,7 @@
 \maketitle
 
 \begin{abstract}
-We studied cherry blossom timing in Japan using Kyoto's long full-bloom record, modern bloom observations from 102 stations, and JMA daily weather from 20 stations. Kyoto's full bloom moved earlier after 1850. Full bloom also moved earlier at nearly all stations, while changes in bloom duration differ by region and by season window. On matched holdouts, the shared thermal models we tested did not consistently beat simple temperature regressions. Our tests for recurring cycles did not reach the threshold needed to claim one.
+We studied cherry blossom timing in Japan using Kyoto's long full-bloom record, modern bloom observations from 102 stations, and JMA daily weather from 20 stations. Kyoto's full bloom moved earlier after 1850. Full bloom also moved earlier at nearly all stations, while changes in bloom duration differ by region and by season window. On matched holdouts, the shared thermal models we tested did not consistently beat simple temperature regressions. Following Sunny, Balakrishnan and Kurths (2023), we also let model parameters change between time phases; this did not improve held-out predictions at Kyoto, across 74 stations, or for unseen stations. Our tests for recurring cycles did not reach the threshold needed to claim one.
 \end{abstract}
 
 \section{Introduction}
@@ -210,6 +210,7 @@ These checks do not reach our threshold for claiming a cycle. They do not show t
 \end{figure}
 
 \section{Physical-response model tests}
+\label{sec:physical}
 
 Our simple thermal baseline adds up 400 degree-days above $0^\circ$C starting from February~1. It performed poorly, and it ignores chilling as well as differences between stations and species.
 
@@ -290,11 +291,104 @@ Kagoshima 2022--23 & Observed & 606 & 606 & -- & -- & -- \\
 \end{tabular}
 \end{table}
 
+\section{Phase-wise parameter changes}
+\label{sec:phasewise}
+
+Sunny, Balakrishnan and Kurths (2023, \emph{Predicting climatic tipping points}, Chaos 33, 021101) model global fossil-fuel CO$_2$ with a logistic equation whose growth rate, capacity and source term are constant within each growth period and change between periods:
+\begin{equation}
+  \frac{dN}{dt}=A_0(\lambda)+r(\lambda)N\left(1-\frac{N}{K(\lambda)}\right),\qquad
+  \frac{d\lambda}{dt}=\mu\lambda(1-\lambda),
+  \label{eq:sbk}
+\end{equation}
+so each parameter switches smoothly from one value to the next along $\lambda(t)=\tfrac12[\tanh(\mu t/2)+1]$. The authors split the record into periods, fit the parameters in each, and join them with this ramp. Within one period the solution is a tanh curve, $N(t)=c_0+c\tanh[a(t-T_{\max})]$.
+
+We applied the same idea to bloom dates in two ways. First, we fitted the in-period tanh solution directly to bloom date. Second, we kept the linear temperature model and let its parameters change between periods through the same logistic ramp:
+\begin{equation}
+  D_t=\Big(\alpha_0+\textstyle\sum_j\lambda_j(t)\,\delta\alpha_j\Big)
+  +\Big(\tau_0+\textstyle\sum_j\lambda_j(t)\,\delta\tau_j\Big)\,u_t
+  +\Big(\beta_0+\textstyle\sum_j\lambda_j(t)\,\delta\beta_j\Big)\,T_t,
+  \label{eq:ramp}
+\end{equation}
+where $u_t$ is time in decades, $T_t$ is March temperature, and $\lambda_j(t)$ is the $j$-th ramp with its own midpoint and width. The paper finds its periods from peaks in $dN/dt$ plotted against $N$. In our station series the year-to-year scatter is much larger than the trend, so no such peaks are visible. We therefore searched over candidate midpoints and widths using training years only. All scores below are for held-out years.
+
+\subsection{Kyoto, 1881--2005}
+
+Kyoto has 118 years with both full-bloom date and observed March temperature. We fitted Eq.~\eqref{eq:ramp} with zero, one or two transitions (each phase at least 15 years; widths 2--40 years; AICc selection) and trained through 1960, 1970, 1980 or 1990.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Kyoto held-out RMSE (days) and predictive $R^2$ for Eq.~\eqref{eq:ramp} with 0, 1 or 2 transitions. AICc chose zero transitions at every cutoff. Test periods overlap.}
+\label{tab:kyoto-phase}
+\begin{tabular}{lrrrr}
+\toprule
+Training through & 1960 & 1970 & 1980 & 1990 \\
+Test years ($n$) & 45 & 35 & 25 & 15 \\
+\midrule
+No transition & 2.79 / 0.615 & 2.82 / 0.571 & 2.95 / 0.605 & 2.15 / 0.593 \\
+One transition & 4.26 / 0.103 & 2.93 / 0.538 & 2.94 / 0.609 & 4.73 / $-0.974$ \\
+Two transitions & 3.04 / 0.542 & 2.81 / 0.575 & 5.08 / $-0.170$ & 3.02 / 0.196 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/kyoto_phase_ramps.png}
+  \caption{Kyoto phase-wise temperature model, Eq.~\eqref{eq:ramp}. (a) Fits trained on 1881--1980 and their predictions for 1981--2005 (shaded). (b) The March-temperature slope implied by each fit; dotted lines mark the selected transition midpoints. (c) Held-out RMSE at each training cutoff. Allowing the slope to change reshapes it substantially in training years, but does not reduce held-out error consistently.}
+  \label{fig:kyoto-phase}
+\end{figure}
+
+The selected midpoints were often near 1896 and 1912--1918, but the second ramp's width jumped from 2 to 40 years between cutoffs, and the later-phase slopes ranged from $-4.96$ to $+1.52$ days/$^\circ$C. A constant slope of $-2.45$ to $-2.72$ days/$^\circ$C was best in 1960 and 1990 and within 0.02 days of the best in 1970 and 1980.
+
+\subsection{The tanh solution at 74 stations}
+
+We fitted the in-period tanh solution, $D=c_0+c\tanh[a(t-T_{\max})]$, to each Somei-yoshino station with at least 25 training years (through 1990) and 10 test years (1991 onward), and compared it with a straight-line trend on the same years.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/tanh_station_holdout.png}
+  \caption{Tanh solution versus a linear trend, trained through 1990. (a) Kyoto full bloom: the fitted tanh is a near step at 1989 and then stays flat (held-out RMSE 10.8 vs.\ 4.8 days). (b) Held-out RMSE at 74 stations per stage (log axes); most points lie above the line, so the tanh is usually worse.}
+  \label{fig:tanh-stations}
+\end{figure}
+
+Median held-out RMSE was 10.64 vs.\ 6.31 days for first bloom and 10.82 vs.\ 5.53 days for full bloom (tanh vs.\ linear); the tanh was better at 11/74 and 9/74 stations. Its steepness hit the upper bound at 70/74 and 68/74 stations, so the transition rate (the analogue of $\mu$) is not identified, and the flat level after the step is fixed by the curve's shape rather than by the data.
+
+\subsection{Adding temperature to the phase curves}
+
+Next we added an annual March-temperature anomaly to one- and two-phase sigmoid curves (19 weather stations, separate fits per bloom stage and target taxon) and compared them with the station-specific March regression.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth]{images/sigmoid_temperature_holdout.png}
+  \caption{Median held-out RMSE (log scale) for linear March regression and four phase-curve models, at three training cutoffs (28--36 station--stage--taxon groups per cutoff). Temperature improves both phase curves, but linear March has the lowest median error at every cutoff.}
+  \label{fig:sigmoid-temp}
+\end{figure}
+
+The temperature anomaly lowered median RMSE for every phase curve and cutoff (e.g.\ one sigmoid: 5.73 to 4.52 days with training through 1980). Linear March was still best (3.49, 3.18 and 4.08 days; predictive $R^2$ 0.462, 0.427 and 0.288). The two-phase curve with temperature beat it in only 5/28, 9/36 and 12/36 groups, and when trained through 1990 the phase curves extrapolated badly (median RMSE 21--50 days).
+
+\subsection{Transfer to an unseen station}
+
+Finally, we used Eq.~\eqref{eq:ramp} with pooled February--March temperature and latitude, leaving out one whole station at a time within each target taxon (17 Somei-yoshino and 4 Ezo-yamazakura cohorts). The ramp's midpoint and width were chosen by an inner leave-one-station-out loop on the training stations only.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{images/loso_phase_ramp.png}
+  \caption{Leave-one-station-out RMSE of the phase-ramp model minus (a) the pooled temperature--latitude model and (b) the same model with a linear year term; one point per held-out station--taxon cohort (21 per stage), black bars are medians. Against the trend model the gain is close to zero.}
+  \label{fig:loso-ramp}
+\end{figure}
+
+Median held-out RMSE was 4.28/4.86 days (first/full) for the ramp, 4.38/4.71 for pooled temperature plus latitude, and 4.24/4.66 with a linear year term added. Against the trend model the ramp won 11/21 folds for each stage, with median changes of $-0.01$ and $-0.07$ days. The Ezo-yamazakura cohorts transferred poorly under every model.
+
+\subsection{What this shows}
+
+Dividing the record into phases with their own parameters improves in-sample fit, but did not improve prediction of later years or of unseen stations in any of the four tests. The paper's tipping analysis (a critical rate $\mu_c$ from Eq.~\eqref{eq:sbk}) was not attempted: the transition rate is not identified in our fits, and annual bloom date, unlike CO$_2$, is not an accumulating quantity: the restoring-force fits in Section~\ref{sec:physical} found almost no dependence of one year's date on the previous year's. These results do not show a regime shift or tipping point in flowering.
+
 \section{Summary}
 
 The evidence differs by question. The Kyoto chronology describes long-term change. Observed March temperature gives a station-specific association with modest predictive skill.
 
-Overall, full bloom is earlier in both the historical Kyoto record and the modern station network. Kyoto bloom timing is also linked to March temperature, while bloom duration responds differently across regions. Across the models tested, the best-supported predictive approach is ordinary linear regression using observed temperature; the thermal-sum and dynamical models did not improve consistently on it. No single regression specification wins every stage and validation task.
+Overall, full bloom is earlier in both the historical Kyoto record and the modern station network. Kyoto bloom timing is also linked to March temperature, while bloom duration responds differently across regions. Across the models tested, the best-supported predictive approach is ordinary linear regression using observed temperature; the thermal-sum, dynamical and phase-wise parameter models did not improve consistently on it. No single regression specification wins every stage and validation task.
 
 For Kyoto, the March-temperature regression is the clearest single-station result: its 47-year expanding holdout has RMSE 2.52 days and predictive $R^2=0.693$. In the matched comparison with the shared process laws, the chronological station-specific February--March linear baseline has median RMSE 3.41/3.83 days and median predictive $R^2=0.554/0.315$ for first/full bloom. For an unseen station, the best-scoring baseline tested is pooled February--March temperature plus latitude, with LOSO median RMSE 4.46/4.90 days and predictive $R^2=0.363/0.135$. The calibrated degree-day model scores worse: chronological RMSE 5.99/6.01 days and $R^2=-0.482/-0.794$; LOSO RMSE 16.33/16.89 days and $R^2=-8.467/-10.916$.
 
