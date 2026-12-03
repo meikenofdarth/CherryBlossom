@@ -6,3 +6,9 @@ __pycache__/
 
 # MacOS
 .DS_Store
+
+# Rebuilt by scripts/read_jma_obsdl.py from data/raw/jma_obsdl/ (66 MB)
+data/jma_daily_full_network_obsdl.csv
+# Partial page-by-page fetch, superseded by the bulk download
+data/jma_daily_full_network.csv
+data/jma_daily_full_network_failures.csv

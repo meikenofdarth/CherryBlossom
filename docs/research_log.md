@@ -833,3 +833,10 @@ Switch points are S1 (station β_W regressed on station mean Tw) and S2 (pooled 
 `docs/report.tex` is unchanged.
 
 **H61 follow-up (data step):** Added `scripts/fetch_jma_daily_full_network.py` for the 64 Somei-yoshino stations with ≥ 20 seasons that have no JMA daily weather yet. It finds each station's prefecture code from JMA's prefecture pages, then fetches daily mean temperature for Nov–May, 1952–2024, one request per second, resumably. A single test (Tokyo, Nov 1952, 30 days) parsed correctly. The full fetch is run by the user and is not yet done.
+
+**H61 data step done (2026-12-03):** The page-by-page fetch was stopped after 123 station-months. The user downloaded daily mean temperature for all 64 stations by hand from JMA's bulk download page in 6 batches (`data/raw/jma_obsdl/batch1–6.csv`; steps in `docs/jma_bulk_download_steps.md`). `scripts/read_jma_obsdl.py` rebuilds `data/jma_daily_full_network_obsdl.csv`, which is not committed because of its 66 MB size.
+
+- **Coverage.** All 64 stations are present for Nov 1952 – May 2024, with 968,317 normal-quality days.
+- **Agreement with the page fetch.** On 6,124 overlapping days the two sources agree exactly.
+- **Short records.** Four stations start late: Tateyama in May 1968 (57 seasons), Fukue in May 1962 and Nobeoka in Nov 1961 (63 each), and Shinjo in Nov 1957 (67).
+- **Homogeneity breaks.** 21 stations have one in the window: a relocation or instrument change, from JMA's homogeneity number. The pilot ignored these. Before the full-network fit, decide whether to add a step at each break as a sensitivity check; log it as a deviation if so.
