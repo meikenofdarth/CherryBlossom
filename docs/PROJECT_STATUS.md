@@ -5,7 +5,7 @@
 
 ## Current phase (2026-12-03)
 
-`report.tex` now has Section 8, "Phase-wise parameter changes", reporting H46, H55, H57 and H58 with four new figures from `scripts/plot_piecewise_results.py` (`plots/piecewise/`; upload to Overleaf `images/`). The old editorial brief, plan and professor-note draft were deleted at the user's request; the Week 4–5 packaging items are dropped. Next: run the paper's Algorithm 1 (smoothed derivative vs state, phase identification) on the long Kyoto Aono record — see `piecewise_review.md` §4.
+`report.tex` now has Section 8, "Phase-wise parameter changes", reporting H46, H55, H57 and H58 with four new figures from `scripts/plot_piecewise_results.py` (`plots/piecewise/`; upload to Overleaf `images/`). The old editorial brief, plan and professor-note draft were deleted at the user's request; the Week 4–5 packaging items are dropped. Section 8.5 now runs the paper's Algorithm 1 on the long Kyoto Aono record (H60): phases depend on smoothing and fit shuffled data equally well; only an 1830s boundary is stable; extrapolating the last phase does not beat a linear trend. Seven figures in `plots/piecewise/` must be uploaded to Overleaf `images/`.
 
 ## Earlier phase (2026-12-02)
 

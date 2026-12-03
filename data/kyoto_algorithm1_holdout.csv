@@ -1,0 +1,11 @@
+model,scale_years,phase_start,n_test,rmse_days,bias_days,pred_2010_doy
+"last phase, scale 30 yr",30,1939,60,26.607,21.444,102.749
+"smoothed level at 1950, scale 30 yr",30,,60,5.85,4.04385,102.327
+"last phase, scale 50 yr",50,1925,60,5.52375,3.58851,101.771
+"smoothed level at 1950, scale 50 yr",50,,60,6.01657,4.28129,102.565
+"last phase, scale 100 yr",100,1922,60,5.55363,3.73073,101.445
+"smoothed level at 1950, scale 100 yr",100,,60,6.28794,4.65494,102.938
+"last phase, scale 150 yr",150,1923,60,5.23261,3.31572,100.447
+"smoothed level at 1950, scale 150 yr",150,,60,6.22525,4.56991,102.853
+mean 1921-1950,,,60,6.91835,5.47667,103.76
+linear trend 1851-1950,,,60,5.00613,2.97054,99.8967

@@ -1,5 +1,7 @@
 """Figures for the phase-wise parameter section of docs/report.tex.
 
+Also draws the Algorithm 1 figures from kyoto_algorithm1_phases.py outputs.
+
 Reads saved outputs of H46, H55, H57 and H58 (no new model selection) and
 writes four PNGs to plots/piecewise/. The Kyoto panel refits the H55 model
 with the functions in kyoto_piecewise_parameter_phases.py so the full fitted
@@ -202,7 +204,125 @@ def loso_ramp_figure():
     plt.close(fig)
 
 
+def algorithm1_figures():
+    import sys as _s
+    from kyoto_algorithm1_phases import load_aono, phase_solution
+    year, doy = load_aono()
+    ph = pd.read_csv(DATA / "kyoto_algorithm1_phases.csv")
+    cv = pd.read_csv(DATA / "kyoto_algorithm1_curves.csv")
+    sur = pd.read_csv(DATA / "kyoto_algorithm1_surrogates.csv")
+    hd = pd.read_csv(DATA / "kyoto_algorithm1_holdout.csv")
+    S = 100
+    full = ph[(ph["sample"] == "full_record")]
+    f100 = full[full.scale_years == S]
+    c100 = cv[(cv["sample"] == "full_record") & (cv.scale_years == S)]
+    bounds = f100.start_year.iloc[1:].to_numpy()
+
+    # Figure 1: record, rate, per-phase equilibria, boundary stability
+    fig, axes = plt.subplots(4, 1, figsize=(11, 10.5), sharex=True,
+                             gridspec_kw={"height_ratios": [1.4, 1, 1, 0.7]})
+    ax = axes[0]
+    ax.plot(year, doy, "o", ms=2.2, color="#b5b5b5", label="Observed (785 years)")
+    ax.plot(c100.year, c100.smooth_doy, color=BLUE, lw=2, label=f"Smoothed ({S}-yr scale)")
+    ax.plot(c100.year, c100.phase_solution_doy, color=ORANGE, lw=1.2, ls="--", label="Per-phase logistic solution")
+    ax.set_ylabel("Full-bloom DOY")
+    ax.set_ylim(84, 133)
+    ax.legend(fontsize=8.5, ncol=3, loc="upper left")
+    ax.set_title(f"(a) Kyoto full bloom with {len(f100)} phases found at the {S}-year scale")
+    ax = axes[1]
+    ax.axhline(0, color=INK2, lw=1)
+    ax.plot(c100.year, 100 * c100.rate_days_per_year, color=BLUE, lw=1.8)
+    ax.set_ylabel("dD/dt (days/century)")
+    ax.set_title("(b) Rate of change; phase boundaries at its slow-downs and reversals")
+    ax = axes[2]
+    for _, r in f100.iterrows():
+        ax.hlines(r.equilibrium_high_doy, r.start_year, r.end_year, color=MAGENTA, lw=2.2)
+        ax.hlines(r.equilibrium_low_doy, r.start_year, r.end_year, color=AQUA, lw=2.2)
+    ax.plot([], [], color=MAGENTA, lw=2.2, label="Upper equilibrium")
+    ax.plot([], [], color=AQUA, lw=2.2, label="Lower equilibrium")
+    ax.set_ylabel("Equilibrium DOY")
+    ax.set_title("(c) Phase parameters as step functions (the paper's Fig. 5 analogue)")
+    ax.legend(fontsize=8.5, loc="lower left", ncol=2)
+    for a in axes[:3]:
+        for b in bounds:
+            a.axvline(b, color=INK2, lw=0.6, ls=":", zorder=0)
+    ax = axes[3]
+    for i, sc in enumerate(sorted(full.scale_years.unique())):
+        b = full[full.scale_years == sc].start_year.iloc[1:]
+        ax.plot(b, np.full(len(b), i), "|", ms=12, mew=2, color=INK)
+    ax.set_yticks(range(4)); ax.set_yticklabels([f"{int(s)} yr" for s in sorted(full.scale_years.unique())])
+    ax.set_ylim(-0.6, 3.6)
+    ax.set_ylabel("Smoothing")
+    ax.set_xlabel("Year")
+    ax.set_title("(d) Phase boundaries at each smoothing scale")
+    ax.grid(axis="y", visible=False)
+    fig.tight_layout()
+    fig.savefig(OUT / "kyoto_algorithm1_phases.png")
+    plt.close(fig)
+
+    # Figure 2: phase space for the modern phases + surrogate comparison
+    fig, axes = plt.subplots(1, 3, figsize=(13, 3.9), gridspec_kw={"width_ratios": [1.5, 1, 1]})
+    ax = axes[0]
+    old = c100[c100.year < f100[f100.end_year >= 1833].start_year.min()]
+    ax.plot(old.smooth_doy, 100 * old.rate_days_per_year, color="#c8c8c8", lw=0.9, label="812–1833")
+    modern = f100[f100.end_year > 1833]
+    for colr, (_, r) in zip([BLUE, ORANGE, AQUA, MAGENTA], modern.iterrows()):
+        seg = c100[(c100.year >= r.start_year) & (c100.year <= r.end_year)]
+        ax.plot(seg.smooth_doy, 100 * seg.rate_days_per_year, "o", ms=2.5, color=colr,
+                label=f"{int(r.start_year)}–{int(r.end_year)}")
+        dd = np.linspace(seg.smooth_doy.min(), seg.smooth_doy.max(), 50)
+        ax.plot(dd, 100 * np.polyval([r.a2, r.a1, r.a0], dd), color=INK, lw=1)
+    ax.axhline(0, color=INK2, lw=1)
+    ax.set_xlabel("Smoothed full-bloom DOY, D")
+    ax.set_ylabel("dD/dt (days/century)")
+    ax.set_title("(a) dD/dt against D, with per-phase quadratics")
+    ax.legend(fontsize=8, loc="upper left")
+    obs = {"n_phases": full.groupby("scale_years").size(),
+           "r2": full.groupby("scale_years").r2_rate_quadratic.median()}
+    for ax, col, key, title in ((axes[1], "median_r2_rate_quadratic", "r2", "(b) Median quadratic $R^2$"),
+                                (axes[2], "n_phases", "n_phases", "(c) Number of phases")):
+        for sc, colr in ((50, BLUE), (100, ORANGE)):
+            v = sur[sur.scale_years == sc][col]
+            ax.hist(v, bins=18, color=colr, alpha=0.55, label=f"Shuffled, {sc} yr")
+            ax.axvline(obs[key][sc], color=colr, lw=2.5)
+        ax.set_title(title)
+        ax.set_ylabel("Surrogate count")
+        ax.grid(axis="x", visible=False)
+    axes[1].legend(fontsize=8, loc="upper left")
+    axes[2].text(0.5, 0.97, "vertical lines: Kyoto", transform=axes[2].transAxes, ha="center", va="top",
+                 fontsize=8.5, color=INK2)
+    fig.tight_layout()
+    fig.savefig(OUT / "kyoto_algorithm1_phase_space.png")
+    plt.close(fig)
+
+    # Figure 3: 1950 cutoff, extrapolate last training phase
+    fig, ax = plt.subplots(figsize=(9, 4.0))
+    m = year >= 1850
+    ax.axvspan(1950.5, 2011, color="#f2f2f2", lw=0, zorder=0)
+    ax.plot(year[m], doy[m], "o", ms=3, color="#9a9a9a", label="Observed")
+    tr = ph[ph["sample"] == "train_to_1950"]
+    tt = np.arange(1951, 2011)
+    for sc, colr in ((50, BLUE), (100, ORANGE), (150, AQUA)):
+        last = tr[tr.scale_years == sc].iloc[-1]
+        cvt = cv[(cv["sample"] == "train_to_1950") & (cv.scale_years == sc) & (cv.year >= 1850)]
+        ax.plot(cvt.year, cvt.smooth_doy, color=colr, lw=1.2, alpha=0.6)
+        rm = hd[hd.model == f"last phase, scale {sc} yr"].rmse_days.iloc[0]
+        ax.plot(tt, phase_solution(tt.astype(float), last.a0, last.a1, last.a2, last.T_inflection_year),
+                color=colr, lw=2, label=f"Last phase, {sc}-yr scale (RMSE {rm:.1f})")
+    lin = hd[hd.model == "linear trend 1851-1950"].iloc[0]
+    b = np.polyfit(year[(year > 1850) & (year <= 1950)], doy[(year > 1850) & (year <= 1950)], 1)
+    ax.plot(tt, np.polyval(b, tt), color=INK, lw=2, ls="--", label=f"Linear trend 1851–1950 (RMSE {lin.rmse_days:.1f})")
+    ax.text(1952, 85, "held out 1951–2010", color=INK2, fontsize=9)
+    ax.set_ylim(83, 122)
+    ax.set_xlabel("Year"); ax.set_ylabel("Full-bloom DOY")
+    ax.legend(fontsize=8.5, loc="upper right")
+    fig.tight_layout()
+    fig.savefig(OUT / "kyoto_algorithm1_holdout.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
+    algorithm1_figures()
     kyoto_phase_figure()
     tanh_station_figure()
     sigmoid_temperature_figure()

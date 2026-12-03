@@ -29,7 +29,7 @@
 \maketitle
 
 \begin{abstract}
-We studied cherry blossom timing in Japan using Kyoto's long full-bloom record, modern bloom observations from 102 stations, and JMA daily weather from 20 stations. Kyoto's full bloom moved earlier after 1850. Full bloom also moved earlier at nearly all stations, while changes in bloom duration differ by region and by season window. On matched holdouts, the shared thermal models we tested did not consistently beat simple temperature regressions. Following Sunny, Balakrishnan and Kurths (2023), we also let model parameters change between time phases; this did not improve held-out predictions at Kyoto, across 74 stations, or for unseen stations. Our tests for recurring cycles did not reach the threshold needed to claim one.
+We studied cherry blossom timing in Japan using Kyoto's long full-bloom record, modern bloom observations from 102 stations, and JMA daily weather from 20 stations. Kyoto's full bloom moved earlier after 1850. Full bloom also moved earlier at nearly all stations, while changes in bloom duration differ by region and by season window. On matched holdouts, the shared thermal models we tested did not consistently beat simple temperature regressions. Following Sunny, Balakrishnan and Kurths (2023), we also let model parameters change between time phases; this did not improve held-out predictions at Kyoto, across 74 stations, or for unseen stations, and the paper's phase-finding algorithm applied to the 1,200-year Kyoto record found phases that fit shuffled dates equally well. Our tests for recurring cycles did not reach the threshold needed to claim one.
 \end{abstract}
 
 \section{Introduction}
@@ -380,9 +380,40 @@ Finally, we used Eq.~\eqref{eq:ramp} with pooled February--March temperature and
 
 Median held-out RMSE was 4.28/4.86 days (first/full) for the ramp, 4.38/4.71 for pooled temperature plus latitude, and 4.24/4.66 with a linear year term added. Against the trend model the ramp won 11/21 folds for each stage, with median changes of $-0.01$ and $-0.07$ days. The Ezo-yamazakura cohorts transferred poorly under every model.
 
+\subsection{The paper's Algorithm 1 on the 1{,}200-year Kyoto record}
+
+The tests above replaced the paper's phase-finding step with a search over breakpoints. The long Kyoto chronology (785 full-bloom dates, 812--2010) is the one series in this project that resembles the paper's CO$_2$ curve, so we also ran Algorithm 1 as written. We smoothed the dates with a cubic smoothing spline, took $dD/dt$ from it, and placed phase boundaries at the local minima of $|dD/dt|$, so that each phase holds one peak of the rate of change, as in the paper. In each phase we fitted $dD/dt=A_0+rD-(r/K)D^2$ and converted it into the phase solution. Because the paper's smoothing level is a free choice, we repeated everything with smoothing scales of 30, 50, 100 and 150 years.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/kyoto_algorithm1_phases.png}
+  \caption{Algorithm 1 on the Aono Kyoto record. (a) Observed dates, the 100-year-scale smoothed curve and the stitched per-phase logistic solutions (21 phases). (b) The smoothed rate of change; dotted lines are phase boundaries. (c) Each phase's two equilibria drawn as step functions, as the paper does for $r$, $K$ and $A_0$. (d) Boundaries found at each smoothing scale.}
+  \label{fig:alg1-phases}
+\end{figure}
+
+The number of phases depends on the smoothing: 66, 50, 21 and 13 at the four scales. A boundary in the 1830s (1830--1837) appears at every scale, close to the descriptive 1850 split in Section~4. The modern advance falls into phases 1833--1854, 1854--1913, 1913--1965 and 1965--2010 at the 100-year scale. The last phase's lower equilibrium, the date the curve would level off at, is 82.9, 93.9, 85.9 and 87.9 DOY at the four scales. At the 150-year scale, 1837--2010 is a single phase whose fastest change is at 2010, so the curve has not yet bent and its end point is an extrapolation.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/kyoto_algorithm1_phase_space.png}
+  \caption{(a) $dD/dt$ against $D$ at the 100-year scale (the paper's Fig.~8 view), with per-phase quadratics for the modern phases. (b, c) Median quadratic $R^2$ and number of phases for 200 surrogates in which the dates were shuffled across the same years; vertical lines are the Kyoto values.}
+  \label{fig:alg1-space}
+\end{figure}
+
+Every phase's solution matches the smoothed curve almost exactly ($R^2\approx0.999$), and the quadratics fit the rate well (median $R^2$ 0.93 at 50 years, 0.96 at 100 years). Shuffled dates do the same: the surrogates give the same curve fit, median quadratic $R^2$ of 0.916--0.942 (50 years) and 0.923--0.953 (100 years), and 44--54 and 23--32 phases (central 95\%). At the 50-year scale Kyoto is indistinguishable from shuffled data. At the 100-year scale it has slightly fewer phases and slightly better quadratics than shuffled data, which is consistent with the one long-lived feature in the record, the modern advance. So a good per-phase fit is guaranteed by the method and is not evidence for logistic phases.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/kyoto_algorithm1_holdout.png}
+  \caption{Algorithm 1 run on 1850--1950 data only (thin lines: smoothed training curve), with the last phase's solution extrapolated to 1951--2010 (60 held-out years), compared with a straight-line trend fitted to 1851--1950.}
+  \label{fig:alg1-holdout}
+\end{figure}
+
+Run on data through 1950 only, the last training phase extrapolated to 1951--2010 with RMSE 5.5, 5.6 and 5.2 days at the 50-, 100- and 150-year scales (26.6 days at 30 years). A straight line fitted to 1851--1950 gave 5.0 days and the 1921--1950 mean 6.9 days. Every model is biased late because the advance sped up after 1950. We did not estimate the paper's ramp speed $\mu$ or its critical value: phases are joined as steps, and the smoothed curve contains no information on how fast the parameters switched.
+
 \subsection{What this shows}
 
-Dividing the record into phases with their own parameters improves in-sample fit, but did not improve prediction of later years or of unseen stations in any of the four tests. The paper's tipping analysis (a critical rate $\mu_c$ from Eq.~\eqref{eq:sbk}) was not attempted: the transition rate is not identified in our fits, and annual bloom date, unlike CO$_2$, is not an accumulating quantity: the restoring-force fits in Section~\ref{sec:physical} found almost no dependence of one year's date on the previous year's. These results do not show a regime shift or tipping point in flowering.
+Dividing the record into phases with their own parameters improves in-sample fit, but did not improve prediction of later years or of unseen stations in any of the five tests. On the long Kyoto record, the phases that Algorithm 1 finds depend on the smoothing level and fit shuffled data just as well; the one boundary that is stable across scales, in the 1830s, marks the start of the modern advance. The paper's tipping analysis (a critical rate $\mu_c$ from Eq.~\eqref{eq:sbk}) was not attempted: the transition rate is not identified in our fits, and annual bloom date, unlike CO$_2$, is not an accumulating quantity: the restoring-force fits in Section~\ref{sec:physical} found almost no dependence of one year's date on the previous year's. These results do not show a regime shift or tipping point in flowering.
 
 \section{Summary}
 

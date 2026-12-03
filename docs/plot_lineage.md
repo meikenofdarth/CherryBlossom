@@ -80,3 +80,6 @@ All four are produced by `scripts/plot_piecewise_results.py` into `plots/piecewi
 | `plots/piecewise/tanh_station_holdout.png` | `data/paper_nld_tanh_holdout_scores.csv`, `data/station_year_phenology.csv` | Fig. 7, tanh vs linear trend (H46) |
 | `plots/piecewise/sigmoid_temperature_holdout.png` | `data/species_piecewise_temperature_scores.csv` | Fig. 8, H57 median RMSE |
 | `plots/piecewise/loso_phase_ramp.png` | `data/loso_species_phase_ramp_scores.csv` | Fig. 9, H58 paired LOSO differences |
+| `plots/piecewise/kyoto_algorithm1_phases.png` | `data/kyoto2010flower.txt` via `data/kyoto_algorithm1_phases.csv`, `data/kyoto_algorithm1_curves.csv` (`scripts/kyoto_algorithm1_phases.py`) | Fig. 10, Algorithm 1 phases, rate, equilibria, boundary stability |
+| `plots/piecewise/kyoto_algorithm1_phase_space.png` | same, plus `data/kyoto_algorithm1_surrogates.csv` | Fig. 11, dD/dt vs D and shuffled-surrogate comparison |
+| `plots/piecewise/kyoto_algorithm1_holdout.png` | `data/kyoto_algorithm1_holdout.csv`, `data/kyoto_algorithm1_phases.csv` | Fig. 12, 1950-cutoff extrapolation |

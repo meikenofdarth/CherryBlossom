@@ -789,3 +789,15 @@ The ramp beat the pooled baseline in 15/21 first-bloom and 13/21 full-bloom stat
 **Housekeeping:** `FINAL_REPORT_BRIEF.md`, `FINAL_REPORT_PLAN.md` and `professor_note_draft.md` were deleted at the user's request, and references to them were updated.
 
 **Next:** Algorithm 1 on the smoothed Kyoto Aono record (`piecewise_review.md` §4).
+
+### H60: The paper's Algorithm 1 on the long Kyoto record finds smoothing-dependent phases that fit noise equally well — 2026-12-03
+
+**Question:** If Algorithm 1 of Sunny, Balakrishnan & Kurths (2023) is run as written on the one series resembling their CO2 curve, the 785-date Aono Kyoto record (812–2010), do its growth phases carry information?
+
+**Method:** `scripts/kyoto_algorithm1_phases.py`. Cubic smoothing spline (penalty set by a smoothing scale P of 30, 50, 100 or 150 years); dD/dt from the spline; phase boundaries at local minima of |dD/dt| (each phase holds one rate peak; phases under 10 years merged); per phase, fit dD/dt = A0 + rD − (r/K)D² and convert to the tanh solution (tan form if no real roots), with the inflection year chosen by least squares. Surrogates: 200 permutations of DOY across the observed years at P = 50 and 100. Holdout: rerun on 1850–1950 data and extrapolate the last phase to 1951–2010.
+
+**Results:** 66/50/21/13 phases at the four scales. A boundary at 1830–1837 appears at every scale; 8 of the 12 boundaries at 150 years have a match within ±10 years at every other scale. At P = 100, modern phases are 1833–1854, 1854–1913, 1913–1965 and 1965–2010; the last phase's lower equilibrium is 82.9/93.9/85.9/87.9 DOY across scales, and at P = 150 the 1837–2010 phase has its peak rate at 2010 (no inflection yet). Per-phase curves match the smoothed series with R² ≈ 0.999. Shuffled data give the same curve fit, quadratic R² 0.916–0.942 (P = 50; Kyoto 0.934) and 0.923–0.953 (P = 100; Kyoto 0.960), and 44–54 / 23–32 phases (Kyoto 50 / 21). Holdout RMSE (60 years) was 5.5/5.6/5.2 days for the last phase at P = 50/100/150 and 26.6 at P = 30, against 5.0 for a 1851–1950 linear trend and 6.9 for the 1921–1950 mean; all biased late.
+
+**Interpretation:** Good per-phase fits are produced by the method itself. Beyond the onset of the modern advance in the 1830s, the phase structure is not distinguishable from noise, and the extrapolated equilibrium is not identified. μ and μc were not estimated: phases are stitched as steps and the smoothed curve contains no information on switching speed.
+
+**Report:** Added §8.5 with three figures (`plots/piecewise/kyoto_algorithm1_*.png`, drawn by `scripts/plot_piecewise_results.py`) and updated §8.6 and the abstract. Ledger rows CL35–CL37. Local Tectonic build succeeds.

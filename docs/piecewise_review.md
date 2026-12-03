@@ -63,7 +63,7 @@ The paper's *claim*, though, rests on steps 6–7, not on the piecewise fit by i
 - The no-limit-cycle proofs are correct but follow from the model (1-D autonomous, monotone λ); they say nothing about the data.
 - `nld_dynamics_insights.py`, `piecewise_nld_model.ipynb` and the parameter CSVs are not in the repo, and `plots/teammate_reference/` does not exist, so none of the numbers can be reproduced here.
 
-## 4. The one faithful version not yet tried
+## 4. The faithful version (done 2026-12-03, H60, report §8.5)
 
 The only series that resembles the paper's CO2 curve is the **smoothed Kyoto Aono record (812–2005+, 785 dates)**: long, smooth after a 30-yr filter, flat for centuries then accelerating after ~1850. Algorithm 1 can actually be run on it:
 
