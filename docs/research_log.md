@@ -1438,3 +1438,32 @@ Bloom-observation practice (specimen-tree changes, observer criteria) has no rec
 - **C:** "not a measurement artefact" if the C1 and C2 trends are both negative with CIs excluding 0. "Measurement contributes" if the C2 trend is less than half the observed one.
 
 **Script:** `scripts/sensitivity_remaining.py`.
+
+**Results (2026-12-10).** Trend in days/°C per decade, average of the three groups, first / full bloom. The observed trend is −0.18 [−0.23, −0.13] / −0.15 [−0.19, −0.10].
+
+**A. Day length: not explained.**
+- With the chill requirement: +0.01 [−0.03, 0.05] / −0.03 [−0.07, 0.01].
+- Without the chill term: +0.01 / +0.07 [0.03, 0.11], weakening like the fixed heat sum.
+- Day length barely changes the chill-model result.
+
+**B. Shape of the temperature response:**
+- **B1, sigmoid: "partly"** under the rule. It is −0.03 [−0.07, 0.01] / −0.05 [−0.09, −0.02]. Full bloom is negative with its CI excluding 0, but only about a third of the observed trend. It is the closest of the models, but still far short.
+- **B2, base 0 °C: not explained.** It is +0.02 / −0.03, with both CIs including 0.
+
+**C. Measurement and records: not a measurement artefact.**
+- **C1:** pieces with a temperature-record break hold 2.2% of station-seasons. Without them the trend is −0.18 [−0.23, −0.13] / −0.15 [−0.19, −0.11], unchanged.
+- **C2:** with F taken from neighbouring stations (instrumented), the trend is −0.21 [−0.27, −0.16] / −0.19 [−0.24, −0.13]. That is slightly stronger, not weaker, so local measurement noise is not producing the strengthening.
+- **C3:** the within-piece variance of F *fell* (−0.08 / −0.04 °C² per decade). With fixed noise this would weaken the OLS response, which is the opposite direction. So it cannot produce the strengthening either.
+
+**Overall:**
+- The strengthening is robust to temperature-record breaks and to measurement noise in temperature.
+- None of the heat-sum variants tested reproduces it: fixed requirement, chill-dependent, day length, sigmoid, base 0 °C. Each gets 0–35% of the observed trend at best.
+- What remains untested is bloom-side observation practice (specimen-tree replacement, ageing trees, observer criteria). There is no record of it in our data.
+- Another possibility is a response to something not in these models, for example temperature variability within the forcing window, or rising CO₂. These are open.
+
+**Files:**
+- scripts: `scripts/sensitivity_remaining.py`, `scripts/plot_sensitivity_remaining.py`;
+- data: `data/sensitivity_remaining_tests.csv`;
+- figure: `plots/window_sensitivity/sensitivity_explanations.png`.
+
+`report.tex` is unchanged.
