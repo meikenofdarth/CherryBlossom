@@ -1268,3 +1268,41 @@ Trend of β in days per °C per decade, 5-year pieces, first / full bloom:
 - figure: `plots/window_sensitivity/window_sensitivity.png`.
 
 `report.tex` is unchanged.
+
+### H69: Why did bloom become more sensitive to spring warmth? Heat-sum expectation per piece — declared 2026-12-10
+
+**Question:** H68 found that the days-per-°C response of bloom to spring temperature strengthened by about 0.2 days/°C per decade in every station group. Can simple heat-sum logic explain this? Suppose bloom occurs when ∫ from t0 to D of (T − Tb) dt reaches a fixed requirement. A uniform +1 °C then shifts bloom by
+
+  S = −(D − t0) / (T(D) − Tb) days per °C.
+
+As bloom moves earlier, (D − t0) shrinks, which weakens S, and T(D) falls, which strengthens S. So the heat-sum expectation can go either way, and this test can fail.
+
+**Computation:**
+- Same panel, groups and 14 five-year pieces as H68; first and full bloom.
+- For each station and piece:
+  - D̄ = mean bloom DOY in the piece;
+  - T(·) = the piece's mean daily temperature curve from 1 Feb to 31 May, smoothed with a 15-day running mean;
+  - t0 = 1 Feb, Tb = 5 °C (the same as the H61 heat sum).
+- S_pred for a group and piece is the average over its stations, weighted as in H68 (the station's within-piece F variance).
+- Station-piece cells with T(D̄) − Tb < 1 °C are excluded as unstable.
+
+**Tests (2,000 station-cluster bootstraps, seed 20261213):**
+- **P1:** the trend of S_pred across pieces per group, in days/°C per decade. Compared with the H68 observed trend.
+- **P2:** within each group (group-demeaned), the correlation across pieces between observed β (H68) and S_pred.
+- **P3, decomposition:** S_pred recomputed with
+  - (i) bloom date fixed at the station's full-period mean, so only the temperature curve changes;
+  - (ii) the temperature curve fixed at the full-period mean, so only bloom timing changes.
+
+**Decision rule:**
+- **"Heat-sum logic explains the strengthening"** needs all three:
+  1. the P1 trend is negative with its CI excluding 0 in all three groups, for both stages;
+  2. the pooled-group P1 trend is at least half the observed trend;
+  3. the P2 correlation is > 0 with its CI excluding 0.
+- **"Partly"** if condition 1 holds but 2 or 3 fails.
+- **"Not explained"** if the P1 trend is ≥ 0 or its CI includes 0 in most groups.
+
+**Checks:** Tb = 3 °C; t0 = 1 Jan.
+
+**Limits:** this is a first-order formula. It ignores chilling, photoperiod, and daily variation around the mean curve.
+
+**Script:** `scripts/sensitivity_heatsum.py`.
