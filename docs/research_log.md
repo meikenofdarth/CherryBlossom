@@ -1190,3 +1190,36 @@ The lengthening comes mainly from late-winter and early-spring warmth, and only 
 - **Numbering:** later figures and tables are renumbered by +1.
 - **Records:** ledger rows CL43–CL48.
 - **Build:** local Tectonic build succeeds (22 pages, no undefined references).
+
+### H68: Is bloom becoming less responsive to spring warmth? Temperature sensitivity in 5-year pieces — declared 2026-12-10
+
+**Question:** The supervisor's current instruction to the team is to work in pieces of 4–6 years. We estimate, piece by piece, how strongly bloom responds to spring temperature, and ask whether that response has weakened over 1953–2022. We also ask whether it weakened more at warm-winter stations, where H62/H65 show winter warming already acts against spring warming.
+
+**Data:** the H62 full-network Somei-yoshino panel, first and full bloom.
+- F = mean temperature over the 30 days before the station's mean bloom DOY.
+- Tw = mean of December–January.
+- Station groups use each station's full-period mean Tw: warm ≥ 7 °C, cold < 3 °C, middle otherwise.
+
+**Pieces:**
+- Primary: 14 non-overlapping 5-year windows, 1953–57 to 2018–22.
+- Sensitivity: 4-year windows (1953–56 to 2019–22) and 6-year windows (1953–58 to 2017–22).
+- Sliding 5-year windows are used only for drawing.
+
+**Per piece and group:** pooled within-window regression D ~ station intercepts + β·F. This gives β, the days of bloom change per °C, using only year-to-year variation inside the piece. A station enters a piece if it has at least 3 seasons in it.
+
+**Tests (CIs from 2,000 station-cluster bootstraps of the whole analysis, seed 20261212):**
+- **S1 (primary):** at warm stations, the trend of β across pieces (WLS on piece mid-year, in days per °C per decade) is positive, i.e. sensitivity is weakening.
+- **S2:** the warm − cold difference in that trend is positive.
+- **S3, check on the cause:** repeat S1 with β_F estimated alongside Tw and the H62 hinge, max(0, Tw − θ) with θ = 7.5 / 7.0. If the weakening shrinks, it is linked to winter warming.
+
+**Decision rule:**
+- **"Weakening detected at warm stations"** if the S1 CI excludes 0 (positive) in both stages, with the same sign in the 4- and 6-year versions.
+- **"Faster at warm than cold stations"** if the S2 CI also excludes 0 in both stages.
+- **Otherwise "no clear change in sensitivity"**, reported as such.
+
+**Stated limits:**
+- The F window is fixed per station, so as bloom advances it drifts slightly relative to bloom.
+- Five years carry little temperature variation, so per-piece β is noisy. That is why pieces are pooled within groups.
+- These are associations.
+
+**Script:** `scripts/window_sensitivity.py`.
