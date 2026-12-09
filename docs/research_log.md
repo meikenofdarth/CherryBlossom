@@ -909,3 +909,15 @@ A one-line fix in `chill_threshold_pilot.run_validation` drops test units with n
 - **Limitation, stated up front:** AR(1) captures only year-to-year memory. Climate also has slower, century-scale variability, which would make long-period peaks easier to pass than they should be, so a pass at periods above about 200 years would need care.
 
 **Script:** `scripts/kyoto_spectrum_cycles.py`.
+
+**Results (2026-12-09):**
+
+- **Declared test: passes.** In 812–1829, the strongest period is **about 166 years**, and its power beats the global 95% threshold of both declared nulls: shuffled years p = 0.001; AR(1) red noise p = 0.007, with lag-1 = 0.10 from 471 consecutive-year pairs. The secondary window (812–2010, hinge trend removed) gives about 174 years (p = 0.002 / 0.010).
+- **Size:** the fitted sinusoid is ±1.8 days against a year-to-year SD of 6.5 days. It explains about 4% of the variance.
+- **Exploratory, added after the declared result:**
+  - **Long-memory null fails it.** Against power-law noise with the slope fitted to the record's own spectrum (β = 0.59), the peak is ordinary: global p = 0.76 (0.90 for the secondary window).
+  - **Halves.** In 812–1319 (188 dates) and 1320–1829 (432 dates) the 166-year sinusoid has a similar timing: the first late maximum is at 857 and 1351, which match the whole-record fit. But its amplitude is 1.3 and 2.0 days, and the earlier half's own strongest period is 488 years, not 166.
+
+**Interpretation:** There is a slow quasi-regular wobble of about ±2 days with a spacing of roughly 165 years. It is stronger than shuffled or short-memory noise. But random variability with long (century-scale) memory produces peaks this strong routinely, and the earlier, sparser half does not show the period clearly. So the record does not show a demonstrated regular cycle. The loops in the dD/dt–D view reflect these slow ups and downs, not a periodic oscillation.
+
+**Files:** `scripts/kyoto_spectrum_cycles.py`, `scripts/plot_kyoto_spectrum.py`, `data/kyoto_spectrum_cycles{,_summary,_halves}.csv`, `plots/piecewise/kyoto_spectrum_cycles.png`. `report.tex` is unchanged.
