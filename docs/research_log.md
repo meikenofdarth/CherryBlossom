@@ -1410,3 +1410,31 @@ Trend per decade (days/°C), primary settings. In this table, observed β trends
 - figure: `plots/window_sensitivity/sensitivity_chill.png`.
 
 `report.tex` is unchanged.
+
+### H71: Day length, temperature-response shape, and measurement as explanations for the stronger spring response — declared 2026-12-10
+
+**Question:** H68 found that bloom's response to spring temperature strengthened (about −0.15 to −0.18 days/°C per decade, averaged over groups). A fixed heat sum (H69) and a chill-dependent heat sum (H70) do not reproduce this. We test three remaining explanations on the same panel and 5-year pieces.
+
+**A. Day length.**
+- Development accrues as photothermal units, max(0, T − 5 °C) × L/12, where L is the day length in hours from the station latitude and date (Forsythe et al. 1995 formula).
+- Requirement: a_station + g·CD, with g pooled per group as in H70. A variant without the chill term is also run.
+- Bloom dates are emulated and put through the H68 analysis unchanged.
+
+**B. Shape of the temperature response.** Same emulation, with the chill-dependent requirement:
+- **B1:** a sigmoid rate, 28.4 / (1 + exp(−0.185 (T − 18.4))) (the UniForc forcing curve);
+- **B2:** a linear rate with base 0 °C.
+
+**C. Measurement and records.** The observed H68 trend recomputed:
+- **C1:** dropping every station-piece in which a temperature homogeneity break or relocation falls (the H62 break list);
+- **C2:** instrumenting each station's F by the mean F of the other stations in its group in the same season. This removes the attenuation that local measurement noise causes;
+- **C3:** the trend in within-piece variance of F. If F varies more within recent pieces, a fixed measurement error attenuates β less.
+
+Bloom-observation practice (specimen-tree changes, observer criteria) has no record in our data. It is not tested, and the report will say so.
+
+**Inference:** 2,000 station-cluster bootstraps (seed 20261215). Trends are averaged over the three groups, as in H70.
+
+**Decision rules (each needs both stages):**
+- **A, B:** "explains" if the emulated trend is negative with its CI excluding 0, and at least half the observed trend. "Partly" if it is negative with its CI excluding 0 in at least one stage. Otherwise "not explained".
+- **C:** "not a measurement artefact" if the C1 and C2 trends are both negative with CIs excluding 0. "Measurement contributes" if the C2 trend is less than half the observed one.
+
+**Script:** `scripts/sensitivity_remaining.py`.
