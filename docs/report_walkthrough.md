@@ -208,12 +208,31 @@ Kagoshima is warm-wintered, so March warmth is not the whole story; chill shorta
 
 - The slopes are "year-adjusted": they control for the long-term trend, so they are not just two things both trending over time.
 - The ranges come from using different historical climatologies to define the windows.
-- One way to read the opposite signs (our interpretation, not a tested claim): warmth while flowers are opening speeds up development and shortens the bloom period. A warm season *before* bloom brings first bloom earlier, into cooler conditions, so the rest of the flowers open more slowly.
+- **Why the opposite signs?** Don't use the earlier explanation that a warm season brings first bloom earlier, into cooler days, so the rest of the flowers open more slowly. We tested it after the report was written (research log H66), and it is not supported.
+
+**What the follow-up test found (not in the report; research log H66).** It covered 81 Somei-yoshino stations and 5,023 seasons; the median bloom period is 6 days.
+
+| What was checked | Result |
+|---|---|
+| Warmth Nov → first bloom | +0.69 days per °C (longer), at 76/81 stations. Confirms Table 2 on the full network. |
+| Warmth in the 4 days after first bloom | −0.45 days per °C (shorter), at **81/81** stations |
+| Do the links of the "earlier into cooler" chain exist? | Yes. 1 °C warmer before bloom → first bloom 3.4 days earlier; each day earlier → the following days 0.11 °C cooler |
+| Does that chain explain the lengthening? | **No.** Holding after-bloom warmth fixed leaves the pre-bloom effect at +0.82, so none of it is explained. A warm pre-bloom season usually also brings warm days after bloom, which cancels the chain. |
+| Prediction | Adding the two temperatures cuts error on each station's last 15 seasons from 2.24 to 1.86 days (better at 72/81 stations) |
+
+- **Where the lengthening comes from (exploratory):**
+  - almost all of it comes from **February-to-bloom** warmth (+0.64 days per °C), not December–January (+0.11);
+  - it is **absent at cold northern stations** and strongest where winters are mild (+0.89 at stations with winters of 7 °C or more).
+- **Safe way to say it:** "Warmth before bloom spreads flowering out and warmth during bloom compresses it, at almost every station. We tested whether the first happens because an early bloom meets cooler days, and it doesn't. The lengthening comes from February–March warmth at mild-winter stations. Why is still open."
+- **One untested possibility:** at mild-winter stations, a warm February–March lets the most advanced buds open well before the rest. Present this only as a possibility.
 
 **Figure 3:** mean bloom date, bloom trend and duration trend against latitude.
 
 **Likely question:** *Is the latitude pattern causal?*
 No. Stations share regional climate and the species labels are incomplete. It is descriptive.
+
+**Likely question:** *Why would warmth before bloom make flowering last longer?*
+Say that we tested the obvious explanation (an earlier bloom meets cooler days) and it accounts for none of the effect. The effect is real and comes from February–March warmth where winters are mild, but its cause is not established.
 
 ---
 
@@ -548,3 +567,17 @@ The interim report (8 pages) had Sections 1–7, the summary and the limitations
 5. **Abstract, data section, summary and limitations** updated to include Sections 8 and 9, and the two sections are linked: both are "parameters that change between pieces".
 
 The analyses are logged in `docs/research_log.md`: Section 8 is H46, H55, H57, H58 and H60; Section 9 is H61–H63. Every number in the report is traced to its source file in `docs/claims_ledger.csv`.
+
+## Done after the 3 December report (not in the report yet)
+
+Mention these only if asked. Each test was written into the research log before it was run.
+
+- **H64, cycles in the 1,200-year Kyoto record.**
+  - A slow rise and fall of about ±2 days, roughly every 165 years, beats shuffled and year-to-year noise.
+  - It does not beat noise with century-scale memory, and it is unclear in the early record.
+  - So this is a wobble, not a demonstrated cycle. The figure is `plots/piecewise/kyoto_spectrum_cycles.png`.
+- **H65, winter warming cancelling spring warming.**
+  - At warm stations, warmer winters have already taken back about a fifth to a third of the earlier bloom that spring warming brought (0.2–0.4 of 1.1–1.2 days per decade).
+  - The model predicts that further warming of up to 3 °C slows the advance there towards zero, without reversing it.
+  - Figures: `plots/chill_full/winter_cancel.png` and `winter_whatif.png`.
+- **H66, bloom duration.** See Section 5 above. The figure is `plots/duration/duration_mechanism.png`.
