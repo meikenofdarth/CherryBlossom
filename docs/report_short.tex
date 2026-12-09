@@ -1,0 +1,348 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\geometry{a4paper, margin=0.9in}
+\setstretch{1.1}
+\graphicspath{{../plots/}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlist{nosep,leftmargin=*}
+\captionsetup{font=small,labelfont=bf}
+\title{\textbf{Cherry Blossom Phenology in Japan:}\\[0.3em]
+\large Historical Change, Geographic Structure, and Temperature Response}
+\author{Sanchit Kumar Dogra}
+\date{Project report\\[0.25em]\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We studied cherry blossom timing in Japan using Kyoto's 1,200-year full-bloom record, bloom observations from 102 modern stations, and JMA daily weather. Bloom has moved earlier at Kyoto since about 1850 and at nearly every modern station. A simple linear regression on spring temperature predicts held-out years and stations as well as or better than every thermal, dynamical and phase-wise model we tried, and we found no evidence of recurring cycles. Winter temperature matters in a way that changes sign: above a December--January mean of about 6--7.5\,$^\circ$C, a warmer winter delays bloom, and allowing for this is the one change that improved held-out predictions. At warm stations, winter warming has already taken back a fifth to a third of the advance that spring warming brought. A degree of spring warmth now moves bloom about a day further than in the 1950s; none of the heat-sum models we tried reproduces this. Warmth before bloom lengthens the bloom period, and the Kuroshio current adds no clear information beyond air temperature.
+\end{abstract}
+
+\section{Introduction and data}
+
+We asked four questions: how Kyoto flowering has changed historically; whether warmer springs go with earlier bloom; whether modern changes are similar across Japan; and whether thermal or dynamical models predict better than simple statistical ones. Later work added three more: whether warm winters delay bloom, whether the response to spring warmth has changed over time, and whether the Kuroshio current plays a role.
+
+The data are the Aono Kyoto full-bloom chronology (785 dates from 812~CE; Aono and Kazui, 2008), first- and full-bloom dates from 102 stations (1953--2025), and JMA daily temperature for 20 stations, extended to 81 Somei-yoshino stations for the winter and sensitivity analyses. Taiwan cherry, Kurile cherry and documented species changes were left out. Models were judged on held-out data: later years (chronological tests) or whole stations left out (leave-one-station-out, LOSO).
+
+\section{Kyoto: long-term change and March temperature}
+
+Kyoto's bloom date drifted very slightly later until about 1850 and has moved earlier since, by about 7.5 days per century (Figure~\ref{fig:kyoto-split}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{images/doy_trends_split.png}
+  \caption{Kyoto full-bloom record with a 30-year rolling mean and separate trends before and after 1850.}
+  \label{fig:kyoto-split}
+\end{figure}
+
+In the instrumental period, a 1\,$^\circ$C warmer March brings full bloom about 3 days earlier, and March temperature alone explains about 70\% of the year-to-year variation (Figure~\ref{fig:kyoto-jma}). Chosen and fitted on earlier years only, it predicted 47 later years to within about 2.5 days. At the other 19 weather stations the same relationship holds but is weaker and varies widely; at some stations a February--March window predicts first bloom slightly better than March, so no single window is best everywhere.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{images/kyoto_jma_march_fit.png}
+  \caption{Kyoto full-bloom date against JMA March mean temperature, with the linear fit and its 95\% band.}
+  \label{fig:kyoto-jma}
+\end{figure}
+
+\section{Across the station network}
+
+Full bloom advanced at almost every station: 98.6\% of 73 stations over 1961--2010, at a median of about 1.3 days per decade, and the same in later windows. Bloom duration changed differently: duration trends become more negative further north (Figure~\ref{fig:duration-geography}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/latitude_regressions.png}
+  \caption{Mean full-bloom date, full-bloom trend and duration trend against latitude for 73 stations, 1961--2010.}
+  \label{fig:duration-geography}
+\end{figure}
+
+\subsection{Why warmth before bloom lengthens flowering}
+
+Warmth in the months before first bloom goes with a longer bloom period, and warmth during bloom with a shorter one, at nearly all of the 81 Somei-yoshino stations. An obvious explanation is that a warm season brings first bloom into cooler days, so the remaining flowers open slowly. Both steps of this chain exist, but together they are far too small: holding the temperature after first bloom fixed does not reduce the pre-bloom effect at all (Figure~\ref{fig:duration-mechanism}a). The lengthening comes from February-to-bloom warmth at mild-winter stations and is absent where winters are cold (Figure~\ref{fig:duration-mechanism}b). Its cause is not established here, but the two temperatures do improve held-out predictions of duration at most stations (Figure~\ref{fig:duration-mechanism}c). Table~\ref{tab:duration} summarises the main effects.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Bloom duration and temperature at 81 Somei-yoshino stations: median per-station effect and the number of stations sharing its sign.}
+\label{tab:duration}
+\begin{tabular}{lrr}
+\toprule
+Temperature & Days per $^\circ$C & Same sign \\
+\midrule
+November to first bloom & $+0.7$ & 76/81 \\
+Between usual first and full bloom & $-0.25$ & 77/81 \\
+Four days after first bloom & $-0.45$ & 81/81 \\
+November to first bloom, four-day temperature fixed & $+0.8$ & 70/81 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/duration_mechanism.png}
+  \caption{Bloom duration and temperature at 81 stations. (a) Per-station effects of warmth before first bloom, warmth in the four days after it, and the first with the four-day temperature held fixed. (b) Effect of February-to-bloom warmth against the station's winter temperature. (c) Held-out duration error with and without the two temperatures.}
+  \label{fig:duration-mechanism}
+\end{figure}
+
+\section{Do the records show cycles?}
+
+Phase plots of smoothed bloom date against its rate of change sometimes look like loops, but their shape depends mostly on the amount of smoothing. Period scans found peaks that moved with detrending, and after correcting for 40 tests no climate-adjusted period was significant at any of 20 stations (Figure~\ref{fig:cycles}). Adding the best training-period cycle to a temperature model improved later-year predictions in only one of eight tests. The records are also too short for multi-decade cycles, so this shows only that no cycle could be established.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\textwidth]{images/kyoto_sensitivity.png}\hfill
+  \includegraphics[width=0.48\textwidth]{images/wakkanai_sensitivity.png}\\[0.3em]
+  \includegraphics[width=0.6\textwidth]{images/climate_adjusted_recurrence_summary.png}
+  \caption{Top: the shape of the phase path at Kyoto and Wakkanai changes with the amount of smoothing. Bottom: no climate-adjusted period survives correction for 40 station-stage tests.}
+  \label{fig:cycles}
+\end{figure}
+
+\section{Do process models predict better?}
+\label{sec:physical}
+
+We compared several shared process models, in which bloom occurs when accumulated warmth reaches a requirement (degree-day, exponential, S-shaped and learned response curves), with a simple linear regression on February--March temperature, on the same held-out years and stations (Figure~\ref{fig:matched-rmse}). None beat the regression consistently. The degree-day model transferred very badly to unseen stations. A restoring-force model, in which each year's bloom date is pulled towards an equilibrium, found almost no link between one year's date and the next, and adding the previous year's date to the regression made the median prediction slightly worse.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Median held-out error (days) on the same years and stations. Chronological tests predict later years; LOSO tests predict stations left out of the fit.}
+\label{tab:models}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Later yrs, first & Later yrs, full & LOSO first & LOSO full \\
+\midrule
+Linear on February--March temperature & 3.4 & 3.8 & 4.5 & 4.9 \\
+Degree-day & 6.0 & 6.0 & 16.3 & 16.9 \\
+Exponential response & 4.8 & 4.9 & 5.5 & 5.7 \\
+S-shaped response & 5.1 & 4.9 & 6.3 & 5.5 \\
+Learned response curve & 5.4 & 5.2 & 6.6 & 5.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Chill models need hourly temperatures. In three seasons with hourly data, temperatures rebuilt from daily extremes were close on average but still misstated the chill-hour totals, so chill in this report is counted from daily means.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/matched_model_rmse.png}
+  \caption{Median held-out error of the linear baseline and four process models at 20 stations, by bloom stage and test design.}
+  \label{fig:matched-rmse}
+\end{figure}
+
+\section{Do the model's parameters change between periods?}
+\label{sec:phasewise}
+
+Following Sunny, Balakrishnan and Kurths (2023), who model CO$_2$ with a logistic equation whose parameters switch smoothly between growth periods, we allowed the bloom--temperature model's intercept, trend and temperature slope to change between periods through the same smooth ramp, with the periods chosen on training years only.
+
+\paragraph{Kyoto.} The best model by information criterion had no transitions at any training cutoff. Allowing a change reshaped the temperature slope a great deal in training years but did not reduce held-out error, and the chosen transitions moved between cutoffs (Figure~\ref{fig:kyoto-phase}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/kyoto_phase_ramps.png}
+  \caption{Kyoto phase-wise temperature model. (a) Fits trained through 1980 and their predictions for 1981--2005 (shaded). (b) The implied March-temperature slope. (c) Held-out error at each training cutoff.}
+  \label{fig:kyoto-phase}
+\end{figure}
+
+\paragraph{74 stations.} The paper's within-period solution, a tanh curve, fitted to bloom dates becomes a near step and then stays flat; it predicted later years worse than a straight line at about 85\% of stations (Figure~\ref{fig:tanh-stations}). Adding March temperature to these curves helped, but the plain March regression was still better at every cutoff. For unseen stations, the phase-ramp model was no better than a pooled temperature--latitude model with a linear trend (Figure~\ref{fig:phase-transfer}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{images/sigmoid_temperature_holdout.png}\\[0.4em]
+  \includegraphics[width=0.85\textwidth]{images/loso_phase_ramp.png}
+  \caption{Top: median held-out error for the March regression and four phase curves, with and without temperature, at three training cutoffs. Bottom: error of the phase-ramp model minus the pooled temperature--latitude model (a) without and (b) with a linear trend, for each station left out; bars are medians.}
+  \label{fig:phase-transfer}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/tanh_station_holdout.png}
+  \caption{Tanh solution versus a linear trend, trained through 1990. (a) Kyoto full bloom. (b) Held-out error at 74 stations; points above the line are stations where the tanh is worse.}
+  \label{fig:tanh-stations}
+\end{figure}
+
+\paragraph{The paper's phase-finding algorithm on the 1,200-year Kyoto record.} The long Kyoto chronology is the one series here that resembles the paper's CO$_2$ curve, so we also ran the algorithm as written: smooth the record, split it at the minima of its rate of change, and fit a logistic law in each phase. The number of phases depends on the smoothing (13 to 66), and only one boundary, in the 1830s, appears at every level, matching the start of the modern advance (Figure~\ref{fig:alg1-phases}). Every phase fits almost perfectly, but shuffled dates give the same fits and a similar number of phases (Figure~\ref{fig:alg1-space}), so the good fit comes from the method rather than from the data. Run on data up to 1950, the last phase predicted 1951--2010 no better than a straight line (Figure~\ref{fig:alg1-holdout}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/kyoto_algorithm1_phases.png}
+  \caption{Phase-finding algorithm on the Kyoto record. (a) Dates, smoothed curve and per-phase logistic solutions. (b) Smoothed rate of change with phase boundaries. (c) Each phase's equilibria. (d) Boundaries found at each smoothing level.}
+  \label{fig:alg1-phases}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/kyoto_algorithm1_phase_space.png}
+  \caption{(a) Rate of change against bloom date, with per-phase quadratics. (b, c) Fit quality and number of phases for 200 shuffled records; vertical lines are Kyoto.}
+  \label{fig:alg1-space}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{images/kyoto_algorithm1_holdout.png}
+  \caption{The algorithm run on 1850--1950 only, with the last phase extrapolated to 1951--2010, compared with a straight-line trend.}
+  \label{fig:alg1-holdout}
+\end{figure}
+
+Splitting the record into phases improves in-sample fit but did not improve prediction of later years or unseen stations in any test. We found no sign of a regime shift or tipping point in flowering.
+
+\section{Does a warm winter delay bloom?}
+\label{sec:chill}
+
+Cherry trees need winter cold before spring warmth can bring them into flower, so a winter that is too warm can delay bloom (Hsu, Yun and Kim, 2023). We tested this at 81 Somei-yoshino stations with a model in which bloom depends on spring temperature and on winter (December--January) temperature, with a bend in the winter effect at a temperature estimated from the data. The test was fixed in advance, and the main check holds out each station's warmest fifth of winters.
+
+The answer is clear (Figure~\ref{fig:chill}). Fitted station by station, a warmer winter delays bloom at every station with a winter mean of at least 7\,$^\circ$C and advances it at every station below 3\,$^\circ$C. Pooled, bloom moves slightly earlier as winters warm up to the bend, then later by almost 3 days per degree. On the held-out warm winters, the bend cuts prediction error at warm stations by about 1 day for first bloom and 1.4 days for full bloom, without harming cold stations; a single straight-line winter term instead makes cold stations worse. The result survives splitting stations at instrument changes and allowing a curved spring effect. The bend's position depends on three subtropical island stations: it lies at 7--7.5\,$^\circ$C with them and about 6\,$^\circ$C without. This is the one change to the linear spring model in this report that consistently improved held-out predictions (Table~\ref{tab:chill}).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Winter-bend model at 81 stations. Error changes are on each warm station's warmest fifth of winters, held out, against a model with spring temperature only (negative is better).}
+\label{tab:chill}
+\begin{tabular}{lrr}
+\toprule
+ & First bloom & Full bloom \\
+\midrule
+Bend (winter mean, $^\circ$C) & 7.5 & 7.0 \\
+Effect of winter warmth above the bend (days per $^\circ$C) & $+2.8$ & $+2.8$ \\
+Change in error at warm stations (days) & $-1.0$ & $-1.4$ \\
+Warm stations improved & 19 of 22 & 22 of 23 \\
+Without the three island stations: bend / change & 5.75 / $-0.8$ & 6.0 / $-1.2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/chill_threshold_full.png}
+  \caption{Winter temperature and first bloom at 81 stations. (a) Effect of winter temperature at each station against its mean winter temperature. (b) Bloom date after removing station and spring effects, with the fitted bend. (c) Held-out error on each warm station's warmest winters.}
+  \label{fig:chill}
+\end{figure}
+
+\subsection{Has winter warming already slowed the advance?}
+
+Winters above the bend have become common at warm stations: at the median warm station their share rose from about a third before 1988 to over three quarters since, while cold stations stayed at zero. The part of the bloom trend that spring temperature does not explain is positive at warm stations and negative at cold ones, and the bend removes it at warm stations. Splitting the trend with the model, spring warming moved bloom at warm stations about 1.1--1.2 days per decade earlier and winter warming took back about a fifth to a third of that (Figure~\ref{fig:chill-cancel}). The raw trends do not show this, because spring also warmed more at warm stations (Table~\ref{tab:chill-cancel}).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Bloom trends at warm (winter mean $\ge7\,^\circ$C) and cold ($<3\,^\circ$C) stations, days per decade, first / full bloom; medians across stations.}
+\label{tab:chill-cancel}
+\begin{tabular}{lrr}
+\toprule
+ & Warm stations & Cold stations \\
+\midrule
+Observed trend & $-0.8$ / $-0.6$ & $-1.1$ / $-1.3$ \\
+Part due to spring warming & $-1.2$ / $-1.1$ & $-0.7$ / $-0.6$ \\
+Part due to winter warming & $+0.2$ / $+0.4$ & $0.0$ / $0.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{images/winter_cancel.png}
+  \caption{(a, b) Share of winters above the bend, 1953--1987 and 1988--2024. (c) Bloom trend split into spring- and winter-warming parts. (d) Trend not explained by spring temperature against station winter temperature.}
+  \label{fig:chill-cancel}
+\end{figure}
+
+\subsection{What further warming would do}
+
+Raising every daily temperature by 1--3\,$^\circ$C, the model with the bend expects cold stations to keep advancing at the usual rate, but at the warmest stations the advance shrinks towards zero; at +2\,$^\circ$C the five warmest bloom only about a day earlier (Figure~\ref{fig:chill-whatif}). No station is expected to bloom later. This is what the model implies rather than a forecast, since many of these warmed winters lie outside the observed range.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/winter_whatif.png}
+  \caption{Predicted change in first-bloom date if every daily temperature rose by 1, 2 or 3\,$^\circ$C. (a) By station winter temperature, with the bend (dots) and with spring warming only (dashed). (b) At +2\,$^\circ$C, by station.}
+  \label{fig:chill-whatif}
+\end{figure}
+
+\section{Has bloom become more sensitive to spring warmth?}
+\label{sec:sensitivity}
+
+The models above assume that a degree of spring warmth moves bloom by the same amount in every decade. We estimated the response separately in fourteen five-year pieces (1953--2022), using only year-to-year differences within each piece, for warm, middle and cold stations. We expected the response to weaken at warm stations as their winters warmed.
+
+The opposite happened (Figure~\ref{fig:sensitivity}). In every group the response strengthened, from about 3 days earlier per degree in the 1950s to about 4 in the 2010s. Four- and six-year pieces and a spring window re-centred on each piece's bloom date give the same direction. For full bloom, warm stations strengthened less than cold ones, and with winter temperature added this difference disappears, matching the winter effect above (Table~\ref{tab:sensitivity}).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Change in the response of bloom to spring temperature across five-year pieces, days per $^\circ$C per decade, first / full bloom. Negative means a degree of warmth now moves bloom further.}
+\label{tab:sensitivity}
+\begin{tabular}{lrrr}
+\toprule
+ & Warm stations & Other stations & Cold stations \\
+\midrule
+Five-year pieces & $-0.21$ / $-0.13$ & $-0.17$ / $-0.10$ & $-0.17$ / $-0.21$ \\
+Window re-centred in each piece & $-0.20$ / $-0.15$ & $-0.19$ / $-0.16$ & $-0.24$ / $-0.28$ \\
+With winter temperature and bend & $-0.16$ / $+0.06$ & $-0.16$ / $-0.10$ & $-0.17$ / $-0.21$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/window_sensitivity.png}
+  \caption{Response of bloom to spring temperature in five-year pieces. (a, b) Days per $^\circ$C in each piece at warm and cold stations, with sliding windows and the trend across pieces. (c) Trend across pieces for different piece lengths and a re-centred window.}
+  \label{fig:sensitivity}
+\end{figure}
+
+\subsection{What could explain it?}
+
+We simulated bloom dates from each season's daily temperatures with a series of heat-sum models and passed them through the same analysis (Figure~\ref{fig:sensitivity-explanations}). A fixed heat requirement predicts the response should stay the same or weaken. A requirement that falls after a colder winter fits the bloom dates better and removes that weakening for full bloom, mostly at warm stations, but does not produce the strengthening. Adding day length or a base temperature of 0\,$^\circ$C changes little; an S-shaped temperature response comes closest but reaches only about a third of the observed change. The strengthening is not a measurement effect: it remains after dropping station moves and instrument breaks, and becomes slightly stronger when noise in station temperatures is removed. Changes in how bloom itself is observed, such as replaced or ageing specimen trees, have no record in our data and could not be tested.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/sensitivity_explanations.png}
+  \caption{Trend in the response to spring temperature, averaged over station groups. Black: observed dates and two measurement checks. Coloured: dates simulated by heat-sum models. Shading: observed 95\% interval.}
+  \label{fig:sensitivity-explanations}
+\end{figure}
+
+\section{Does the Kuroshio matter beyond air temperature?}
+
+In some years the Kuroshio current swings far south off Tokai (a ``large meander''), changing coastal sea temperatures. We compared nine stations along its path with all others, after removing what the winter-bend model already explains. In meander winters the coastal stations bloom slightly later, and adding the current's path improved held-out predictions at all eight coastal stations with test seasons, but only by about 0.2 days, and the effect is not clearly different from zero (Figure~\ref{fig:kuroshio}). Coastal air temperature hardly changes with the current, so any effect does not come through temperature. With about six meander episodes on record, effects smaller than about half a day to a day per standard deviation cannot be resolved.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/kuroshio_residual_test.png}
+  \caption{(a) Southernmost latitude of the Kuroshio off Tokai; grey bands are large-meander periods. (b) Coastal minus other stations' unexplained bloom date against the index. (c) Held-out improvement from the Kuroshio term compared with shifted indices.}
+  \label{fig:kuroshio}
+\end{figure}
+
+\section{Summary}
+
+\begin{itemize}
+  \item Bloom has moved earlier at Kyoto since about 1850 and at almost every modern station; duration trends vary with latitude.
+  \item Warmer spring temperature brings bloom earlier, about 3 days per degree at Kyoto, and a simple linear regression on it is the best predictor we found. Thermal-sum, dynamical, cyclic and phase-wise models did not improve on it.
+  \item Above a winter mean of about 6--7.5\,$^\circ$C, warmer winters delay Somei-yoshino bloom. Including this improves predictions after warm winters; winter warming has already taken back a fifth to a third of the advance at warm stations, and further warming is expected to slow the advance there towards zero.
+  \item The response to spring warmth has strengthened by about a day per degree since the 1950s. It is not a measurement effect, and none of the heat-sum models we tried reproduces it.
+  \item Warmth before bloom lengthens flowering at mild-winter stations, not because early bloom meets cooler days.
+  \item The Kuroshio adds no clear information beyond air temperature.
+\end{itemize}
+
+\section{Limitations}
+
+Kyoto is one site, station coverage is uneven, species labels are incomplete, and stations share regional climate, so intervals describe only our samples and splits. Chill is counted from daily means for one cultivar; proper chill models need hourly data. The warming scenarios go beyond the warmest observed winters at the warmest stations. Single five-year pieces are noisy, and changes in bloom observation could not be tested. The Kuroshio test covers only about six meander episodes.
+
+\appendix
+\section{All station trends}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/histogram_full_trends.png}
+  \caption{Distribution of full-bloom trends across all stations in the supplied table, after leaving out Taiwan cherry, Kurile cherry and the documented Kutchan species change.}
+  \label{fig:all-trends}
+\end{figure}
+
+\end{document}
