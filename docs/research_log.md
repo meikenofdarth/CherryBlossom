@@ -1306,3 +1306,37 @@ As bloom moves earlier, (D − t0) shrinks, which weakens S, and T(D) falls, whi
 **Limits:** this is a first-order formula. It ignores chilling, photoperiod, and daily variation around the mean curve.
 
 **Script:** `scripts/sensitivity_heatsum.py`.
+
+**Results (2026-12-10): heat-sum logic does not explain the strengthening ("not explained" under the declared rule).**
+
+Trend per decade (days/°C), primary settings. In this table, observed β trends are plain OLS across pieces, to match the S_pred trends, so they differ slightly from the WLS values in H68.
+
+| | Observed | Heat-sum expectation | from warmer curve only | from earlier bloom only |
+|---|---|---|---|---|
+| First, warm | −0.21 [−0.34, −0.04] | +0.33 [0.20, 0.44] | +0.32 | −0.03 |
+| First, cold | −0.18 [−0.26, −0.11] | −0.05 [−0.23, 0.13] | +0.26 | −0.62 |
+| First, average of groups | −0.14 [−0.19, −0.08] | +0.19 [0.11, 0.27] | +0.36 | −0.33 |
+| Full, warm | −0.00 [−0.11, 0.11] | +0.18 [0.12, 0.24] | +0.20 | −0.07 |
+| Full, cold | −0.19 [−0.25, −0.13] | −0.10 [−0.26, 0.07] | +0.21 | −0.46 |
+| Full, average of groups | −0.07 [−0.11, −0.02] | +0.12 [0.06, 0.18] | +0.26 | −0.21 |
+
+- **P1 fails:** the expectation is weakening in the warm and middle groups, and near zero at cold stations.
+- **P2 fails:** the piece-to-piece correlation between observed β and S_pred is −0.12 [−0.23, 0.04] for first bloom and −0.01 [−0.15, 0.14] for full.
+- **Checks agree:** Tb = 3 °C and t0 = 1 Jan give the same signs.
+
+**Decomposition:**
+- Earlier bloom on its own does push towards stronger sensitivity, because bloom now falls in cooler days, closer to the base temperature. That effect is largest at cold stations.
+- But the spring temperature curve itself warmed, which pushes the other way by more, so the formula's net expectation is weakening.
+- The formula's absolute sensitivities (−6 to −18 days/°C) are also 2–4 times the observed −3 to −4. A fixed-requirement heat sum from 1 Feb is too crude a description.
+
+**Conclusion:** the observed strengthening is real (H68), but it is not what a fixed heat sum predicts. Candidates left untested:
+- a forcing requirement that falls as chilling changes;
+- photoperiod;
+- the F window capturing a different part of spring as bloom moves.
+
+**Files:**
+- scripts: `scripts/sensitivity_heatsum.py`, `scripts/plot_sensitivity_heatsum.py`;
+- data: `data/sensitivity_heatsum_{pieces,tests}.csv`;
+- figure: `plots/window_sensitivity/sensitivity_heatsum.png`.
+
+`report.tex` is unchanged.
