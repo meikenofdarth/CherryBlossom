@@ -1179,3 +1179,14 @@ The lengthening comes mainly from late-winter and early-spring warmth, and only 
 - figure: `plots/kuroshio/kuroshio_residual_test.png`.
 
 `report.tex` is unchanged.
+
+**Report (2026-12-10):** H65–H67 added to `report.tex`.
+- **Your Overleaf edit carried over:** the 9 December PDF's §8 opening wording ("We know how to model…", "We can then split…").
+- **New sections:**
+  - §5.1 with Table 3 and Fig. 4 (H66);
+  - §9.1 with Table 8 and Fig. 15, and §9.2 with Fig. 16 (H65);
+  - §10, the Kuroshio, with Fig. 17 (H67).
+- **Updated:** the abstract, data section, summary and limitations. The Kuroshio "future work" sentence is replaced with the result and its power limit.
+- **Numbering:** later figures and tables are renumbered by +1.
+- **Records:** ledger rows CL43–CL48.
+- **Build:** local Tectonic build succeeds (22 pages, no undefined references).

@@ -76,17 +76,17 @@ All four are produced by `scripts/plot_piecewise_results.py` into `plots/piecewi
 
 | Plot | Source data / upstream result | Role |
 |---|---|---|
-| `plots/piecewise/kyoto_phase_ramps.png` | `data/kyoto2010flower.txt`, `data/kyoto2010temp.txt` (refit with H55 functions); `data/kyoto_piecewise_phase_model_scores.csv` | Fig. 6, Kyoto phase-wise slope and held-out RMSE |
-| `plots/piecewise/tanh_station_holdout.png` | `data/paper_nld_tanh_holdout_scores.csv`, `data/station_year_phenology.csv` | Fig. 7, tanh vs linear trend (H46) |
-| `plots/piecewise/sigmoid_temperature_holdout.png` | `data/species_piecewise_temperature_scores.csv` | Fig. 8, H57 median RMSE |
-| `plots/piecewise/loso_phase_ramp.png` | `data/loso_species_phase_ramp_scores.csv` | Fig. 9, H58 paired LOSO differences |
-| `plots/piecewise/kyoto_algorithm1_phases.png` | `data/kyoto2010flower.txt` via `data/kyoto_algorithm1_phases.csv`, `data/kyoto_algorithm1_curves.csv` (`scripts/kyoto_algorithm1_phases.py`) | Fig. 10, Algorithm 1 phases, rate, equilibria, boundary stability |
-| `plots/piecewise/kyoto_algorithm1_phase_space.png` | same, plus `data/kyoto_algorithm1_surrogates.csv` | Fig. 11, dD/dt vs D and shuffled-surrogate comparison |
-| `plots/piecewise/kyoto_algorithm1_holdout.png` | `data/kyoto_algorithm1_holdout.csv`, `data/kyoto_algorithm1_phases.csv` | Fig. 12, 1950-cutoff extrapolation |
+| `plots/piecewise/kyoto_phase_ramps.png` | `data/kyoto2010flower.txt`, `data/kyoto2010temp.txt` (refit with H55 functions); `data/kyoto_piecewise_phase_model_scores.csv` | Fig. 7, Kyoto phase-wise slope and held-out RMSE |
+| `plots/piecewise/tanh_station_holdout.png` | `data/paper_nld_tanh_holdout_scores.csv`, `data/station_year_phenology.csv` | Fig. 8, tanh vs linear trend (H46) |
+| `plots/piecewise/sigmoid_temperature_holdout.png` | `data/species_piecewise_temperature_scores.csv` | Fig. 9, H57 median RMSE |
+| `plots/piecewise/loso_phase_ramp.png` | `data/loso_species_phase_ramp_scores.csv` | Fig. 10, H58 paired LOSO differences |
+| `plots/piecewise/kyoto_algorithm1_phases.png` | `data/kyoto2010flower.txt` via `data/kyoto_algorithm1_phases.csv`, `data/kyoto_algorithm1_curves.csv` (`scripts/kyoto_algorithm1_phases.py`) | Fig. 11, Algorithm 1 phases, rate, equilibria, boundary stability |
+| `plots/piecewise/kyoto_algorithm1_phase_space.png` | same, plus `data/kyoto_algorithm1_surrogates.csv` | Fig. 12, dD/dt vs D and shuffled-surrogate comparison |
+| `plots/piecewise/kyoto_algorithm1_holdout.png` | `data/kyoto_algorithm1_holdout.csv`, `data/kyoto_algorithm1_phases.csv` | Fig. 13, 1950-cutoff extrapolation |
 | `plots/piecewise/kyoto_spectrum_cycles.png` | `data/kyoto2010flower.txt` via `data/kyoto_spectrum_cycles{,_summary}.csv` (`scripts/kyoto_spectrum_cycles.py`, drawn by `scripts/plot_kyoto_spectrum.py`) | Not in report; H64 cycle check (spectrum vs white, AR(1) and power-law surrogates) |
-| `plots/chill_full/winter_cancel.png` | `data/winter_cancel_{station,summary,fits}.csv` (`scripts/winter_cancel_whatif.py`, drawn by `scripts/plot_winter_cancel.py`) | Not yet in report; H65 A, winter warming cancelling spring warming |
-| `plots/chill_full/winter_whatif.png` | `data/winter_whatif_station.csv`, `data/winter_cancel_fits.csv` (same scripts) | Not yet in report; H65 B, what-if uniform warming |
-| `plots/duration/duration_mechanism.png` | `data/duration_mechanism_{station,summary,split,panel}.csv` (`scripts/duration_mechanism.py`, drawn by `scripts/plot_duration_mechanism.py`) | Not yet in report; H66 bloom-duration mechanism test |
-| `plots/kuroshio/kuroshio_residual_test.png` | `data/raw/kuroshio/{kuro_slat,ksur}.txt` via `data/kuroshio_{season_index,did,summary,holdout,placebo}.csv` (`scripts/kuroshio_residual_test.py`, drawn by `scripts/plot_kuroshio.py`) | Not yet in report; H67 Kuroshio residual test |
+| `plots/chill_full/winter_cancel.png` | `data/winter_cancel_{station,summary,fits}.csv` (`scripts/winter_cancel_whatif.py`, drawn by `scripts/plot_winter_cancel.py`) | Fig. 15 (§9.1), H65 winter warming cancelling spring warming |
+| `plots/chill_full/winter_whatif.png` | `data/winter_whatif_station.csv`, `data/winter_cancel_fits.csv` (same scripts) | Fig. 16 (§9.2), H65 uniform-warming scenarios |
+| `plots/duration/duration_mechanism.png` | `data/duration_mechanism_{station,summary,split,panel}.csv` (`scripts/duration_mechanism.py`, drawn by `scripts/plot_duration_mechanism.py`) | Fig. 4 (§5.1), H66 bloom-duration mechanism test |
+| `plots/kuroshio/kuroshio_residual_test.png` | `data/raw/kuroshio/{kuro_slat,ksur}.txt` via `data/kuroshio_{season_index,did,summary,holdout,placebo}.csv` (`scripts/kuroshio_residual_test.py`, drawn by `scripts/plot_kuroshio.py`) | Fig. 17 (§10), H67 Kuroshio residual test |
 | `plots/chill_pilot/chill_threshold_pilot.png` | `scripts/plot_chill_pilot.py` (refits M2 via `scripts/chill_threshold_pilot.py`) | `chill_pilot_station_slopes.csv`, `chill_pilot_switch.csv`, `chill_pilot_scores.csv`; phenology, species audit, `jma_daily_nov_may_available.csv` | Pilot of the pre-specified chill-threshold study (H61); 17 stations. |
 | `plots/chill_full/chill_threshold_full.png` | `scripts/plot_chill_pilot.py --full` (refits M2 via `scripts/chill_threshold_full.py`) | `chill_full_station_slopes.csv`, `chill_full_switch.csv`, `chill_full_scores.csv`; phenology, species audit, `jma_daily_nov_may_available.csv`, `jma_daily_full_network_obsdl.csv` | Full-network chill-threshold study (H62); 81 stations. |

@@ -67,7 +67,7 @@ def main():
     ax.axvline(0, color=pp.INK2, lw=1)
     ax.set_xlabel("Median change in held-out RMSE, 2001–2024 (days)")
     ax.set_ylabel("Number of time-shifted indices")
-    ax.set_title("(c) Exploratory: held-out gain vs\nindices shifted out of step with the years")
+    ax.set_title("(c) Held-out gain vs indices\nshifted out of step with the years")
     ax.legend(fontsize=7.8, loc="upper center", bbox_to_anchor=(0.5, -0.17))
     out = OUT / "kuroshio_residual_test.png"
     fig.savefig(out)

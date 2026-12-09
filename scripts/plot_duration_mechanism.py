@@ -63,7 +63,7 @@ def main():
     ax.axhline(0, color=pp.INK2, lw=1)
     ax.set_xlabel("Station mean Dec–Jan temperature (°C)")
     ax.set_ylabel("Change in duration per °C warmer\nFebruary → first bloom (days)")
-    ax.set_title("(b) Exploratory: where warmth before bloom\nlengthens flowering")
+    ax.set_title("(b) Where warmth before bloom\nlengthens flowering")
     ax.legend(fontsize=8, loc="upper left")
 
     ax = axes[2]
