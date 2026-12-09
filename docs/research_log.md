@@ -888,3 +888,24 @@ A one-line fix in `chill_threshold_pilot.run_validation` drops test units with n
 **Interpretation:** The bend is not an artefact of spring-forcing curvature. Its location is pulled up by the three subtropical islands. Mainland evidence puts it near 6 °C, so the report now gives about 6–7.5 °C.
 
 **Report:** §9 text and Table 6 (two new rows); abstract and summary changed from 7.5 °C to 6–7.5 °C. Ledger rows CL41–CL42; CL39 caveat updated.
+
+### H64: Are there regular cycles in the Kyoto 1,200-year record? Spectrum against surrogates — declared 2026-12-09
+
+**Question:** In the dD/dt-versus-D view (Fig. alg1-space), the smoothed record before 1833 makes several loops. Any rise and fall in a smoothed series draws a loop in that view, so loops alone are not evidence of a cycle. This check asks whether the dates hold a repeating period stronger than noise with the same sampling produces.
+
+**Design (fixed before running):**
+
+- **Data:** Aono full-bloom DOY (785 dates, 812–2010).
+- **Primary window:** 812–1829 (before the 1830s boundary found at every Algorithm 1 scale), mean removed.
+- **Secondary window:** 812–2010, with a hinge trend removed (flat before 1830, linear after).
+- **Spectrum:** Lomb–Scargle periodogram (handles the uneven years), normalised power, periods 20–500 years on a log-spaced grid of 400.
+- **Nulls, 2,000 surrogates each, seed 20261209:**
+  - N1 white: DOY shuffled across the observed years.
+  - N2 red: AR(1) on an annual grid, lag-1 correlation estimated from consecutive-year pairs in the window, variance matched, sampled at the observed years.
+- **Tests:**
+  - Pointwise 95th and 99th surrogate percentiles at each period.
+  - A global test using the maximum power over all periods, compared with the surrogate maxima. This controls for looking at 400 periods at once.
+- **Decision rule:** a cycle is claimed only if the global test gives p < 0.05 against **both** nulls in the primary window. A period that only passes pointwise is reported as "not distinguishable from noise".
+- **Limitation, stated up front:** AR(1) captures only year-to-year memory. Climate also has slower, century-scale variability, which would make long-period peaks easier to pass than they should be, so a pass at periods above about 200 years would need care.
+
+**Script:** `scripts/kyoto_spectrum_cycles.py`.
