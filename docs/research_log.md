@@ -1016,3 +1016,47 @@ All of this is association within the fitted model. Urban warming, tree ageing a
 - figures: `plots/chill_full/winter_cancel.png`, `plots/chill_full/winter_whatif.png`.
 
 `report.tex` is unchanged.
+
+### H66: Why does warmth before bloom lengthen flowering while warmth during bloom shortens it? — declared 2026-12-10
+
+**Question:** Report §5 / Table 2 shows that warmth from November to first bloom goes with a longer bloom period (+0.52 days/°C), while warmth between first and full bloom goes with a shorter one (−0.24). That was on 20 stations with year-adjusted station slopes. The walkthrough offers an untested reading: a warm pre-bloom season brings first bloom earlier, into cooler days, so the flowers open more slowly. This test checks that reading on the full network.
+
+**Data:**
+- Somei-yoshino station-years where both stages are Somei-yoshino.
+- Duration = full-bloom date − first-bloom date, in days.
+- Daily mean temperature, 1 Nov–31 May: the H62 sources, at quality 8 only.
+- Stations need at least 20 seasons with every window complete (≥ 90% of days present).
+
+**Temperatures per season:**
+- **T_pre:** mean from 1 Nov to the day before the station's median first-bloom date. This is a climatological window, so its dates are the same every year.
+- **T_during:** mean from the station's median first-bloom date to its median full-bloom date. Also climatological, as in Table 2.
+- **T_after:** mean of the 4 days starting on that year's actual first-bloom date, i.e. the conditions the opening flowers meet. It has a fixed length, so a longer bloom period cannot raise it simply by extending into later, warmer days.
+
+**Models:** per-station OLS with a linear year term (year-adjusted). Group statistics are the median over stations with 95% CIs from 2,000 station bootstraps (seed 20261210), plus a sign test on the station slopes.
+
+**Tests:**
+
+- **T1, replicating Table 2:** duration ~ T_pre + year, and duration ~ T_during + year, as separate fits.
+- **T2, warmth while flowering:** duration ~ T_after + year. Predicted slope < 0.
+- **T3, the earlier-into-cooler link:**
+  - first-bloom DOY ~ T_pre + year, predicted < 0;
+  - T_after ~ first-bloom DOY + year, predicted > 0 (a later bloom meets warmer days).
+- **T4, mediation:** compare the T_pre slope in duration ~ T_pre + year with the T_pre slope in duration ~ T_pre + T_after + year. If the walkthrough reading is right, most of the T_pre effect runs through T_after, so the slope shrinks.
+
+**Decision rule (all in the median-over-stations sense):**
+
+- **"Supported"** needs all three:
+  1. the T1 T_pre slope > 0, with its CI excluding 0;
+  2. the T2 T_after slope < 0, with its CI excluding 0;
+  3. a T4 reduction of at least 50% of the T1 T_pre slope, with the CI of the median reduction excluding 0.
+- **"Partly supported"** if conditions 1 and 2 hold but 3 fails. Pre-bloom warmth would then lengthen bloom by some other route, and the report's reading would need changing.
+- **"Not supported"** if condition 1 or 2 fails.
+- **Also reported:** T3, as a check that the links in the chain exist.
+
+**Sensitivity:**
+- T_after over 7 days instead of 4;
+- excluding the three island stations.
+
+**Secondary, prediction:** hold out each station's last 15 seasons. Compare duration ~ year with duration ~ year + T_pre + T_after, and report the median RMSE change with a station-bootstrap CI. This has no pass/fail.
+
+**Script:** `scripts/duration_mechanism.py`.
