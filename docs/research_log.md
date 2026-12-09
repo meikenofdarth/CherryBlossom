@@ -1060,3 +1060,37 @@ All of this is association within the fitted model. Urban warming, tree ageing a
 **Secondary, prediction:** hold out each station's last 15 seasons. Compare duration ~ year with duration ~ year + T_pre + T_after, and report the median RMSE change with a station-bootstrap CI. This has no pass/fail.
 
 **Script:** `scripts/duration_mechanism.py`.
+
+**Results (2026-12-10):** 81 stations, 5,023 seasons, median duration 6 days. Medians over stations, with 95% station-bootstrap CIs.
+
+- **T1 replicates Table 2 on 81 stations:**
+  - T_pre slope +0.69 days/°C [0.58, 0.93], positive at 76/81 stations;
+  - T_during slope −0.25 [−0.31, −0.19], negative at 77/81.
+- **T2:** the T_after (4-day) slope is −0.45 [−0.48, −0.44], negative at **81/81** stations.
+- **T3, the chain links exist:**
+  - 1 °C warmer before bloom means first bloom 3.4 days earlier [2.7, 4.0], at 76/81 stations;
+  - each day later the first bloom falls, the following 4 days are 0.11 °C warmer [0.08, 0.12], at 78/81.
+- **T4, no mediation:**
+  - holding T_after fixed, the T_pre slope is +0.82 [0.66, 0.95];
+  - the median reduction is −0.003 [−0.056, 0.063], about 0% of the T1 slope.
+  - Multiplying the chain links gives about 3.4 × 0.11 × 0.45 ≈ 0.17 days/°C, a quarter of the effect at most. In the data even that is offset, because warm pre-bloom seasons tend to have warm after-bloom days too.
+- **Verdict by the declared rule: "partly supported"**, in all three variants (7-day T_after: reduction 7%; no islands: 0.5%). Both effects are real and widespread, but the proposed reason — an earlier bloom meeting cooler days — does not explain the lengthening.
+- **Prediction (secondary):** adding T_pre and T_after cuts held-out RMSE on each station's last 15 seasons from 2.24 to 1.86 days. The median change is −0.40 [−0.49, −0.29], better at 72/81 stations; the 7-day version gives −0.45.
+
+**Exploratory, added after the declared result:** split T_pre into Dec–Jan and 1 Feb → median first bloom, fitted together with T_after (`duration_mechanism_split.csv`).
+
+| | All stations | Cold (< 3 °C) | Middle | Warm (≥ 7 °C) |
+|---|---|---|---|---|
+| Feb → first bloom slope | +0.64 [0.48, 0.74], positive at 72/81 | +0.00 | +0.72 | +0.89 |
+| Dec–Jan slope | +0.11 [0.09, 0.21] | +0.04 | +0.11 | +0.31 |
+
+The lengthening comes mainly from late-winter and early-spring warmth, and only where winters are mild. It is absent at the cold northern stations, which bloom in late April–May.
+
+**Interpretation:** The report's description stands: warmer before bloom → longer, warmer during bloom → shorter. But the explanation offered for it is not supported and should not be used. One reading consistent with the exploratory split, still untested: a warm February–March at mild-winter stations lets the most advanced buds open well before the rest, which spreads flowering out. Whether this links to the winter switch (H62), for example through uneven chill, is open.
+
+**Files:**
+- scripts: `scripts/duration_mechanism.py`, `scripts/plot_duration_mechanism.py`;
+- data: `data/duration_mechanism_{panel,station,summary,holdout,split}.csv`;
+- figure: `plots/duration/duration_mechanism.png`.
+
+`report.tex` is unchanged.

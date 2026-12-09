@@ -1,0 +1,4 @@
+variant,n_stations,median_rmse_year_only,median_rmse_with_temps,median_diff,ci_low,ci_high,n_improved
+primary_after4,81,2.24,1.855,-0.4043,-0.4906,-0.2904,72
+after7,81,2.24,1.701,-0.4507,-0.6123,-0.351,70
+no_islands,78,2.21,1.848,-0.3898,-0.4906,-0.2904,70
