@@ -971,3 +971,48 @@ A one-line fix in `chill_threshold_pilot.run_validation` drops test units with n
 **Sensitivity:** A1 and B are repeated without Hachijojima, Miyakejima and Tanegashima, since H63 showed the islands move θ.
 
 **Script:** `scripts/winter_cancel_whatif.py`.
+
+**Results (2026-12-09):** The fit reproduces H62 (first bloom θ = 7.5 °C; Tw slope −0.26 below and +2.83 above; βF = −3.35 d/°C).
+
+**A: cancelling detected, by the declared rule, in both stages and in both variants (all stations; no islands).**
+
+Group medians, first / full bloom, in days per decade; 95% CIs from 2,000 station bootstraps:
+
+| | Warm stations (22 / 23) | Cold stations (20) |
+|---|---|---|
+| Leftover trend after spring warming (M0 residual) | +0.20 [0.13, 0.50] / +0.33 [0.14, 0.68] | −0.32 / −0.63 |
+| Warm − cold difference in that leftover | +0.52 [0.33, 0.83] / +0.96 [0.60, 1.34] | |
+| Leftover after adding the winter term (M2) | −0.03 [−0.14, 0.17] / +0.01 [−0.16, 0.22] | −0.26 / −0.55 |
+| Spring-warming part of the trend | −1.17 / −1.07 | −0.71 / −0.57 |
+| Winter-warming part of the trend | +0.23 [0.15, 0.41] / +0.40 [0.24, 0.51] | −0.04 / −0.03 |
+| Observed trend | −0.76 / −0.64 | −1.07 / −1.28 |
+
+- **Station signs:** the M0 leftover trend is positive at 19/22 warm stations (first bloom) and 20/23 (full bloom).
+- **Without the three islands:** the numbers are similar. The warm leftover is +0.25 / +0.33, and the warm − cold difference is +0.56 / +0.96.
+- **Warm winters became common:** the median warm station's share of winters above 7.5 °C rose from 35% in 1953–1987 to 78% in 1988–2024. Cold and middle stations stayed at 0%.
+- **Raw trends alone don't show it:** the observed trends of warm and cold stations do not differ clearly (difference CI includes 0). Spring warmed more at warm stations, which hides the winter effect unless the trend is split into parts.
+- **Not fully explained:** cold stations keep a negative leftover even under M2 (−0.26 / −0.55), so the M2 warm − cold difference stays positive (+0.23 [0.04, 0.45] / +0.56 [0.25, 0.87]). The winter term explains the warm-station leftover, but not all of the contrast between the groups.
+
+**B: what-if warming (all stations, first bloom).**
+
+- **No turnaround:** no station is predicted to bloom later with its CI above 0, at any Δ up to 3 °C.
+- **Spring warming alone (M0)** gives −3.3, −6.6 and −9.9 days at +1, +2 and +3 °C.
+- **Cold stations, with the winter term (M2):** about −3.6, −7.2 and −10.8 days. The small extra advance comes from the −0.26 slope below the switch.
+- **Warm stations, with the winter term:** the advance shrinks to about −1 to −2 days at +2 °C. At the warmest stations (Hachijojima, Miyakejima, Tanegashima, Shiomizumaki, Kagoshima) it is −1.0 to −1.4 days, with upper CIs of −0.03 to +0.73, so no change cannot be ruled out there.
+- **Network medians:** −5.9 days (M2) against −6.6 (M0) at +2 °C; −7.5 against −9.9 at +3 °C.
+- **Full bloom:** at +2 °C there are 69 of 81 stations with CIs clearly earlier, against 77 for first bloom.
+- **Extrapolation:** at the warmest stations, up to 63% of the warmed seasons at +2 °C, and 90% at +3 °C, lie above the warmest winter observed anywhere in the network (14.3 °C). Results there are extrapolation.
+
+**Interpretation:**
+
+- **A:** At stations whose winters average 7 °C or more, warmer winters have already taken back about 0.2–0.4 days per decade of the 1.1–1.2 days per decade that spring warming gave. That is about a fifth to a third. Since 1988 most of their winters have been above the switch.
+- **B:** The model implies that further warming slows the advance at warm stations towards zero, but does not reverse it within the observed range.
+
+All of this is association within the fitted model. Urban warming, tree ageing and observer changes are not separated out.
+
+**Files:**
+- scripts: `scripts/winter_cancel_whatif.py`, `scripts/plot_winter_cancel.py`;
+- data: `data/winter_cancel_{station,summary,fits}.csv`, `data/winter_whatif_station.csv`;
+- figures: `plots/chill_full/winter_cancel.png`, `plots/chill_full/winter_whatif.png`.
+
+`report.tex` is unchanged.

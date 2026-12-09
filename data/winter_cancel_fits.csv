@@ -1,0 +1,5 @@
+stage,variant,n_stations,n_seasons,theta,beta_F,beta_Tw_below,beta_Tw_above,beta_F_M0,network_max_Tw
+first,primary,81,5097,7.5,-3.346,-0.2558,2.83,-3.311,14.34
+first,no_islands,78,4956,5.75,-3.38,-0.581,1.251,-3.34,11.62
+full,primary,81,5066,7,-3.179,-0.2222,2.794,-3.071,14.2
+full,no_islands,78,4938,6,-3.201,-0.4199,1.781,-3.097,11.62
