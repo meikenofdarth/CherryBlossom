@@ -1223,3 +1223,48 @@ The lengthening comes mainly from late-winter and early-spring warmth, and only 
 - These are associations.
 
 **Script:** `scripts/window_sensitivity.py`.
+
+**Results (2026-12-10):** 81 stations in each stage (warm 22/23, middle 39/38, cold 20). There are 14 five-year pieces per group, and per-piece β ranges from about −1 to −6 days/°C.
+
+**The declared hypothesis fails in the opposite direction.** Sensitivity did not weaken: it **strengthened** (became more negative) in every group.
+
+Trend of β in days per °C per decade, 5-year pieces, first / full bloom:
+
+| Group | Trend | 95% CI |
+|---|---|---|
+| Warm | −0.21 / −0.13 | [−0.31, −0.09] / [−0.22, −0.01] |
+| Middle | −0.17 / −0.10 | |
+| Cold | −0.17 / −0.21 | [−0.26, −0.09] / [−0.29, −0.15] |
+
+- **Pooled pieces:** from about −3 days/°C in the 1950s to about −4 by the 2010s.
+- **4- and 6-year pieces:** same sign everywhere, between −0.04 and −0.35.
+- **Verdict:** S1 is not met and S2 is not met. The declared fallback wording ("no clear change") does not fit, because the change is clear but in the other direction.
+
+**Warm vs cold (S2), and the winter check (S3):**
+- **First bloom:** the warm − cold difference is −0.04 [−0.17, 0.10].
+- **Full bloom:** the difference is +0.09 [−0.03, 0.23], so the warm stations' strengthening is smaller.
+  - With Tw and the hinge in the model, it becomes +0.27 [0.16, 0.39].
+  - The warm-station full-bloom trend is then +0.06 [−0.03, 0.17], i.e. no strengthening once winter warming is accounted for.
+- **First bloom with winter terms:** warm −0.16, cold −0.17, similar.
+
+**Added after the declared result:**
+- **Bug fix:** the hinge column was dropped where no season exceeds θ. It had made M_FW fail for cold stations.
+- **Re-centred F window:** a 5-year version with F re-centred on each piece's own mean bloom date gives the same picture:
+  - warm −0.20 / −0.15;
+  - cold −0.24 / −0.28;
+  - full-bloom warm − cold +0.13 [0.01, 0.27].
+  
+  So the drift of a fixed window is not the cause.
+
+**Interpretation:**
+- Over 1953–2022, a degree of spring warmth has come to move bloom by about a day more than it used to, at cold and warm stations alike.
+- For full bloom, the warm stations' increase is smaller, and it vanishes once winter temperature is in the model. This is consistent with winter warming working against spring warming there (H65).
+- One reading, not tested here: as bloom moves earlier into a part of the season that warms more slowly from day to day, each degree of extra warmth moves the heat-sum date further.
+- Per-piece estimates swing widely (for example the 1978–82 and 2013–17 pieces are very negative), so single pieces should not be read on their own.
+
+**Files:**
+- scripts: `scripts/window_sensitivity.py`, `scripts/plot_window_sensitivity.py`;
+- data: `data/window_sensitivity_{pieces,trends,sliding}.csv`;
+- figure: `plots/window_sensitivity/window_sensitivity.png`.
+
+`report.tex` is unchanged.
