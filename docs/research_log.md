@@ -1142,3 +1142,40 @@ The lengthening comes mainly from late-winter and early-spring warmth, and only 
 - **Power caveat:** about 60 seasons and 6 meander episodes, so only moderate effects (about 1 day per SD) are detectable. The bootstrap CI width is reported as the detectable size.
 
 **Script:** `scripts/kuroshio_residual_test.py`, written after the files arrive. The reader is fitted to the file format only, with no look at results.
+
+**Results (2026-12-10):**
+- **Data:** the user downloaded both files (`data/raw/kuroshio/`). The Dec–Mar index covers 60 of the 63 seasons from 1962 to 2024; the latitude series has a gap around 1993–1997.
+- **Panel:** all 9 exposed stations are in it. Miyakejima has no test seasons after 2000 (the island was evacuated in 2000), so the holdout uses 8 stations.
+
+**Primary test (exposed − control residual on K_lat, days per SD, block-bootstrap 95% CI):**
+
+| Bloom stage | Slope | 95% CI | Seasons |
+|---|---|---|---|
+| First | +0.27 | [−0.18, +0.57] | 45 |
+| Full | +0.48 | [−0.02, +0.83] | 45 |
+
+**Secondary checks:**
+- **K_meander:** first bloom +0.23 [−0.56, 1.00]; full bloom +1.12 [0.07, 2.21] days in meander winters.
+- **K_tide:** −0.08 and −0.34, CIs include 0.
+- **Exposed-wide (14 stations), K_lat:** first bloom +0.37 [−0.08, 0.59]; full bloom +0.46 [0.08, 0.71].
+- **Air-temperature route:** in meander-like winters, exposed-minus-control Tw is +0.08 °C per SD [−0.03, 0.15] and F is +0.13 [−0.01, 0.25]. Both are small and their CIs include 0.
+- **Holdout (fit ≤ 2000, test 2001–2024):** adding K_lat × exposed lowers RMSE at 8/8 stations in both stages, with median changes of −0.20 and −0.21 days.
+
+**Decision by the declared rule: "no added information detected".** The primary CI includes 0 in both stages. The holdout condition is met, but the rule requires both conditions.
+
+**Exploratory, added after the declared result: time-shift placebo for the holdout gain.** The concern was that the 2017–2024 meander falls wholly in the test period. Mean K_lat is similar in training and test seasons (−0.03 vs +0.04), and 200 time-shifted indices were compared with the real one:
+- Improvement at ≥ 7/8 stations is common by chance: 16.5% of shifts for first bloom, 24% for full bloom.
+- A median gain as large as the real one is rare: 2.0% of shifts in both stages.
+
+**Interpretation:**
+- **The declared result is null.** It replaces the report's promise with "tested; no added information detected at the declared standard".
+- **There is a weak, consistent hint.** All primary slopes are positive, two secondary CIs exclude 0, and the held-out gain beats 98% of placebos. Together these suggest that in meander-like winters, Pacific-coast stations bloom a few tenths of a day later than local air temperature predicts.
+- **Power and caution:** with 45 seasons and about 6 meander episodes, effects below about 0.5–0.8 days per SD cannot be resolved. The hint is not a finding and should not be reported as one.
+- **No mechanism is tested here.**
+
+**Files:**
+- scripts: `scripts/kuroshio_residual_test.py`, `scripts/plot_kuroshio.py`;
+- data: `data/kuroshio_{season_index,did,summary,holdout,placebo}.csv`;
+- figure: `plots/kuroshio/kuroshio_residual_test.png`.
+
+`report.tex` is unchanged.

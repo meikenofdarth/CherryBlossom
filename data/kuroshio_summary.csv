@@ -1,0 +1,13 @@
+stage,group,outcome,predictor,n_seasons,slope,ci_low,ci_high,corr
+first,exposed,resid,K_lat,45,0.2726,-0.1767,0.5699,0.1754
+first,exposed,resid,K_meander,44,0.2309,-0.5548,0.9995,0.06823
+first,exposed,resid,K_tide,46,-0.08178,-0.4304,0.2631,-0.05931
+first,exposed,Tw_anom,K_lat,45,0.07732,-0.03388,0.1469,0.2774
+first,exposed,F_anom,K_lat,45,0.1353,-0.005876,0.252,0.2837
+first,exposed_wide,resid,K_lat,60,0.3731,-0.08336,0.5941,0.3278
+full,exposed,resid,K_lat,45,0.4843,-0.01989,0.8274,0.282
+full,exposed,resid,K_meander,44,1.121,0.06811,2.205,0.3072
+full,exposed,resid,K_tide,46,-0.335,-0.7358,0.1168,-0.2212
+full,exposed,Tw_anom,K_lat,45,0.07545,-0.04252,0.1456,0.2704
+full,exposed,F_anom,K_lat,45,0.1245,-0.04931,0.2404,0.2854
+full,exposed_wide,resid,K_lat,60,0.4601,0.07967,0.7076,0.3204

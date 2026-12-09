@@ -1,0 +1,17 @@
+station,n,rmse_M2,rmse_M2_K,diff,stage,k_coef_train
+Choshi,24,2.681,2.482,-0.1988,first,0.4241
+Hachijojima,9,6.183,6.035,-0.1479,first,0.4241
+Hamamatsu,5,2.299,2.098,-0.2016,first,0.4241
+Oshima,9,2.166,1.986,-0.1804,first,0.4241
+Owase,7,3.615,3.391,-0.2241,first,0.4241
+Shiomizumaki,9,3.994,3.826,-0.1683,first,0.4241
+Shizuoka,24,3.767,3.526,-0.2408,first,0.4241
+Tateyama,6,3.307,3.038,-0.2688,first,0.4241
+Choshi,24,3.194,3.033,-0.1616,full,0.4957
+Hachijojima,8,4.755,4.459,-0.296,full,0.4957
+Hamamatsu,5,3.029,2.863,-0.1668,full,0.4957
+Oshima,9,3.165,2.971,-0.1941,full,0.4957
+Owase,7,3.912,3.678,-0.2333,full,0.4957
+Shiomizumaki,9,3.513,3.446,-0.06646,full,0.4957
+Shizuoka,24,4.281,3.994,-0.2868,full,0.4957
+Tateyama,6,3.878,3.592,-0.2859,full,0.4957
