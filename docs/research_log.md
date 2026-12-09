@@ -921,3 +921,53 @@ A one-line fix in `chill_threshold_pilot.run_validation` drops test units with n
 **Interpretation:** There is a slow quasi-regular wobble of about ±2 days with a spacing of roughly 165 years. It is stronger than shuffled or short-memory noise. But random variability with long (century-scale) memory produces peaks this strong routinely, and the earlier, sparser half does not show the period clearly. So the record does not show a demonstrated regular cycle. The loops in the dD/dt–D view reflect these slow ups and downs, not a periodic oscillation.
 
 **Files:** `scripts/kyoto_spectrum_cycles.py`, `scripts/plot_kyoto_spectrum.py`, `data/kyoto_spectrum_cycles{,_summary,_halves}.csv`, `plots/piecewise/kyoto_spectrum_cycles.png`. `report.tex` is unchanged.
+
+### H65: Is winter warming starting to cancel spring warming, and where would it under further warming? — declared 2026-12-09
+
+**Question:**
+- **A:** If warm winters delay bloom above the switch (H62), has winter warming already slowed the advance of bloom at warm stations, compared with cold ones?
+- **B:** Under uniform further warming, which stations does the fitted model expect to keep blooming earlier, and which to stop?
+
+**Data:** The H62 full-network Somei-yoshino panel, primary variant (Tw = Dec–Jan mean; F = 30-day mean before the station's mean bloom DOY). First and full bloom, stations with at least 20 seasons, 1953–2024. Station groups are as before: warm means station mean Tw ≥ 7 °C, cold means < 3 °C.
+
+**Models:** Pooled M0 (station intercepts + F) and pooled M2 (+ Tw + hinge at θ, with θ on the 4–10 °C grid), both fitted to all seasons. Uncertainty comes from 2,000 station bootstraps that refit θ and the coefficients. Seed 20261209.
+
+**A: tests**
+
+- **A-desc (descriptive):** each station's share of seasons with Tw above the fitted θ, in 1953–1987 and in 1988–2024. Shown as a map.
+- **A1, the primary test:** take each station's M0 residuals, the part of bloom date that spring temperature does not explain, and compute their linear trend in days per decade.
+  - If winter warming is cancelling spring warming, this residual trend is positive (bloom later than spring warmth predicts) at warm stations and not at cold ones.
+  - Statistic: median residual trend at warm stations, and the warm − cold difference in medians, with station-bootstrap 95% CIs.
+- **A1 check:** the same trends from M2 residuals. If the winter term is the cause, the warm-station residual trend should shrink towards 0.
+- **A2, decomposition (descriptive):** per station, split the bloom trend into
+  - a spring part: βF × trend(F);
+  - a winter part: the trend of β1·Tw + β2·max(0, Tw − θ);
+  - and compare their sum with the observed trend.
+
+**A: decision rule**
+
+- **"Cancelling detected"** needs all three of:
+  1. the A1 warm median > 0 with its CI excluding 0, in both stages;
+  2. the warm − cold difference CI excluding 0, in both stages;
+  3. the M2 residual trend at warm stations closer to 0 than the M0 one.
+- **"Partial"** if this holds for one stage only.
+- **Otherwise "not detected"**, and the report would say the advance has not yet visibly slowed.
+- **Stated caveat:** a residual trend can also come from urban warming, tree ageing or observer changes. That is why the M2 check is part of the rule.
+
+**B: what-if warming**
+
+- **Shift:** every daily temperature is raised by Δ = 0.5, 1, 1.5, 2, 2.5 and 3 °C, so Tw and F both rise by Δ.
+- **Predicted change in bloom date per station** is the mean over its observed seasons of M2(shifted) − M2(observed). M0 gives the same with no winter term.
+- **Reported:**
+  - the change at each station, with bootstrap CIs;
+  - the stations where M2 predicts later bloom with the CI above 0 (turnaround);
+  - the share of shifted seasons with Tw above the warmest observed season in the network (an extrapolation flag).
+- **No pass/fail:** B is a sensitivity map of the model's implication, not a forecast.
+- **Simplifications, stated up front:**
+  - uniform warming;
+  - the forcing window stays fixed, although bloom itself would move;
+  - no chill failure or cultivar change.
+
+**Sensitivity:** A1 and B are repeated without Hachijojima, Miyakejima and Tanegashima, since H63 showed the islands move θ.
+
+**Script:** `scripts/winter_cancel_whatif.py`.
