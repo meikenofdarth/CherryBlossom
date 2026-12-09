@@ -1374,3 +1374,39 @@ Trend per decade (days/°C), primary settings. In this table, observed β trends
 - Emulated dates take only the heat sum into account, not photoperiod.
 
 **Script:** `scripts/sensitivity_chill.py`.
+
+**Results (2026-12-10): "not explained" in both stages under the declared rule. Chilling does matter for the requirement, and it removes the weakening that a fixed heat sum predicts for full bloom, but it does not produce the observed strengthening.**
+
+**C1, the requirement falls with chilling:**
+- The pooled slope is −1.41 [−1.54, −1.30] °C·days of heat sum per chill day for first bloom, and −1.84 [−1.99, −1.69] for full.
+- It is steepest at warm stations (−2.4 / −3.2) and weak at cold stations (−0.3).
+- The chill-dependent requirement fits bloom dates better in-sample: RMSE 3.45 / 3.41 days, against 4.41 / 4.47 for a fixed requirement.
+
+**C2, chill days changed:**
+- They fell at warm stations (−2.6 / −2.7 days per decade) and middle stations (−1.3).
+- They **rose** at cold stations (+1.2). Warming moves cold-station winter days up into the 0–7.2 °C band.
+
+**C3/C4, the H68 analysis run on emulated dates.** Trend in days/°C per decade; the observed values reproduce H68 exactly.
+
+| | Observed | Fixed requirement | Chill requirement |
+|---|---|---|---|
+| First, average of groups | −0.18 [−0.23, −0.13] | +0.02 [−0.02, 0.06] | +0.01 [−0.04, 0.05] |
+| Full, average of groups | −0.15 [−0.19, −0.10] | +0.09 [0.04, 0.13] | −0.04 [−0.08, 0.00] |
+| Full, warm | −0.13 | +0.21 [0.11, 0.30] | −0.04 [−0.13, 0.07] |
+| Full, middle | −0.10 | +0.13 | −0.02 |
+| Full, cold | −0.21 | −0.08 | −0.05 |
+
+- **Chill minus fixed:** −0.01 [−0.05, 0.03] for first bloom; **−0.12 [−0.16, −0.09]** for full bloom.
+
+**Interpretation:**
+- **Full bloom:** a chill-dependent requirement turns the fixed model's predicted weakening into roughly no change, mostly at warm and middle stations. This matches H68, where the warm-station full-bloom trend vanished once winter terms were added. But neither model reproduces the strengthening of about −0.15 days/°C per decade. That remains unexplained.
+- **First bloom:** chilling makes no difference to the trend.
+- **Size:** both heat-sum models also overstate the level of sensitivity (−3.9 to −5.6 days/°C, against the observed −3.0 to −3.8).
+- **Still untested:** photoperiod; a heat sum with a different base or a nonlinear temperature response; changes in observation practice.
+
+**Files:**
+- scripts: `scripts/sensitivity_chill.py`, `scripts/plot_sensitivity_chill.py`;
+- data: `data/sensitivity_chill_{tests,pieces}.csv`;
+- figure: `plots/window_sensitivity/sensitivity_chill.png`.
+
+`report.tex` is unchanged.
