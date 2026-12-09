@@ -1094,3 +1094,51 @@ The lengthening comes mainly from late-winter and early-spring warmth, and only 
 - figure: `plots/duration/duration_mechanism.png`.
 
 `report.tex` is unchanged.
+
+### H67: Does the Kuroshio path add anything to bloom prediction beyond air temperature? — declared 2026-12-10, before any Kuroshio data was downloaded
+
+**Question:** The report's Limitations promise sea-surface / Kuroshio work. The narrowest testable form: does the state of the Kuroshio off Tokai (large meander or not) explain bloom-date residuals at Pacific-coast stations, once the H62 hinge model (spring forcing + winter switch) has used local air temperature?
+
+**Expectation stated up front:** the ocean most likely acts on trees through air temperature, which is already in the model, so a null result is the most likely outcome. This test can show whether there is anything extra. It cannot show that there is no ocean effect at all.
+
+**Kuroshio data (JMA "黒潮の数か月から十年規模の変動（流路）" page; the user downloads both files):**
+- `kuro_slat.txt`: monthly southernmost latitude of the Kuroshio path off Tokai (136–140°E), 1961–2025.
+- `ksur.txt`: monthly Kushimoto − Uragami sea-level difference, 1961–2025.
+- The official large-meander periods listed on the page:
+  - 1975-08–1980-03;
+  - 1981-11–1984-05;
+  - 1986-12–1988-07;
+  - 1989-12–1990-12;
+  - 2004-07–2005-08;
+  - 2017-08–2025-04.
+
+**Predictors per bloom season s (Dec of s−1 to Mar of s):**
+- **K_lat (primary):** mean southernmost latitude, reversed in sign so that higher = more meander-like, then standardised.
+- **K_meander (secondary):** share of the 4 months inside an official meander period. Seasons from 1966.
+- **K_tide (secondary):** mean Kushimoto − Uragami difference, standardised.
+
+**Station groups, fixed now from map position only:**
+- **Exposed (9):** open Pacific coast and Izu islands along the Kuroshio path from Cape Shiono to Choshi. These are Shiomizumaki, Owase, Hamamatsu, Shizuoka, Oshima, Miyakejima, Hachijojima, Tateyama and Choshi.
+- **Exposed-wide (secondary, 14):** the 9 above plus the bay and urban stations Wakayama, Tsu, Nagoya, Yokohama and Tokyo.
+- **Control:** all other stations in the H62 panel.
+
+**Outcome:** residuals from the H62 M2 hinge model (pooled, station intercepts, θ refitted), first and full bloom, seasons 1962–2024.
+
+**Primary test, a difference-in-differences across seasons:**
+- For each season, d_s = mean residual at exposed stations − mean residual at control stations. Subtracting the control group removes nationwide year effects.
+- Regress d_s on K_lat. Inference uses a moving-block bootstrap over seasons (block 5, 2,000 resamples, seed 20261211), because meander states last several years.
+
+**Air-temperature route (descriptive):** the same difference-in-differences regression with Tw and F anomalies in place of residuals, to show whether the Kuroshio state moves local air temperature at exposed stations.
+
+**Secondary, prediction:**
+- Fit M2 + K_lat × exposed on seasons up to 2000, then predict 2001–2024 at the exposed stations.
+- Report the per-station RMSE change against M2.
+
+**Decision rule:**
+- **"Adds information"** needs both:
+  1. the primary slope's CI excludes 0 for both first and full bloom;
+  2. the held-out RMSE improves at ≥ 6 of the 9 exposed stations for both stages.
+- **Otherwise "no added information detected".** The report would then replace the promise with this result and its power caveat.
+- **Power caveat:** about 60 seasons and 6 meander episodes, so only moderate effects (about 1 day per SD) are detectable. The bootstrap CI width is reported as the detectable size.
+
+**Script:** `scripts/kuroshio_residual_test.py`, written after the files arrive. The reader is fitted to the file format only, with no look at results.
