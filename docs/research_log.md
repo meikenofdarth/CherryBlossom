@@ -1340,3 +1340,37 @@ Trend per decade (days/°C), primary settings. In this table, observed β trends
 - figure: `plots/window_sensitivity/sensitivity_heatsum.png`.
 
 `report.tex` is unchanged.
+
+### H70: Does a chill-dependent warmth requirement explain the stronger spring response? — declared 2026-12-10
+
+**Question:** H68 found that bloom's response to spring temperature strengthened by about 0.1–0.2 days/°C per decade in every group. H69 showed that a fixed heat requirement predicts the opposite. A standard idea in phenology is that the warmth a tree needs falls when it has had more winter chilling. Winter chilling has declined, so the requirement may have risen. Does a heat-sum model with a chill-dependent requirement reproduce the observed strengthening?
+
+**Data:** the H62/H68 panel (81 Somei-yoshino stations; first and full bloom).
+- CD = Nov–Feb days with a daily mean of 0–7.2 °C (as in the pilot).
+- G = the heat sum from 1 Feb to bloom, Σ max(0, T − 5 °C).
+
+**Models (fitted on all seasons, per station group: warm/middle/cold):**
+- **Fixed:** requirement R = station mean G.
+- **Chill:** R = a_station + g·CD. Here g is pooled within the group, with station intercepts.
+- For each model and season, the emulated bloom date is the first day from 1 Feb on which the season's actual cumulative heat sum reaches R.
+
+**Tests (2,000 station-cluster bootstraps that refit g and re-emulate; seed 20261214):**
+- **C1:** g < 0 (more chill, less warmth needed). Per group and pooled.
+- **C2:** CD declined over 1953–2022, per group (trend per decade).
+- **C3 (primary):** run the H68 analysis unchanged on the emulated dates: 5-year pieces, pooled regression on F with station intercepts, WLS trend across pieces. Compare the result with the observed H68 trend, using the average over the three groups.
+- **C4:** chill-model trend minus fixed-model trend.
+
+**Decision rule (each stage separately; the verdict needs both):**
+- **"Chilling explains the strengthening":**
+  1. the pooled g CI excludes 0 (negative);
+  2. the chill-model emulated trend is negative with its CI excluding 0, and at least half the observed trend;
+  3. the C4 difference is negative with its CI excluding 0.
+- **"Partly":** 1 holds and the chill-model trend is negative with its CI excluding 0, but 2 or 3 fails.
+- **"Not explained":** otherwise.
+
+**Limits:**
+- Models are fitted in-sample.
+- CD uses daily means, not hourly chill.
+- Emulated dates take only the heat sum into account, not photoperiod.
+
+**Script:** `scripts/sensitivity_chill.py`.
