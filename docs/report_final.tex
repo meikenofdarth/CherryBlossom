@@ -1,0 +1,1114 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\geometry{a4paper, margin=0.9in}
+\setstretch{1.12}
+\graphicspath{{../plots/}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlist{nosep,leftmargin=*}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\where}{\par\noindent\textit{where}}
+\title{\textbf{Cherry Blossom Phenology in Japan:}\\[0.3em]
+\large Historical Change, Geographic Structure, and Temperature Response}
+\author{Sanchit Kumar Dogra}
+\date{Final report\\[0.25em]\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We studied cherry blossom timing in Japan using Kyoto's long full-bloom record, modern bloom observations from 102 stations, and JMA daily weather from 20 stations (81 for Section~\ref{sec:chill}). Kyoto's full bloom moved earlier after 1850. Full bloom also moved earlier at nearly all stations, while changes in bloom duration differ by region and by season window. Most of the year-to-year variation is shared across the network and follows February--March temperature. On matched holdouts, the shared thermal models we tested did not consistently beat simple temperature regressions, and gains from daily-temperature models at their own stations did not carry over to unseen stations. Following Sunny, Balakrishnan and Kurths (2023), we also let model parameters change between time phases; this did not improve held-out predictions at Kyoto, across 74 stations, or for unseen stations, and the paper's phase-finding algorithm applied to the 1,200-year Kyoto record found phases that fit shuffled dates equally well. Phase-space paths, period scans and recurrence checks did not reach the threshold needed to claim a cycle. Winter temperature, however, matters in a way that changes sign: at 81 Somei-yoshino stations, a warmer December--January advances bloom where winters are cold but delays it where winters are warm. The switch lies at about 6--7.5\,$^\circ$C, depending on whether three subtropical island stations are included, and allowing for it improves predictions of bloom after the warmest winters by 0.8--1.4 days. At warm stations, winter warming has already taken back about a fifth to a third of the advance that spring warming brought, and with further warming the model expects the advance there to slow towards zero rather than reverse. Warmth before bloom lengthens the bloom period and warmth during bloom shortens it, but not because an early bloom meets cooler days. Working in five-year pieces, a degree of spring warmth now moves bloom about a day further than in the 1950s, at warm and cold stations alike; this is not an artefact of temperature measurement, and none of the heat-sum models we tried, including ones with winter chill and day length, reproduces it. The path of the Kuroshio current adds no clear information beyond local air temperature.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+We compared Kyoto's historical full-bloom record with modern first- and full-bloom observations from stations across the country (Aono and Kazui, 2008). The records show how flowering has changed and how that relates to temperature, but they also reflect differences in species, location and observation practice.
+
+We began by asking four questions:
+\begin{enumerate}
+  \item How has Kyoto flowering changed historically?
+  \item Is a warmer spring associated with earlier bloom in years with observed temperature data?
+  \item Are the modern changes similar across Japan, and how does bloom duration vary by location?
+  \item Do simple thermal-sum or dynamical models predict better than simpler statistical baselines?
+\end{enumerate}
+
+The assignment was open-ended, so I split it into two linked questions: how temperature relates to bloom timing, and whether more mechanistic models predict better than a simple regression. Where possible, we judged models on held-out years and stations.
+
+This report brings together the results of the interim reports of 6 October, 12 and 14 November and 3 December and the report of 9 December, with all of their figures. Each model is written out as an equation, followed by what every symbol in it stands for. Appendix~\ref{app:notation} collects the symbols used in more than one section.
+
+\section{Data and study design}
+
+Our Kyoto Aono dataset has 785 valid full-bloom dates, starting around 812~CE. Another modern dataset covers 102 stations from 1953 to 2025 (7,446 station-years). We left missing stages unfilled, put dates on a 365-day scale, and calculated bloom duration from calendar dates. Our comparisons leave out Taiwan and Kurile cherry, and the documented species change at stations like Kutchan.
+
+JMA's annual bloom tables mark each station-year as an observation of the standard tree (Somei-yoshino) or of a substitute species, and JMA's decade tables name the substitute at each station. Combining the two gives the species observed at every station in every year; we call this the station-year's target taxon. It identifies the kind of tree, not the individual specimen.
+
+JMA daily weather data covers 20 stations, from Kagoshima in the south to Wakkanai in the north, from 1953 to 2024 (Figure~\ref{fig:station-map}). We downloaded daily and hourly data from JMA's Past Weather Data Download tool. For Section~\ref{sec:chill} we downloaded daily mean temperature (November--May) for a further 64 Somei-yoshino stations from the same tool. For Section~\ref{sec:kuroshio} we used JMA's monthly record of the Kuroshio path off Tokai (1961--2025). Table~\ref{tab:datasets} lists the datasets. The samples differ by outcome and model, so they are not one common panel, and nearby stations share weather and are not independent replications.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Datasets and the samples drawn from them.}
+\label{tab:datasets}
+\begin{tabular}{p{0.30\textwidth}p{0.32\textwidth}p{0.28\textwidth}}
+\toprule
+Dataset & Coverage & Used for \\
+\midrule
+Aono Kyoto full-bloom dates & 785 dates, about 812--2010 & Historical change (Sections~\ref{sec:kyoto} and~\ref{sec:alg1}) \\
+Station first- and full-bloom dates & 102 stations, 1953--2025, 7,446 station-years & Network trends, geography, cycles \\
+JMA annual and decade bloom tables & 102 stations, 1953--2025 & Species observed each year \\
+JMA daily mean temperature & 20 stations, November--May, 1952--2024 & Weather joins and process models \\
+JMA daily mean temperature, full network & 84 stations; 81 with $\ge20$ Somei-yoshino seasons & Winter and sensitivity studies (Sections~\ref{sec:chill} and~\ref{sec:sensitivity}) \\
+Kyoto JMA bloom--weather join & 72 years & March-temperature model \\
+JMA hourly temperature & 3 seasons (Kyoto 2021--22, 2022--23; Kagoshima 2022--23) & Hourly reconstruction check \\
+JMA Kuroshio path off Tokai & Monthly, 1961--2025 & Section~\ref{sec:kuroshio} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.46\textwidth]{images/jma_weather_station_map.png}
+  \caption{Locations of the 20 stations used for the JMA daily-weather analyses, from Kagoshima to Wakkanai. Points show longitude and latitude; no coastline is drawn.}
+  \label{fig:station-map}
+\end{figure}
+
+\section{How we tested the models}
+
+For each eligible station, we estimate a trend in bloom date and compare its direction and median slope across overlapping time windows.
+
+For Kyoto, we relate full-bloom date to observed JMA March temperature. A separate expanding-window test picks the temperature window using training years only, then scores predictions for 47 later years. We do not use reconstructed pre-instrument temperatures as independent evidence, because bloom dates helped produce them.
+
+The thermal models use the same stations and test folds. Chronological tests predict later years. Leave-one-station-out (LOSO) tests check how well a model carries over to a station it has not seen. We compare held-out predictions, not just how well fitted curves look. Two scores are used throughout:
+\begin{equation}
+  \mathrm{RMSE}=\sqrt{\frac1n\sum_{i=1}^{n}(y_i-\hat y_i)^2},\qquad
+  R^2_{\mathrm{pred}}=1-\frac{\sum_{i=1}^{n}(y_i-\hat y_i)^2}{\sum_{i=1}^{n}(y_i-\bar y_{\mathrm{test}})^2},
+  \label{eq:scores}
+\end{equation}
+\where{} $y_i$ is the observed bloom date (day of year) in held-out year or station-year $i$, $\hat y_i$ is the model's prediction for it, made without using $y_i$, $n$ is the number of held-out observations, and $\bar y_{\mathrm{test}}$ is the mean of the observed held-out dates. RMSE is in days and is the main forecast score. $R^2_{\mathrm{pred}}$ is calculated within each held-out station/fold group and the median is reported, rather than pooling predictions across city means; it is negative when the predictions are worse than simply using $\bar y_{\mathrm{test}}$. For Kyoto, we also calculate $R^2_{\mathrm{pred}}$ across the full 47-year held-out series.
+
+The baselines differ by design. For chronological tests the baseline is a station-specific regression, and for LOSO it is pooled temperature plus latitude:
+\begin{equation}
+  D_{s,t}=a_s+b_s\,T^{\mathrm{FM}}_{s,t}+e_{s,t}
+  \qquad\text{and}\qquad
+  D_{s,t}=a+b\,T^{\mathrm{FM}}_{s,t}+c\,\varphi_s+e_{s,t},
+  \label{eq:baselines}
+\end{equation}
+\where{} $D_{s,t}$ is the bloom date (day of year; first and full bloom are modelled separately) at station $s$ in year $t$, $T^{\mathrm{FM}}_{s,t}$ is the mean February--March temperature ($^\circ$C) at that station and year, $\varphi_s$ is the station's latitude (degrees north), $a_s$ and $b_s$ are an intercept and temperature slope fitted for each station, $a$, $b$ and $c$ are the same quantities shared by all training stations, and $e_{s,t}$ is the error. All coefficients are fitted on training data only.
+
+\section{Kyoto: historical change and temperature association}
+\label{sec:kyoto}
+
+\subsection{Historical trend}
+
+A piecewise linear fit to Kyoto's full-bloom day-of-year splits the record at 1850:
+\begin{equation}
+  D_y=a_k+b_k\,y+e_y,\qquad k\in\{\text{before 1850},\ \text{from 1850}\},
+  \label{eq:kyoto-split}
+\end{equation}
+\where{} $D_y$ is the Aono full-bloom day of year in year $y$, $k$ labels the period, and $a_k$ and $b_k$ are the intercept and trend fitted separately by least squares in each period, with $b_k$ reported in days per century. Before 1850 the trend is $+0.31$ days per century (95\% CI $[+0.12,+0.50]$), a small drift toward later flowering. After 1850 it is $-7.53$ days per century (95\% CI $[-9.16,-5.89]$), a much larger shift toward earlier flowering. We chose the split descriptively, so these two slopes do not amount to a formal change point.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{images/doy_trends_split.png}
+  \caption{Aono Kyoto full-bloom record: yearly dates, an interpolated 30-year rolling mean, and descriptive trends before and after 1850.}
+  \label{fig:kyoto-split}
+\end{figure}
+
+\subsection{March temperature and bloom date}
+
+The Aono dataset has 118 years with both observed temperature and bloom dates. It gives a temperature sensitivity of about $-2.99$ days per $^\circ$C and $R^2=0.6623$. The Aono record overlaps with the modern JMA Kyoto bloom record in 58 years, and only 13 of those dates match exactly after day-of-year normalization. So the two records are not independent confirmations, and differences in how dates are defined matter.
+
+Our main simple model uses the official Kyoto JMA station-weather join, with 72 station-weather years (Japan Meteorological Agency):
+\begin{equation}
+  D_{\mathrm{Kyoto}} = 119.55 - 2.878\,T_{\mathrm{March}},
+  \label{eq:kyoto-jma}
+\end{equation}
+\where{} $D_{\mathrm{Kyoto}}$ is the full-bloom day of year at Kyoto, $T_{\mathrm{March}}$ is the mean March temperature at the Kyoto JMA station in $^\circ$C, 119.55 is the fitted intercept (the predicted day of year at 0\,$^\circ$C) and $-2.878$ is the fitted slope in days per $^\circ$C. The slope's 95\% confidence interval is $[-3.305,-2.450]$ days/$^\circ$C, with $R^2=0.720$. In this sample, a $1^\circ$C warmer March means a full bloom about 2.9 days earlier.
+
+Figure~\ref{fig:kyoto-jma} shows the scatter and confidence band. This is an in-sample linear association. We assess prediction separately with expanding chronological holdouts, so the fitted slope and the test error answer different questions. In the expanding-window validation, each candidate window (monthly means and their combinations) is fitted on the years before a test year, the window with the lowest inner validation error is chosen, and the test year is predicted. March was selected in all 47 test years and had an RMSE of 2.524 days and predictive $R^2=0.693$ (Eq.~\ref{eq:scores}), compared with 3.002 days and predictive $R^2=0.565$ for February--March.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{images/kyoto_jma_march_fit.png}
+  \caption{Kyoto full-bloom day-of-year versus JMA March mean temperature (n=72). The line and shading are the ordinary least squares (OLS) fit and its 95\% confidence band for the mean. Nested chronological March predictions have an RMSE of 2.52 days over 47 holdout years.}
+  \label{fig:kyoto-jma}
+\end{figure}
+
+\subsection{Does the March relationship hold at other stations?}
+
+We fit the same one-predictor model separately at each of the 20 JMA weather stations,
+\begin{equation}
+  D_{s,t}=a_s+b_s\,T^{\mathrm{Mar}}_{s,t}+e_{s,t},
+  \label{eq:march-station}
+\end{equation}
+\where{} $T^{\mathrm{Mar}}_{s,t}$ is the mean March temperature at station $s$ in year $t$ and $a_s$, $b_s$ are fitted by OLS for each station and target taxon. Iwamizawa is split at its 1981 target change, giving 21 station--taxon groups. Table~\ref{tab:march-station-r2} reports full-record, in-sample $R^2$ values. The median is 0.581 for first bloom and 0.503 for full bloom, but values vary substantially across groups. These values measure within-station association and can reflect shared trends; predictive skill is assessed separately below, and unseen-city transfer requires a station-held-out test.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Full-record in-sample $R^2$ for the station-specific regression of bloom day-of-year on JMA March mean temperature (Eq.~\ref{eq:march-station}). Iwamizawa is split by its annual target taxon.}
+\label{tab:march-station-r2}
+\begin{tabular}{p{0.31\textwidth}crrr}
+\toprule
+Station / target taxon & Years & $n$ & First bloom $R^2$ & Full bloom $R^2$ \\
+\midrule
+Akita & 1953--2024 & 72 & 0.700 & 0.676 \\
+Aomori & 1956--2024 & 69 & 0.714 & 0.686 \\
+Asahikawa (Ezo-yamazakura) & 1953--2024 & 72 & 0.346 & 0.336 \\
+Fukui & 1953--2024 & 72 & 0.779 & 0.774 \\
+Fukuoka & 1953--2024 & 71 & 0.642 & 0.633 \\
+Iwamizawa (Somei-yoshino) & 1953--1980 & 26 & 0.069 & 0.054 \\
+Iwamizawa (Ezo-yamazakura) & 1981--2006 & 26 & 0.398 & 0.413 \\
+Kagoshima & 1953--2024 & 72 & 0.254 & 0.039 \\
+Kobe & 1953--2024 & 72 & 0.581 & 0.503 \\
+Kochi & 1955--2024 & 68 & 0.430 & 0.427 \\
+Kyoto & 1953--2024 & 72 & 0.679 & 0.720 \\
+Matsue & 1953--2024 & 66 & 0.728 & 0.751 \\
+Miyazaki & 1971--2024 & 54 & 0.429 & 0.257 \\
+Nagano & 1953--2024 & 72 & 0.684 & 0.624 \\
+Nara & 1954--2024 & 71 & 0.687 & 0.668 \\
+Oita & 1953--2024 & 72 & 0.484 & 0.345 \\
+Osaka & 1957--2024 & 64 & 0.773 & 0.708 \\
+Shizuoka & 1953--2024 & 72 & 0.461 & 0.425 \\
+Urakawa (Ezo-yamazakura) & 1953--2009 & 57 & 0.278 & 0.277 \\
+Wakkanai (Ezo-yamazakura) & 1953--2024 & 63 & 0.370 & 0.413 \\
+Yamagata & 1953--2024 & 72 & 0.750 & 0.689 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a chronological check, we trained each station model through 1980, 1990, or 2005 and tested the corresponding later windows used elsewhere in the report. Across 58 station/fold comparisons per stage, the March-only model had median RMSEs of 3.63 days for first bloom and 3.49 for full bloom; the February--March mean model had 3.52 and 3.82 days, respectively. Median predictive $R^2$ was 0.427/0.366 for March and 0.491/0.295 for February--March (first/full). March had lower RMSE in 26/58 first-bloom comparisons and 35/58 full-bloom comparisons. The first-bloom results therefore do not support March as a universal best window; March performed better for full bloom in these station-specific tests. These fits use each city's own training data and assess temporal prediction within stations. The first two test windows overlap during 1991--1994, so fold summaries are descriptive and the 58 comparisons are not independent.
+
+\section{Station network and geography}
+\label{sec:network}
+
+For each station we fit a linear trend,
+\begin{equation}
+  D_{s,y}=a_s+b_s\,y+e_{s,y},
+  \label{eq:station-trend}
+\end{equation}
+\where{} $D_{s,y}$ is the full-bloom date at station $s$ in year $y$, $b_s$ is the station's trend (reported in days per decade), and $a_s$ its intercept. Over the window of common years (1961--2010), 73 eligible ``Not stated'' stations show a near-universal advance in full bloom: 98.6\% of station slopes are negative, with a median of $-1.27$ days per decade. Two later overlapping windows look similar (98.0\% and 97.9\% negative; medians $-1.36$ and $-1.62$ days per decade).
+
+\subsection{Trends and latitude}
+
+To relate the station trends to latitude, we regressed them on latitude, giving more weight to precisely estimated trends:
+\begin{equation}
+  b_s=\gamma_0+\gamma_1\,\varphi_s+\varepsilon_s,\qquad\text{weights }1/\mathrm{SE}(b_s)^2,
+  \label{eq:meta}
+\end{equation}
+\where{} $b_s$ is the trend of station $s$ from Eq.~\eqref{eq:station-trend} (for full-bloom date or for bloom duration), $\mathrm{SE}(b_s)$ is its standard error allowing for correlation between neighbouring years (HAC, lag 3), $\varphi_s$ is latitude, $\gamma_1$ is the change in trend per degree of latitude, $\gamma_0$ the intercept and $\varepsilon_s$ the station's departure. Intervals use HC3 standard errors, and a spatial block bootstrap resamples whole grid cells of neighbouring stations, since nearby stations share climate.
+
+Duration behaves differently from bloom date. Across the 73 stations, the latitude slope for duration trends is $-0.076$ days per decade per degree (95\% interval $[-0.112,-0.041]$); the spatial-block interval is $[-0.159,-0.042]$. The corresponding spatial-block interval for the full-bloom trend includes zero ($[-0.223,0.022]$). So the advance in bloom date is similar across latitudes, while bloom duration has been shrinking faster further north (Figures~\ref{fig:duration-geography} and~\ref{fig:geo-bootstrap}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{images/latitude_regressions.png}
+  \caption{Mean full-bloom date, full-bloom trend and duration trend versus latitude for the 73 eligible stations, 1961--2010. Duration trends become more negative at higher latitudes.}
+  \label{fig:duration-geography}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.66\textwidth]{images/geographic_trend_bootstrap.png}
+  \caption{Latitude gradients in station trends (Eq.~\ref{eq:meta}) with weighted HC3 intervals and spatial block-bootstrap intervals.}
+  \label{fig:geo-bootstrap}
+\end{figure}
+
+\subsection{Duration and temperature}
+
+Across 20 JMA stations, the link between duration and temperature depends on the season window. For each station we fitted
+\begin{equation}
+  \mathrm{Dur}_{s,t}=a_s+b_s\,T^{(w)}_{s,t}+g_s\,t+e_{s,t},
+  \label{eq:duration-window}
+\end{equation}
+\where{} $\mathrm{Dur}_{s,t}$ is the bloom duration (days from first to full bloom) at station $s$ in year $t$, $T^{(w)}_{s,t}$ is the mean temperature over window $w$, $b_s$ is the year-adjusted duration--temperature slope (days per $^\circ$C), and $g_s$ is a linear year term. The windows are fixed for each station from its median bloom dates in a historical training period (1954--1990 and two alternatives), so held-out bloom dates do not define them. Table~\ref{tab:duration-windows} gives the medians of $b_s$. For the climatological first-to-full-bloom window, the median is near $-0.23$ to $-0.24$ days/$^\circ$C. For the last 30 days before first bloom, it is near zero ($-0.046$ to $-0.003$).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Median year-adjusted station slopes $b_s$ of Eq.~\eqref{eq:duration-window}; values give the range across the historical climatologies and window coverage rules.}
+\label{tab:duration-windows}
+\begin{tabular}{p{0.26\textwidth}c p{0.25\textwidth} p{0.31\textwidth}}
+\toprule
+Temperature window & Median slope range (days/$^\circ$C) & Interpretation \\
+\midrule
+November to first bloom & $+0.522$ to $+0.565$ & Longer duration when warmer \\
+First bloom to full bloom & $-0.241$ to $-0.232$ & Shorter bloom interval when warmer \\
+Last 30 days before first bloom & $-0.046$ to $-0.003$ & Near zero \\
+Legacy February--March & $+0.629$ to $+0.694$ & Depends on the broad fixed window \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The duration response also varies with latitude. A mixed model pooled over the 20 stations,
+\begin{equation}
+  \mathrm{Dur}_{s,t}=\beta_0+(\beta_T+u_{1s})\,z^{T}_{s,t}+\beta_\varphi\,z^{\varphi}_{s}+\beta_{T\varphi}\,z^{T}_{s,t}z^{\varphi}_{s}+\beta_y\,\frac{t-\bar t}{10}+u_{0s}+e_{s,t},
+  \label{eq:duration-mixed}
+\end{equation}
+\where{} $z^{T}_{s,t}$ is February--March temperature and $z^{\varphi}_s$ is latitude, each standardized to mean 0 and standard deviation 1 over the panel, $\beta_T$ is the average duration response to one standard deviation of temperature, $\beta_\varphi$ the effect of latitude, $\beta_{T\varphi}$ how the temperature response changes with latitude, $\beta_y$ a trend per decade with $\bar t$ the mean year, and $u_{0s}$, $u_{1s}$ are random station departures in intercept and temperature response. The interaction $\beta_{T\varphi}$ is $-1.79$ days (95\% interval $[-2.50,-1.08]$): the temperature response of duration becomes more negative further north. A model with fixed station and year effects in place of the random terms gives $-2.27$, and it stays negative in all 1,000 resamples of whole years.
+
+We also checked whether the thermal models of Section~\ref{sec:physical} reproduce this pattern. For eight stations we computed the duration--temperature slope implied by out-of-fold model predictions of first and full bloom. Its sign matched the observed slope at only 3 of 8 stations (Figure~\ref{fig:oof-duration}), so the simple forcing models do not explain the regional duration pattern.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.52\textwidth]{images/duration_thermal_oof_slopes.png}
+  \caption{Observed versus out-of-fold modelled duration--temperature slopes at eight stations. Several stations lie far from the identity line, and the signs agree at only 3 of 8.}
+  \label{fig:oof-duration}
+\end{figure}
+
+\subsection{Why does warmth before bloom lengthen flowering?}
+\label{sec:duration-mechanism}
+
+Table~\ref{tab:duration-windows} has opposite signs: warmth before first bloom goes with a longer bloom period, warmth during bloom with a shorter one. A natural explanation is that a warm season brings first bloom forward into cooler days, so the remaining flowers open more slowly. We tested this on the 81 Somei-yoshino stations of Section~\ref{sec:chill} (5,023 seasons; median duration 6 days). For each season we took three temperatures: $T^{\mathrm{pre}}$, from November~1 to the day before the station's median first-bloom date; $T^{\mathrm{during}}$, between the station's median first- and full-bloom dates; and $T^{\mathrm{after}}$, over the four days starting on that year's first-bloom date, which are the conditions the opening flowers actually meet. Each station's duration was regressed on these with a linear year term,
+\begin{equation}
+  \mathrm{Dur}_{s,t}=a_s+b_s\,T^{(\cdot)}_{s,t}+g_s\,t+e_{s,t},
+  \label{eq:duration-mech}
+\end{equation}
+\where{} $T^{(\cdot)}_{s,t}$ is one of the three temperatures (or two of them together, for the row that holds $T^{\mathrm{after}}$ fixed), $b_s$ is the change in duration per $^\circ$C and $g_s$ the year term. Table~\ref{tab:duration-mechanism} gives the medians of $b_s$ across stations.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Bloom duration (days from first to full bloom) and temperature at 81 Somei-yoshino stations. Medians of per-station slopes from Eq.~\eqref{eq:duration-mech}; 95\% intervals from 2,000 station bootstraps.}
+\label{tab:duration-mechanism}
+\begin{tabular}{p{0.50\textwidth}rr}
+\toprule
+ & Median (95\% interval) & Same sign \\
+\midrule
+November to first bloom (days per $^\circ$C) & $+0.69$ ($0.58$, $0.93$) & 76/81 \\
+Between median first and full bloom (days per $^\circ$C) & $-0.25$ ($-0.31$, $-0.19$) & 77/81 \\
+Four days after first bloom (days per $^\circ$C) & $-0.45$ ($-0.48$, $-0.44$) & 81/81 \\
+First-bloom date per $^\circ$C warmer before bloom (days) & $-3.4$ ($-4.0$, $-2.7$) & 76/81 \\
+Four-day temperature per day later first bloom ($^\circ$C) & $+0.11$ ($0.08$, $0.12$) & 78/81 \\
+November to first bloom, four-day temperature held fixed & $+0.82$ ($0.66$, $0.95$) & 70/81 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both effects hold almost everywhere, and both links of the proposed chain exist: a warm season brings first bloom 3.4 days earlier per degree, and an earlier first bloom meets slightly cooler days. But the chain does not explain the lengthening. Holding the four-day temperature fixed leaves the pre-bloom effect unchanged ($+0.82$ against $+0.69$ days per degree). Multiplying the links gives at most about 0.17 days per degree, and in practice even this is offset because warm seasons also tend to bring warm days after first bloom. Using seven days instead of four, or leaving out the three island stations, gives the same picture.
+
+Splitting the pre-bloom period shows where the lengthening comes from (Figure~\ref{fig:duration-mechanism}b). With December--January and February-to-bloom temperatures fitted together, the February-to-bloom slope is $+0.64$ days per degree ($0.48$--$0.74$; positive at 72 of 81 stations) and the December--January slope $+0.11$. The February-to-bloom effect is close to zero at the 20 stations with winters below 3\,$^\circ$C, which bloom in late April or May, and largest at stations with winters of 7\,$^\circ$C or more ($+0.89$). So warmth in late winter and early spring spreads flowering out where winters are mild, but not through the conditions at first bloom; why it does so is not established here. The two temperatures also help prediction: on each station's last 15 seasons, held out, they cut the median duration error from 2.24 to 1.86 days, at 72 of 81 stations.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/duration_mechanism.png}
+  \caption{Bloom duration and temperature at 81 Somei-yoshino stations. (a) Per-station slopes (dots) with medians and 95\% intervals: warmth from November to first bloom, warmth in the four days after first bloom, and the first again with the four-day temperature held fixed. (b) Effect of February-to-bloom warmth on duration at each station, against the station's mean December--January temperature. (c) Held-out duration error on each station's last 15 seasons with and without the two temperatures.}
+  \label{fig:duration-mechanism}
+\end{figure}
+
+\subsection{Variation shared across the network}
+
+Bloom dates at different stations rise and fall together from year to year. To measure this, we took the 46 stations with complete first- and full-bloom records for 1961--2010, removed each station's linear trend (Eq.~\ref{eq:station-trend}), and standardized the remaining anomalies $\tilde D_{s,y}$. A principal component analysis of their correlation matrix gives the leading mode
+\begin{equation}
+  \mathrm{PC1}_y=\sum_{s}w_s\,\tilde D_{s,y},
+  \label{eq:pc1}
+\end{equation}
+\where{} $\tilde D_{s,y}$ is the standardized, detrended bloom-date anomaly at station $s$ in year $y$, $w_s$ is the station's weight (loading) in the first principal component, and $\mathrm{PC1}_y$ is that year's score on the mode. The leading mode explains 70.7\% of the first-bloom variance and 67.3\% of the full-bloom variance, and its score correlates with detrended February--March temperature ($r=-0.84$ and $-0.74$). Most of the year-to-year variation is therefore a shared, temperature-linked signal. Scans of the score for a regular period and for an abrupt change, each compared with simulated series that have the same year-to-year persistence, found neither after correction for the two scans (Holm-adjusted $p\approx0.89$).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.70\textwidth]{images/network_common_modes.png}
+  \caption{Leading principal-component scores (Eq.~\ref{eq:pc1}) for detrended first- and full-bloom anomalies across 46 stations, 1961--2010.}
+  \label{fig:network-modes}
+\end{figure}
+
+\section{Do the station records show cycles?}
+\label{sec:cycles}
+
+\subsection{Phase plots}
+
+The phase plots show a smoothed bloom date against its rate of change:
+\begin{equation}
+  x(t)=\hat S[D](t),\qquad \dot x(t)=\frac{dx}{dt},
+  \label{eq:phase}
+\end{equation}
+\where{} $D$ is the series of annual bloom dates at one station, $\hat S[D]$ is a smooth curve fitted to it, $x(t)$ is the smoothed bloom date in year $t$ and $\dot x(t)$ its rate of change in days per year. A plot of $\dot x$ against $x$ traces a path through the years. Both coordinates come from the same observations, so a loop is only suggestive and not proof of a stable cycle. The station records are also too short to establish cycles lasting several decades. Kyoto and Osaka mostly trace open paths, while Wakkanai looks more curved, depending on the smoother (Figure~\ref{fig:advanced}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\textwidth]{images/066_Kyoto_advanced.png}\hfill
+  \includegraphics[width=0.49\textwidth]{images/001_Wakkanai_advanced.png}
+  \caption{Station trajectories for Kyoto (left) and Wakkanai (right). Kyoto stays open, while Wakkanai is more curved. Neither plot alone establishes a cycle.}
+  \label{fig:advanced}
+\end{figure}
+
+\subsection{Smoothing}
+
+Two smoothers were compared. A smoothing spline is the smoothest curve that stays within a fixed total squared distance of the data,
+\begin{equation}
+  \sum_{t}\big(D_t-\hat S(t)\big)^2\le (s/n)\cdot n,
+  \label{eq:spline}
+\end{equation}
+\where{} $D_t$ is the observed date in year $t$, $\hat S(t)$ the spline, $n$ the number of observed years, and $s/n$ the allowed mean squared distance per year in days$^2$ (larger $s/n$ gives a smoother curve; $s/n=0$ passes through every point). A Gaussian kernel smoother instead averages nearby years with weights $\exp[-(t-t')^2/(2h^2)]$, where $t'$ is a neighbouring year and $h$ is the bandwidth in years (3, 7 or 12).
+
+The smoother changes the apparent shape of the paths a great deal (Figure~\ref{fig:smoothing}). Across four stations, the median number of direction reversals fell from 45.5 and 46.5 for first and full bloom with interpolating splines to 2 and 1 at $s/n=25$; a seven-year kernel gave 1.5 and 2. To measure how closed a path is, we used
+\begin{equation}
+  \rho=\frac{\lVert \mathbf z_{\mathrm{end}}-\mathbf z_{\mathrm{start}}\rVert}{\sum_i\lVert \mathbf z_{i+1}-\mathbf z_i\rVert},
+  \label{eq:closure}
+\end{equation}
+\where{} $\mathbf z_i=(x,\dot x)$ is the point of the path in year $i$, with $x$ divided by the range of the observed dates and $\dot x$ by the range of the raw year-to-year changes so that both axes count equally, the numerator is the distance between its first and last points and the denominator is the path's length; $\rho$ near 0 means the path ends close to where it started. Across 52 stations with at least 60 shared years, the median $\rho$ was 0.562 at $s/n=25$, 0.577 at $s/n=100$ and 0.706 with the seven-year kernel. The much smaller value at $s/n=5$, 0.022, came with very convoluted paths. So the apparent closure depends on the smoother, and $\rho$ itself does not measure recurrence or stability (Figure~\ref{fig:wakkanai-audit}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\textwidth]{images/kyoto_sensitivity.png}\hfill
+  \includegraphics[width=0.49\textwidth]{images/wakkanai_sensitivity.png}\\[0.4em]
+  \includegraphics[width=0.49\textwidth]{images/kagoshima_sensitivity.png}\hfill
+  \includegraphics[width=0.49\textwidth]{images/osaka_sensitivity.png}
+  \caption{Phase paths under different smoothers for Kyoto (top left; $n=73$ per stage), Wakkanai (top right; 66 first bloom, 64 full bloom), Kagoshima (bottom left) and Osaka (bottom right). The shape and number of direction changes depend strongly on the smoother.}
+  \label{fig:smoothing}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{images/wakkanai_phase_audit.png}
+  \caption{Wakkanai in calendar time and as a phase path under spline and seven-year kernel smoothing. The geometry changes with the smoother, so an apparent closure is not evidence of a cycle.}
+  \label{fig:wakkanai-audit}
+\end{figure}
+
+\subsection{Period scans}
+
+To look for regular periods, we removed a trend from each series (linear, quadratic or a smoothing spline) and fitted a sinusoid of each candidate period to what remained:
+\begin{equation}
+  r_t=p\,\sin\!\left(\frac{2\pi t}{P}\right)+q\,\cos\!\left(\frac{2\pi t}{P}\right)+\varepsilon_t,
+  \qquad S(P)=1-\frac{\sum_t\varepsilon_t^2}{\sum_t(r_t-\bar r)^2},
+  \label{eq:period-scan}
+\end{equation}
+\where{} $r_t$ is the detrended bloom date in year $t$, $P$ is the candidate period in years, $p$ and $q$ are fitted amplitudes, $\varepsilon_t$ is what the sinusoid leaves, $\bar r$ is the mean of $r_t$, and $S(P)$ is the share of the detrended variation that the period explains. Missing years are skipped, so $t$ is the actual calendar year.
+
+The best periods explained only 10--18\% of the detrended variation and changed with the detrending (Figure~\ref{fig:period-scan}). Wakkanai's first-bloom peak moved from the 30-year search limit to about 6.7 years when a different trend was removed. This scan ignores serial dependence and the number of periods searched, so its peaks are candidates only; the corrected test follows below.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\textwidth]{images/kyoto_trend_period_screen.png}\hfill
+  \includegraphics[width=0.49\textwidth]{images/wakkanai_trend_period_screen.png}\\[0.4em]
+  \includegraphics[width=0.49\textwidth]{images/kagoshima_trend_period_screen.png}\hfill
+  \includegraphics[width=0.49\textwidth]{images/osaka_trend_period_screen.png}
+  \caption{Period scans (Eq.~\ref{eq:period-scan}) for Kyoto, Wakkanai, Kagoshima and Osaka under different detrending. The peaks are modest and move with the detrending method.}
+  \label{fig:period-scan}
+\end{figure}
+
+\subsection{Recurrence}
+
+A path recurs if it comes back to an earlier state. We counted a return when two states were at least 8 years apart, within 0.10 scaled units of each other, and, in the plane of $x$ against $\dot x$, moving in a similar direction. We also drew bloom-date anomalies against February--March temperature anomalies. The recurrence checks did not find consistent closure: the median $\rho$ (Eq.~\ref{eq:closure}) was 0.418 for spline paths and 0.328 for kernel paths, and similar returns appeared only for some station--stage combinations (Figure~\ref{fig:recurrence}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\textwidth]{images/kyoto_recurrence.png}\hfill
+  \includegraphics[width=0.49\textwidth]{images/wakkanai_recurrence.png}\\[0.4em]
+  \includegraphics[width=0.49\textwidth]{images/kagoshima_recurrence.png}\hfill
+  \includegraphics[width=0.49\textwidth]{images/osaka_recurrence.png}
+  \caption{Recurrence and temperature-state paths for Kyoto, Wakkanai, Kagoshima and Osaka. Apparent returns vary across stations and representations.}
+  \label{fig:recurrence}
+\end{figure}
+
+\subsection{A corrected test for periods}
+
+For a test that allows for serial dependence and for searching many periods, we first removed what trend and temperature explain,
+\begin{equation}
+  D_{s,t}=a+b\,t+c\,T^{\mathrm{FM}}_{s,t}+r_{s,t},
+  \label{eq:climate-adjusted}
+\end{equation}
+\where{} $b$ is a linear trend per year, $c$ the effect of February--March temperature $T^{\mathrm{FM}}_{s,t}$, and $r_{s,t}$ the climate-adjusted residual. We then scanned $r_{s,t}$ with Eq.~\eqref{eq:period-scan} for periods from 3 years up to a third of the record (at most 24 years) and took the largest $S(P)$ as the test statistic. Its null distribution came from simulated residuals with the same persistence,
+\begin{equation}
+  r_{t}=\phi^{g}\,r_{t-g}+\eta_t,
+  \label{eq:ar1}
+\end{equation}
+\where{} $g$ is the gap in years to the previous observed year, $\phi$ is the year-to-year persistence fitted to the residuals, and $\eta_t$ is random noise with the variance that keeps the series stationary. The $p$-value is the share of simulated series whose largest $S(P)$ reaches the observed one, and the Holm method then corrects for the 40 station--stage tests.
+
+None of the 40 tests across 20 stations survived Holm correction (Figure~\ref{fig:climate-adjusted}). Bloom-date and February--March temperature anomalies were associated in eight station--stage pairs (median $r=-0.538$), which is consistent with earlier bloom in warmer years but does not show a recurring climate cycle.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\textwidth]{images/climate_adjusted_recurrence_summary.png}
+  \caption{Corrected period test: no climate-adjusted period survives Holm correction across 40 station--stage tests.}
+  \label{fig:climate-adjusted}
+\end{figure}
+
+\subsection{Prediction check}
+
+We trained till 1990 and tested later years at four stations for both bloom stages. The models were
+\begin{equation}
+  D_t=a+c\,T_t+b\,(t-\bar t)+\big[p\sin\tfrac{2\pi(t-\bar t)}{P}+q\cos\tfrac{2\pi(t-\bar t)}{P}\big]+\big[\phi\,D_{t-1}\big]+e_t,
+  \label{eq:recurrence-models}
+\end{equation}
+\where{} $T_t$ is the February--March temperature, $\bar t$ the mean training year, $b$ a linear trend, the first bracket a periodic term with period $P$ and amplitudes $p$, $q$, and the second bracket an autoregressive term with $\phi$ the weight on the previous observed date $D_{t-1}$. Table~\ref{tab:dynamics-scores} lists which terms each model includes. The period $P$ was chosen on training years only (3--15 years in steps of 0.05), and the autoregressive model used the previous observed date for each one-step prediction. The periodic term improved on temperature alone in only one of eight tests. The autoregressive model improved on four but had a higher median error.
+
+\begin{table}[H]
+\centering
+\caption{Later-year prediction scores across four stations and two bloom stages, for the models of Eq.~\eqref{eq:recurrence-models}. Candidate periods were chosen using training data. The selected-period model beats temperature-only in just one pair and has a higher median RMSE.}
+\label{tab:dynamics-scores}
+\begin{tabular}{lr}
+\toprule
+Model & Median test RMSE (days) \\
+\midrule
+Temperature only & 4.195 \\
+Trend only & 6.098 \\
+Trend plus temperature & 4.502 \\
+Trend, temperature, selected period & 4.823 \\
+AR(1), trend, temperature & 4.446 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\textwidth]{images/kyoto_heldout_predictions.png}\hfill
+  \includegraphics[width=0.49\textwidth]{images/wakkanai_heldout_predictions.png}\\[0.4em]
+  \includegraphics[width=0.49\textwidth]{images/kagoshima_heldout_predictions.png}\hfill
+  \includegraphics[width=0.49\textwidth]{images/osaka_heldout_predictions.png}
+  \caption{Held-out predictions after 1990 for Kyoto, Wakkanai, Kagoshima and Osaka. The periodic model rarely improves on temperature alone.}
+  \label{fig:heldout-predictions}
+\end{figure}
+
+Together, the smoother-dependent paths, the weak and unstable periods, the corrected test and the held-out scores do not reach our threshold for claiming a cycle. They do not show that periodicity is absent, only that this analysis did not establish it.
+
+\section{Physical-response model tests}
+\label{sec:physical}
+
+\subsection{Fixed degree-day rule}
+
+Our simple thermal baseline predicts bloom on the first day that the accumulated warmth since February~1 reaches 400 degree-days:
+\begin{equation}
+  \hat D=\min\Big\{d:\ \sum_{d'=\text{1 Feb}}^{d}\max(0,\,T_{d'})\ \ge\ 400\Big\},
+  \label{eq:dd400}
+\end{equation}
+\where{} $\hat D$ is the predicted bloom day, $d$ runs over days of the season, $T_{d'}$ is the daily mean temperature ($^\circ$C) on day $d'$, $\max(0,T_{d'})$ counts only warmth above 0\,$^\circ$C, and 400 is the fixed requirement in degree-days. It performed poorly, and it ignores chilling as well as differences between stations and species.
+
+\subsection{Restoring force and moving equilibrium}
+
+A simple restoring-force model,
+\begin{equation}
+  \frac{dD}{dt}=-k\,D+c,
+  \label{eq:restoring}
+\end{equation}
+\where{} $D$ is the bloom day of year, $dD/dt$ its year-to-year rate of change (estimated by finite differences of the annual dates), $k$ is the restoring rate per year and $c$ a constant drift, so that $D$ would settle at $D^*=c/k$, explained almost none of the year-to-year variation across four stations ($R^2<0.003$); its relaxation intervals included zero and its equilibrium estimates were poorly constrained.
+
+I also tested a temperature-forced moving-equilibrium model, loosely following the time-varying forcing idea in Sunny et al. (2023):
+\begin{equation}
+  D_{s,t}=a_s+\phi_sD_{s,t-1}+\beta_sT_{s,t}+\gamma_st+e_{s,t},
+  \label{eq:moving}
+\end{equation}
+\where{} $D_{s,t}$ is the full-bloom date at station $s$ in year $t$, $D_{s,t-1}$ the previous year's date, $T_{s,t}$ the February--March mean temperature, $a_s$ an intercept, $\phi_s$ the weight on last year's date, $\beta_s$ the temperature effect in days per $^\circ$C, $\gamma_s$ a linear trend per year and $e_{s,t}$ the error. If $0<\phi_s<1$, bloom date relaxes toward a moving equilibrium at rate $1-\phi_s$ per year, but $\phi_s$ measures statistical persistence, not necessarily biological relaxation. Trained through 1990, its median held-out RMSE was 4.32 days, compared with 4.05 days for the station-specific baseline. It improved the RMSE at 9 of 19 stations, and all relaxation intervals included zero.
+
+\subsection{An eight-station chill and forcing pilot}
+
+Before the 20-station comparison, we tried two daily-temperature models at eight stations. The forcing-only model predicts bloom when warmth above a base temperature, counted from February~1, reaches a requirement:
+\begin{equation}
+  \hat D=\min\Big\{d\ge d_0:\ \sum_{d'=d_0}^{d}\max(0,\,T_{d'}-T_b)\ \ge\ H^*\Big\},
+  \label{eq:forcing-pilot}
+\end{equation}
+\where{} $T_{d'}$ is the daily mean temperature, $T_b$ the base temperature (0 or 5\,$^\circ$C), $H^*$ the heat requirement in degree-days (50--1500), and $d_0$ the day accumulation starts. In the forcing-only model $d_0$ is February~1. The sequential chill--forcing model first counts chill days, days with a mean temperature between 0 and 7\,$^\circ$C, from November~1 until a chill requirement $C^*$ (0--100 days) is met, and then sets $d_0$ to the later of February~1 and the day after that. $T_b$, $H^*$ and $C^*$ were chosen on training data. The chill-day count is a proxy built from daily means, not measured chill hours.
+
+At their own stations the daily-temperature models did better than station-specific February--March regressions, with median RMSE 2.48 against 3.59 days across 23 station--window tests (Figure~\ref{fig:chill-pilot}). The chill proxy did not improve on forcing alone: it was better in five windows, worse in five and tied in 13, and most fits did not select a chill requirement. The gain did not carry over to unseen stations: leave-one-station-out RMSE was 9.08 days for both models, against 7.14 days for pooled temperature plus latitude (Figure~\ref{fig:chill-pilot-validation}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.66\textwidth]{images/jma_chill_forcing_candidates.png}
+  \caption{Daily-temperature candidates (Eq.~\ref{eq:forcing-pilot}) at the eight pilot stations, fitted in sample. The chill measure is a daily-mean proxy.}
+  \label{fig:chill-pilot}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/jma_chill_forcing_validation.png}
+  \caption{Chronological and leave-one-station-out validation of the eight-station models. Gains at a model's own stations did not carry over to held-out stations, and the chill proxy did not consistently improve on forcing alone.}
+  \label{fig:chill-pilot-validation}
+\end{figure}
+
+\subsection{Shared response laws at 20 stations}
+
+We then fitted thermal-time models in which one temperature-response curve is shared by all stations. Bloom is predicted on the first day the accumulated response reaches the station's requirement:
+\begin{equation}
+  \hat D_{s,t}=\min\Big\{d:\ \sum_{d'=d_0}^{d}R(T_{s,d'})\ \ge\ H_s\Big\},
+  \label{eq:thermal-time}
+\end{equation}
+\where{} $T_{s,d'}$ is the daily mean temperature at station $s$ on day $d'$, $R(T)$ is the development rate at temperature $T$ (the amount of progress toward bloom made in one day), $d_0$ is the start date (1 November, 1 December, 1 January or 1 February, chosen on training data), and $H_s$ is station $s$'s requirement, set to the mean accumulated response at its observed bloom dates in the training years. For an unseen station, $H_s$ is the mean requirement of the training stations. Four forms of $R(T)$ were compared:
+\begin{align}
+  \text{degree-day:}\quad & R(T)=\max(0,\,T-T_b), \nonumber\\
+  \text{Q10 exponential:}\quad & R(T)=\exp[\kappa(T-10)]=Q_{10}^{(T-10)/10}, \nonumber\\
+  \text{sigmoid:}\quad & R(T)=\frac{1}{1+\exp[-\sigma(T-T_{50})]}, \label{eq:response-laws}\\
+  \text{monotone spline:}\quad & R(T)\ \text{piecewise linear through knots at }-20,-10,-5,0,5,\ldots,30\,^\circ\mathrm{C}, \nonumber
+\end{align}
+\where{} $T_b$ is a base temperature (between $-10$ and 10\,$^\circ$C), $\kappa$ sets how fast the rate rises with temperature, with $Q_{10}=e^{10\kappa}$ the factor by which it rises per 10\,$^\circ$C, $T_{50}$ is the temperature at which the sigmoid rate reaches half its maximum and $\sigma$ its steepness, and the spline's knot values are learned under the conditions that the rate never decreases with temperature and averages 1. Each law's parameters were chosen on training data so that the accumulated response at observed bloom varies as little as possible within each station. In the shared version, $R(T)$ is common to all stations, and each station has one requirement for first bloom and one for full bloom, with the first never larger than the second (Figure~\ref{fig:shared-response}).
+
+Figure~\ref{fig:matched-rmse} and Table~\ref{tab:matched-and-hourly} compare all 20 stations on the same folds, by bloom stage and validation design. Chronological tests use the station-specific February--March baseline and LOSO uses pooled temperature plus latitude (Eq.~\ref{eq:baselines}). The shared process models do not consistently beat these baselines.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{images/matched_model_rmse.png}
+  \caption{Median held-out RMSE across matched station/fold scores from the 20 stations, split by bloom stage and validation design. Degree-day models do badly when transferred to new stations, and no shared process model consistently beats its baseline.}
+  \label{fig:matched-rmse}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\textwidth]{images/shared_two_threshold_response.png}
+  \caption{Fitted shared response curves $R(T)$ (Eq.~\ref{eq:response-laws}) for the four laws, scaled to equal 1 at 10\,$^\circ$C. These are fitted model shapes, not measured physiological rates.}
+  \label{fig:shared-response}
+\end{figure}
+
+\subsection{Limits of daily temperature data}
+
+Chill models count hours in a cool range, so we checked whether hourly temperatures can be rebuilt from daily extremes. Linvill's method uses a sine curve by day and a logarithmic decline by night:
+\begin{equation}
+  T(h)=
+  \begin{cases}
+    T_{\min}+(T_{\max}-T_{\min})\sin\!\Big(\dfrac{\pi(h-h_r)}{L+4}\Big), & h_r\le h\le h_s,\\[0.8em]
+    T_{\mathrm{set}}-\dfrac{T_{\mathrm{set}}-T'_{\min}}{\ln(24-L)}\,\ln(h-h_s), & h>h_s,
+  \end{cases}
+  \label{eq:linvill}
+\end{equation}
+\where{} $h$ is the hour of the day, $T_{\max}$ and $T_{\min}$ are the day's maximum and minimum, $T'_{\min}$ is the next day's minimum, $L$ is the day length in hours (from the date and latitude), $h_r=12-L/2$ and $h_s=12+L/2$ are sunrise and sunset, and $T_{\mathrm{set}}$ is the day curve's value at sunset. The second reconstruction joins $T_{\min}$ and $T_{\max}$ with straight lines. A chill hour is an hour with temperature between 0 and 7.2\,$^\circ$C.
+
+In three JMA seasons, temperatures rebuilt from daily extremes fit the observed hourly temperatures reasonably well, but still got the observed chill-hour totals wrong. The direction of the error differs at Kagoshima. Three seasons are not enough to estimate a chill threshold. Chill portions or a Dynamic Model cannot be built from the daily archive alone, so a next phase needed observed hourly temperatures and cultivar information. All observed hourly and daily data come from JMA.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Panel A: median held-out RMSE across matched station/fold test groups in the 20-station analysis. Panel B: hourly temperature errors and observed/reconstructed chill hours for the three pilot seasons.}
+\label{tab:matched-and-hourly}
+\textbf{Panel A. Matched held-out bloom-date RMSE (days)}\\[0.3em]
+\begin{tabular}{lrrrr}
+\toprule
+Model & Chron. first & Chron. full & LOSO first & LOSO full \\
+\midrule
+February--March baseline & 3.41 & 3.83 & 4.46 & 4.90 \\
+Calibrated degree-day & 5.99 & 6.01 & 16.33 & 16.89 \\
+Q10 exponential & 4.79 & 4.86 & 5.45 & 5.68 \\
+Sigmoid response & 5.05 & 4.93 & 6.25 & 5.45 \\
+Learned monotone spline & 5.44 & 5.16 & 6.58 & 5.48 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.7em}
+\textbf{Panel A2. Median predictive $R^2$ on the same held-out station/fold groups}\\[0.3em]
+\begin{tabular}{lrrrr}
+\toprule
+Model & Chron. first & Chron. full & LOSO first & LOSO full \\
+\midrule
+February--March baseline & 0.554 & 0.315 & 0.363 & 0.135 \\
+Calibrated degree-day & $-0.482$ & $-0.794$ & $-8.467$ & $-10.916$ \\
+Q10 exponential & 0.052 & $-0.023$ & $-0.001$ & $-0.360$ \\
+Sigmoid response & $-0.042$ & $-0.088$ & $-0.313$ & $-0.224$ \\
+Learned monotone spline & $-0.156$ & $-0.140$ & $-0.502$ & $-0.230$ \\
+\bottomrule
+\end{tabular}
+\par
+{\footnotesize Each $R^2$ is calculated within a held-out station/fold group as in Eq.~\eqref{eq:scores}; the table gives the median over the same groups as Panel A. Negative values mean the predictions have greater squared error than that group's observed mean. Because test-group variability differs, treat these as supplementary to RMSE.}
+
+{\footnotesize In the February--March baseline row, chronological scores use a station-specific OLS regression on the February--March mean; LOSO scores use a pooled OLS regression on February--March temperature and latitude (Eq.~\ref{eq:baselines}).}
+
+\vspace{0.7em}
+\textbf{Panel B. Observed chill hours and hourly reconstruction errors}\\[0.3em]
+\begin{tabular}{llrrrrr}
+\toprule
+Season & Series & Obs. chill h & Est. chill h & Bias $^\circ$C & MAE $^\circ$C & RMSE $^\circ$C \\
+\midrule
+Kyoto 2021--22 & Observed & 1,790 & 1,790 & -- & -- & -- \\
+ & Linvill & 1,790 & 1,699 & 0.321 & 1.090 & 1.538 \\
+ & Piecewise linear & 1,790 & 1,649 & 0.447 & 1.102 & 1.453 \\
+Kyoto 2022--23 & Observed & 1,465 & 1,465 & -- & -- & -- \\
+ & Linvill & 1,465 & 1,421 & 0.302 & 1.159 & 1.686 \\
+ & Piecewise linear & 1,465 & 1,359 & 0.435 & 1.160 & 1.573 \\
+Kagoshima 2022--23 & Observed & 606 & 606 & -- & -- & -- \\
+ & Linvill & 606 & 652 & 0.208 & 1.192 & 1.630 \\
+ & Piecewise linear & 606 & 546 & 0.342 & 1.107 & 1.496 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Phase-wise parameter changes}
+\label{sec:phasewise}
+
+\subsection{The model in Sunny, Balakrishnan and Kurths (2023)}
+
+The paper models global fossil-fuel CO$_2$ with a logistic equation whose growth rate, capacity and source term are constant within each growth period and change between periods:
+\begin{equation}
+  \frac{dN}{dt}=A_0(\lambda)+r(\lambda)N\left(1-\frac{N}{K(\lambda)}\right),\qquad
+  \frac{d\lambda}{dt}=\mu\lambda(1-\lambda),
+  \label{eq:sbk}
+\end{equation}
+\where{}
+\begin{itemize}
+  \item $N(t)$ is the modelled quantity at time $t$ (in the paper, the amount of fossil-fuel CO$_2$);
+  \item $A_0$ is a constant source term: growth that does not depend on $N$;
+  \item $r$ is the intrinsic growth rate per unit time;
+  \item $K$ is the carrying capacity, the level at which logistic growth stops;
+  \item $\lambda(t)$ runs from 0 to 1 and moves the system from one period to the next. Each parameter changes with it as $p(\lambda)=p_{\mathrm{old}}+\lambda\,(p_{\mathrm{new}}-p_{\mathrm{old}})$ for $p\in\{A_0,r,K\}$;
+  \item $\mu$ is the rate of that switch per unit time. Its solution is $\lambda(t)=\tfrac12[\tanh(\mu t/2)+1]$, a smooth step whose steepness is set by $\mu$, centred at $t=0$.
+\end{itemize}
+Within one period the parameters are fixed, and the solution is a tanh curve,
+\begin{equation}
+  N(t)=c_0+c\tanh\!\big[a\,(t-T_{\max})\big],
+  \label{eq:tanh-solution}
+\end{equation}
+\where{} $c_0$ is the midpoint between the period's two equilibria (the roots of $A_0+rN-rN^2/K=0$), $c$ is half the distance between them, $a=rc/K$ sets how quickly $N$ moves from one to the other, and $T_{\max}$ is the time of fastest change. The paper finds its periods from peaks in $dN/dt$ plotted against $N$, fits $A_0$, $r$ and $K$ in each, and joins the periods with the ramp $\lambda(t)$.
+
+\subsection{Applying it to bloom dates}
+
+We applied the same idea to bloom dates in two ways. First, we fitted the in-period tanh solution, Eq.~\eqref{eq:tanh-solution}, directly to bloom date. Second, we kept the linear temperature model and let its parameters change between periods through a logistic ramp:
+\begin{equation}
+  \begin{split}
+  D_t={}&\Big(\alpha_0+\textstyle\sum_j\lambda_j(t)\,\delta\alpha_j\Big)
+  +\Big(\tau_0+\textstyle\sum_j\lambda_j(t)\,\delta\tau_j\Big)\,u_t\\
+  &+\Big(\beta_0+\textstyle\sum_j\lambda_j(t)\,\delta\beta_j\Big)\,\tilde T_t+e_t,
+  \qquad \lambda_j(t)=1\big/\big(1+e^{-(t-m_j)/w_j}\big),
+  \end{split}
+  \label{eq:ramp}
+\end{equation}
+\where{}
+\begin{itemize}
+  \item $D_t$ is the bloom date in year $t$ and $e_t$ the error;
+  \item $u_t=(t-\bar t)/10$ is time in decades from the mean training year $\bar t$, and $\tilde T_t=T_t-\bar T$ is March temperature minus its training mean;
+  \item $\alpha_0$, $\tau_0$ and $\beta_0$ are the level, trend (days per decade) and temperature slope (days per $^\circ$C) of the first phase;
+  \item $\delta\alpha_j$, $\delta\tau_j$ and $\delta\beta_j$ are how much each of them changes at transition $j$;
+  \item $\lambda_j(t)$ is the $j$-th ramp. It rises from 0 to 1 and is exactly $\tfrac12$ at its midpoint year $m_j$; the width $w_j$ (years) sets how gradual the rise is, with 90\% of it taking place within $3w_j$ years either side of $m_j$. It plays the role of $\lambda$ in Eq.~\eqref{eq:sbk}, and $1/w_j$ that of $\mu$.
+\end{itemize}
+In our station series the year-to-year scatter is much larger than the trend, so no peaks of $dD/dt$ against $D$ are visible and the paper's way of finding periods cannot be used. We therefore searched over candidate midpoints and widths using training years only. All scores below are for held-out years.
+
+\subsection{Kyoto, 1881--2005}
+
+Kyoto has 118 years with both full-bloom date and observed March temperature. We fitted Eq.~\eqref{eq:ramp} with zero, one or two transitions (each phase at least 15 years; widths $w_j$ of 2--40 years) and trained through 1960, 1970, 1980 or 1990. The number of transitions and their $m_j$ and $w_j$ were chosen by the corrected Akaike criterion,
+\begin{equation}
+  \mathrm{AICc}=n\ln\!\Big(\frac{\mathrm{RSS}}{n}\Big)+2k+\frac{2k(k+1)}{n-k-1},
+  \label{eq:aicc}
+\end{equation}
+\where{} $n$ is the number of training years, RSS the residual sum of squares of the fit, and $k$ the number of fitted quantities: 3 regression coefficients plus 5 for each transition (three changes, a midpoint and a width). The lowest AICc wins.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Kyoto held-out RMSE (days) and predictive $R^2$ for Eq.~\eqref{eq:ramp} with 0, 1 or 2 transitions. AICc chose zero transitions at every cutoff. Test periods overlap.}
+\label{tab:kyoto-phase}
+\begin{tabular}{lrrrr}
+\toprule
+Training through & 1960 & 1970 & 1980 & 1990 \\
+Test years ($n$) & 45 & 35 & 25 & 15 \\
+\midrule
+No transition & 2.79 / 0.615 & 2.82 / 0.571 & 2.95 / 0.605 & 2.15 / 0.593 \\
+One transition & 4.26 / 0.103 & 2.93 / 0.538 & 2.94 / 0.609 & 4.73 / $-0.974$ \\
+Two transitions & 3.04 / 0.542 & 2.81 / 0.575 & 5.08 / $-0.170$ & 3.02 / 0.196 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/kyoto_phase_ramps.png}
+  \caption{Kyoto phase-wise temperature model, Eq.~\eqref{eq:ramp}. (a) Fits trained on 1881--1980 and their predictions for 1981--2005 (shaded). (b) The March-temperature slope implied by each fit; dotted lines mark the selected transition midpoints. (c) Held-out RMSE at each training cutoff. Allowing the slope to change reshapes it substantially in training years, but does not reduce held-out error consistently.}
+  \label{fig:kyoto-phase}
+\end{figure}
+
+The selected midpoints were often near 1896 and 1912--1918, but the second ramp's width jumped from 2 to 40 years between cutoffs, and the later-phase slopes ranged from $-4.96$ to $+1.52$ days/$^\circ$C. A constant slope of $-2.45$ to $-2.72$ days/$^\circ$C was best in 1960 and 1990 and within 0.02 days of the best in 1970 and 1980.
+
+\subsection{The tanh solution at 74 stations}
+
+We fitted the in-period tanh solution,
+\begin{equation}
+  D_{s,t}=c_{0,s}+c_s\tanh\!\big[a_s\,(u_t-T_{s})\big]+e_{s,t},\qquad u_t=(t-1990)/10,
+  \label{eq:tanh-stations}
+\end{equation}
+\where{} $u_t$ is time in decades from 1990, $c_{0,s}$ is the level halfway through the step (day of year, bounded to 0--220), $c_s$ is half the size of the step (days, bounded to $\pm100$; its sign gives the direction), $a_s$ is the steepness per decade (bounded to 0.005--8), and $T_s$ is the time of the step's midpoint in decades from 1990 (bounded to 15 decades before through 8 after). We fitted it by least squares from 18 starting points to each Somei-yoshino station with at least 25 training years (through 1990) and 10 test years (1991 onward), and compared it with a straight-line trend on the same years.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/tanh_station_holdout.png}
+  \caption{Tanh solution (Eq.~\ref{eq:tanh-stations}) versus a linear trend, trained through 1990. (a) Kyoto full bloom: the fitted tanh is a near step at 1989 and then stays flat (held-out RMSE 10.8 vs.\ 4.8 days). (b) Held-out RMSE at 74 stations per stage (log axes); most points lie above the line, so the tanh is usually worse.}
+  \label{fig:tanh-stations}
+\end{figure}
+
+Median held-out RMSE was 10.64 vs.\ 6.31 days for first bloom and 10.82 vs.\ 5.53 days for full bloom (tanh vs.\ linear); the tanh was better at 11/74 and 9/74 stations. Its steepness $a_s$ hit the upper bound at 70/74 and 68/74 stations, so the transition rate (the analogue of $\mu$) is not identified, and the flat level after the step is fixed by the curve's shape rather than by the data. Refitting with the steepness capped at 1 or 2 per decade made the held-out errors much larger (median 61--151 days), so the forecasts depend on the chosen bound.
+
+\subsection{Adding temperature to the phase curves}
+
+Next we added an annual March-temperature anomaly to one- and two-phase sigmoid curves (19 weather stations, separate fits per bloom stage and target taxon) and compared them with the station-specific March regression (Eq.~\ref{eq:march-station}). The curves are
+\begin{align}
+  \text{one phase:}\quad & D_t=g_1(t)+\gamma\,T'_t+e_t, \nonumber\\
+  \text{two phases:}\quad & D_t=\big[1-\lambda(t)\big]\,g_1(t)+\lambda(t)\,g_2(t)+\gamma\,T'_t+e_t,
+  \label{eq:sigmoid-temp}\\
+  & g_i(t)=c_{0i}+A_i\tanh\!\big[k_i\,(v_t-v_i)\big], \nonumber
+\end{align}
+\where{} $v_t$ is time in decades since the first training year, $g_i$ is the tanh curve of phase $i$ with level $c_{0i}$, half-step size $A_i$, steepness $k_i$ per decade and midpoint $v_i$, $\lambda(t)$ is the logistic ramp of Eq.~\eqref{eq:ramp} with midpoint at 40, 50 or 60\% of the training years and width 3, 8 or 15 years (chosen by AICc), $T'_t$ is the March temperature minus its linear trend over the training years, and $\gamma$ is the effect of that anomaly in days per $^\circ$C. The versions without temperature drop the $\gamma T'_t$ term.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth]{images/sigmoid_temperature_holdout.png}
+  \caption{Median held-out RMSE (log scale) for linear March regression and four phase-curve models (Eq.~\ref{eq:sigmoid-temp}), at three training cutoffs (28--36 station--stage--taxon groups per cutoff). Temperature improves both phase curves, but linear March has the lowest median error at every cutoff.}
+  \label{fig:sigmoid-temp}
+\end{figure}
+
+The temperature anomaly lowered median RMSE for every phase curve and cutoff (e.g.\ one sigmoid: 5.73 to 4.52 days with training through 1980). Linear March was still best (3.49, 3.18 and 4.08 days; predictive $R^2$ 0.462, 0.427 and 0.288). The two-phase curve with temperature beat it in only 5/28, 9/36 and 12/36 groups, and when trained through 1990 the phase curves extrapolated badly (median RMSE 21--50 days).
+
+\subsection{Transfer to an unseen station}
+
+Finally, we used the ramp model with pooled temperature and latitude, leaving out one whole station at a time within each target taxon (17 Somei-yoshino and 4 Ezo-yamazakura cohorts):
+\begin{equation}
+  D_{s,t}=\alpha_0+\beta_0\,\tilde T^{\mathrm{FM}}_{s,t}+\eta\,\tilde\varphi_s+\tau_0\,u_t
+  +\lambda(t)\big[\delta\alpha+\delta\tau\,u_t+\delta\beta\,\tilde T^{\mathrm{FM}}_{s,t}\big]+e_{s,t},
+  \label{eq:loso-ramp}
+\end{equation}
+\where{} $\tilde T^{\mathrm{FM}}_{s,t}$ is February--March temperature and $\tilde\varphi_s$ latitude, each minus its training mean, $u_t$ is time in decades from the mean training year, $\eta$ is the latitude effect in days per degree, $\lambda(t)$ is a single logistic ramp as in Eq.~\eqref{eq:ramp}, and the other symbols are as in Eq.~\eqref{eq:ramp}. All coefficients are shared by the training stations. Dropping the ramp gives the model with a linear year term, and dropping $\tau_0u_t$ as well gives the pooled baseline of Eq.~\eqref{eq:baselines}. The ramp's midpoint and width were chosen by an inner leave-one-station-out loop on the training stations only.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{images/loso_phase_ramp.png}
+  \caption{Leave-one-station-out RMSE of the phase-ramp model (Eq.~\ref{eq:loso-ramp}) minus (a) the pooled temperature--latitude model and (b) the same model with a linear year term; one point per held-out station--taxon cohort (21 per stage), black bars are medians. Against the trend model the gain is close to zero.}
+  \label{fig:loso-ramp}
+\end{figure}
+
+Median held-out RMSE was 4.28/4.86 days (first/full) for the ramp, 4.38/4.71 for pooled temperature plus latitude, and 4.24/4.66 with a linear year term added. Against the trend model the ramp won 11/21 folds for each stage, with median changes of $-0.01$ and $-0.07$ days. The Ezo-yamazakura cohorts transferred poorly under every model.
+
+\subsection{The paper's Algorithm 1 on the 1{,}200-year Kyoto record}
+\label{sec:alg1}
+
+The tests above replaced the paper's phase-finding step with a search over breakpoints. The long Kyoto chronology (785 full-bloom dates, 812--2010) is the one series in this project that resembles the paper's CO$_2$ curve, so we also ran Algorithm 1 as written. We smoothed the dates with a cubic smoothing spline (Eq.~\ref{eq:spline}), took $dD/dt$ from it, and placed phase boundaries at the local minima of $|dD/dt|$, so that each phase holds one peak of the rate of change, as in the paper. In each phase we fitted
+\begin{equation}
+  \frac{dD}{dt}=A_0+r\,D-\frac{r}{K}\,D^2,
+  \label{eq:alg1-quadratic}
+\end{equation}
+\where{} $D$ is the smoothed full-bloom day of year, $dD/dt$ its rate of change in days per year, and $A_0$, $r$ and $K$ are the source term, growth rate and capacity of Eq.~\eqref{eq:sbk}, here fitted as the three coefficients of a quadratic in $D$. When the quadratic has two real roots $D_\pm$, the phase solution is
+\begin{equation}
+  D(t)=c_0+h\tanh\!\big[k\,(t-T)\big],\qquad c_0=\tfrac12(D_++D_-),\quad h=\tfrac12(D_+-D_-),\quad k=\frac{r\,h}{K},
+  \label{eq:alg1-solution}
+\end{equation}
+\where{} $D_\pm$ are the phase's two equilibria (the dates at which $dD/dt=0$), $c_0$ is midway between them, $h$ is half their distance, $k$ is the rate per year at which the curve moves between them, and $T$ is the year of fastest change, chosen by least squares against the smoothed curve. When the quadratic has no real roots the solution has the same form with tan in place of tanh. Because the paper's smoothing level is a free choice, we repeated everything with smoothing scales of 30, 50, 100 and 150 years.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/kyoto_algorithm1_phases.png}
+  \caption{Algorithm 1 on the Aono Kyoto record. (a) Observed dates, the 100-year-scale smoothed curve and the stitched per-phase solutions (Eq.~\ref{eq:alg1-solution}; 21 phases). (b) The smoothed rate of change; dotted lines are phase boundaries. (c) Each phase's two equilibria $D_\pm$ drawn as step functions, as the paper does for $r$, $K$ and $A_0$. (d) Boundaries found at each smoothing scale.}
+  \label{fig:alg1-phases}
+\end{figure}
+
+The number of phases depends on the smoothing: 66, 50, 21 and 13 at the four scales. A boundary in the 1830s (1830--1837) appears at every scale, close to the descriptive 1850 split in Section~\ref{sec:kyoto}. The modern advance falls into phases 1833--1854, 1854--1913, 1913--1965 and 1965--2010 at the 100-year scale. The last phase's lower equilibrium, the date the curve would level off at, is 82.9, 93.9, 85.9 and 87.9 DOY at the four scales. At the 150-year scale, 1837--2010 is a single phase whose fastest change is at 2010, so the curve has not yet bent and its end point is an extrapolation.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/kyoto_algorithm1_phase_space.png}
+  \caption{(a) $dD/dt$ against $D$ at the 100-year scale (the paper's Fig.~8 view), with per-phase quadratics (Eq.~\ref{eq:alg1-quadratic}) for the modern phases. (b, c) Median quadratic $R^2$ and number of phases for 200 surrogates in which the dates were shuffled across the same years; vertical lines are the Kyoto values.}
+  \label{fig:alg1-space}
+\end{figure}
+
+Every phase's solution matches the smoothed curve almost exactly ($R^2\approx0.999$), and the quadratics fit the rate well (median $R^2$ 0.93 at 50 years, 0.96 at 100 years). Shuffled dates do the same: the surrogates give the same curve fit, median quadratic $R^2$ of 0.916--0.942 (50 years) and 0.923--0.953 (100 years), and 44--54 and 23--32 phases (central 95\%). At the 50-year scale Kyoto is indistinguishable from shuffled data. At the 100-year scale it has slightly fewer phases and slightly better quadratics than shuffled data, which is consistent with the one long-lived feature in the record, the modern advance. So a good per-phase fit is guaranteed by the method and is not evidence for logistic phases.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/kyoto_algorithm1_holdout.png}
+  \caption{Algorithm 1 run on 1850--1950 data only (thin lines: smoothed training curve), with the last phase's solution extrapolated to 1951--2010 (60 held-out years), compared with a straight-line trend fitted to 1851--1950.}
+  \label{fig:alg1-holdout}
+\end{figure}
+
+Run on data through 1950 only, the last training phase extrapolated to 1951--2010 with RMSE 5.5, 5.6 and 5.2 days at the 50-, 100- and 150-year scales (26.6 days at 30 years). A straight line fitted to 1851--1950 gave 5.0 days and the 1921--1950 mean 6.9 days. Every model is biased late because the advance sped up after 1950. We did not estimate the paper's ramp speed $\mu$ or its critical value: phases are joined as steps, and the smoothed curve contains no information on how fast the parameters switched.
+
+\subsection{What this shows}
+
+Dividing the record into phases with their own parameters improves in-sample fit, but did not improve prediction of later years or of unseen stations in any of the five tests. On the long Kyoto record, the phases that Algorithm 1 finds depend on the smoothing level and fit shuffled data just as well; the one boundary that is stable across scales, in the 1830s, marks the start of the modern advance. The paper's tipping analysis (a critical rate $\mu_c$ from Eq.~\eqref{eq:sbk}) was not attempted: the transition rate is not identified in our fits, and annual bloom date, unlike CO$_2$, is not an accumulating quantity: the restoring-force fits in Section~\ref{sec:physical} found almost no dependence of one year's date on the previous year's. These results do not show a regime shift or tipping point in flowering. Section~\ref{sec:chill} applies the same idea, a model whose parameters change from one piece to the next, with the pieces defined by winter temperature instead of by time.
+
+\section{Does a warm winter delay bloom?}
+\label{sec:chill}
+
+Cherry trees need a period of winter cold (chilling) before spring warmth can bring them into flower. If a winter is too warm, bloom can come later rather than earlier; Hsu, Yun and Kim (2023, Agric.\ For.\ Meteorol.\ 339, 109571) report this for Somei-yoshino at low latitudes in Japan. We tested it with a plan written down before any model was fitted. We ran it first on a 17-station pilot, then on all 81 stations with JMA daily weather and at least 20 Somei-yoshino seasons. We added the 64 stations without daily weather from JMA's download tool. The full set has 5,097 first-bloom seasons (1953--2024), and we used only years in which the observed tree was Somei-yoshino.
+
+The model is
+\begin{equation}
+  D_{s,t}=a_s+\beta_F F_{s,t}+\beta_1 W_{s,t}+\beta_2\max(0,\,W_{s,t}-\theta)+e_{s,t},
+  \label{eq:hinge}
+\end{equation}
+\where{}
+\begin{itemize}
+  \item $D_{s,t}$ is the first- or full-bloom date (day of year) at station $s$ in the bloom season of year $t$, and $e_{s,t}$ the error;
+  \item $a_s$ is a separate intercept for each station, which absorbs fixed differences between stations;
+  \item $F_{s,t}$ is the spring forcing temperature, the mean daily temperature over the 30 days ending on the station's average bloom day in the training years, and $\beta_F$ is its effect in days per $^\circ$C;
+  \item $W_{s,t}$ is the winter temperature, the mean of December (of year $t-1$) and January;
+  \item $\theta$ is the bend, the winter temperature at which the winter effect changes, chosen from 4--10\,$^\circ$C in steps of 0.25\,$^\circ$C;
+  \item $\beta_1$ is the effect of winter temperature below the bend and $\beta_1+\beta_2$ its effect above the bend, both in days per $^\circ$C. The term $\max(0,W-\theta)$ is zero in winters colder than $\theta$ and equals how much warmer than $\theta$ the winter was otherwise.
+\end{itemize}
+This is a two-piece model in the sense of Section~\ref{sec:phasewise}: the winter slope is $\beta_1$ in one piece and $\beta_1+\beta_2$ in the other. The pieces are ranges of winter temperature, not periods of time, and the switch is a sharp bend rather than the paper's logistic ramp. We compared it with three alternatives:
+\begin{itemize}
+  \item \textbf{Forcing only:} $D_{s,t}=a_s+\beta_F F_{s,t}+e_{s,t}$.
+  \item \textbf{Straight line:} $D_{s,t}=a_s+\beta_F F_{s,t}+\beta_1 W_{s,t}+e_{s,t}$.
+  \item \textbf{Chill--forcing:} bloom on the first day $d$ with $\sum_{d'=\text{1 Feb}}^{d}\max(0,\,T_{s,d'}-5)\ge R_{s,t}$, with requirement $R_{s,t}=k_s\,e^{-c\,\mathrm{CD}_{s,t}}$. Here $T_{s,d'}$ is the daily mean temperature, $\mathrm{CD}_{s,t}$ is the number of chill days (daily mean between 0 and 7.2\,$^\circ$C) from November to February, $k_s$ is the station's requirement after a winter with no chill days and $c$ is the fractional fall in the requirement per chill day.
+\end{itemize}
+The main test holds out each station's warmest 20\% of winters.
+
+Fitted separately at each station, a warmer winter delays bloom at all 22 stations with mean winter temperature of at least 7\,$^\circ$C. It advances bloom at all 20 stations below 3\,$^\circ$C (Figure~\ref{fig:chill}a). Pooled, bloom moves slightly earlier as winters warm up to about 7.5\,$^\circ$C, then later by almost 3 days per degree (Figure~\ref{fig:chill}b). On held-out warm winters, adding the bend cuts the median error at warm stations by about one day for first bloom and 1.4 days for full bloom, without hurting cold stations (Figure~\ref{fig:chill}c, Table~\ref{tab:chill}). A single straight-line winter term does badly the other way: on held-out cold winters it adds 0.8--1.5 days of error at cold stations. Splitting stations at weather-station moves and instrument changes leaves these results unchanged, and so does letting spring temperature act through a curve (a cubic in $F$) instead of a straight line: the bend stays at 7.5/7.0\,$^\circ$C and the warm-station gain at 0.9/1.4 days. The location of the bend depends more on the three subtropical island stations (Hachijojima, Miyakejima, Tanegashima). Without them it moves to 5.75\,$^\circ$C (5.25--7.0) for first bloom and 6.0\,$^\circ$C (5.0--7.0) for full bloom, the slope above it is gentler (+1.3/+1.8 days per degree), and the warm-station gain is 0.8/1.2 days. The bend is therefore real, but its position is known only to within about 6--7.5\,$^\circ$C.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/chill_threshold_full.png}
+  \caption{Winter temperature and Somei-yoshino first bloom at 81 stations. (a) Effect of December--January temperature on bloom date at each station, with 95\% intervals, against the station's mean winter temperature. A straight line through the station effects crosses zero at 3.8\,$^\circ$C, below the bend, because the effects stay flat until about 4\,$^\circ$C. (b) Bloom date after removing station and spring-temperature effects, with the fitted bend (Eq.~\ref{eq:hinge}); shading is the 95\% station-bootstrap interval for $\theta$. (c) Held-out error on each warm station's warmest 20\% of winters.}
+  \label{fig:chill}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Bent-line model (Eq.~\ref{eq:hinge}) on 81 stations. Intervals are 95\% from 2,000 station bootstraps. RMSE values are medians on each station's warmest 20\% of winters, held out; ``change'' is the median paired difference from the forcing-only model (negative is better).}
+\label{tab:chill}
+\begin{tabular}{lrr}
+\toprule
+ & First bloom & Full bloom \\
+\midrule
+Bend $\theta$ ($^\circ$C) & 7.5 (5.5--8.0) & 7.0 (5.25--7.75) \\
+Slope below / above bend, $\beta_1$ / $\beta_1+\beta_2$ (days per $^\circ$C) & $-0.26$ / $+2.83$ & $-0.22$ / $+2.79$ \\
+Warm stations: RMSE forcing only $\to$ bent line (days) & 4.33 $\to$ 3.37 & 4.44 $\to$ 2.91 \\
+Warm stations: change (days) & $-1.05$ ($-1.26$, $-0.55$) & $-1.40$ ($-1.99$, $-1.26$) \\
+Warm stations improved & 19 of 22 & 22 of 23 \\
+Cold stations: change (days) & $-0.14$ & $-0.09$ \\
+Split at station moves: $\theta$ / warm change & 7.0 / $-1.00$ & 7.0 / $-1.45$ \\
+Cubic in spring temperature: $\theta$ / warm change & 7.5 / $-0.93$ & 7.0 / $-1.42$ \\
+Without 3 island stations: $\theta$ / warm change & 5.75 / $-0.76$ & 6.0 / $-1.20$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The last three rows were added as checks after the main results. Warm winters often come before warm springs, so the winter effect is estimated alongside spring temperature, not apart from it. Chill days are counted from daily means, not hourly temperatures. Within these limits, it is the one change to a linear spring-temperature model in this report that consistently improved held-out predictions.
+
+\subsection{Has winter warming already slowed the advance?}
+\label{sec:chill-cancel}
+
+If warm winters delay bloom, then as winters at warm stations rise past the bend, part of the advance brought by spring warming should be taken back. Winters above the bend have become common there. At the median station with a winter mean of at least 7\,$^\circ$C, 35\% of winters were above 7.5\,$^\circ$C in 1953--1987 and 78\% in 1988--2024; at colder stations the share stayed at zero (Figure~\ref{fig:chill-cancel}a, b).
+
+We fixed the test before fitting. For each station we computed the trend in the part of bloom date that spring temperature does not explain, using the forcing-only model fitted to all seasons. If winter warming is pulling bloom later, this leftover trend should be positive at warm stations and not at cold ones, and it should vanish once the bend is added. We then split each station's trend with the fitted bent-line model:
+\begin{equation}
+  \underbrace{\mathrm{tr}(D_s)}_{\text{observed}}=\underbrace{\beta_F\,\mathrm{tr}(F_s)}_{\text{spring part}}+\underbrace{\mathrm{tr}\big(\beta_1W_s+\beta_2\max(0,W_s-\theta)\big)}_{\text{winter part}}+\underbrace{\mathrm{tr}(e_s)}_{\text{not explained}},
+  \label{eq:trend-split}
+\end{equation}
+\where{} $\mathrm{tr}(\cdot)$ is the least-squares linear trend of a station's yearly series in days per decade, and the symbols are those of Eq.~\eqref{eq:hinge}. Warm stations are those with mean winter temperature $W$ of at least 7\,$^\circ$C and cold stations those below 3\,$^\circ$C.
+
+All three expectations hold, for both stages (Table~\ref{tab:chill-cancel}). The leftover trend is $+0.20$ days per decade at warm stations for first bloom and $+0.33$ for full bloom (positive at 19 of 22 and 20 of 23 stations), against $-0.32$ and $-0.63$ at cold stations; with the bend in the model it falls to about zero. Splitting each station's trend, spring warming moved bloom at warm stations 1.1--1.2 days per decade earlier and winter warming took back 0.2--0.4 of those days, about a fifth to a third (Figure~\ref{fig:chill-cancel}c). The results are the same without the three island stations.
+
+The observed trends alone do not show this. Spring warmed more at warm stations, so their bloom advanced about as fast as at cold stations ($-0.76$ against $-1.07$ days per decade for first bloom; the difference is not clear). The winter effect appears only when the trend is split. Cold stations also advanced slightly faster than spring warming explains, and the bend does not account for that part. As in Section~\ref{sec:chill}, these are associations within the fitted model; urban warming, tree ageing and observer changes are not separated.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Trends in bloom date at warm (winter mean $\ge7\,^\circ$C) and cold ($<3\,^\circ$C) stations, days per decade, first / full bloom, split as in Eq.~\eqref{eq:trend-split}. Medians across stations; 95\% intervals from 2,000 station bootstraps.}
+\label{tab:chill-cancel}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+ & Warm stations (22 / 23) & Cold stations (20) \\
+\midrule
+Observed trend & $-0.76$ / $-0.64$ & $-1.07$ / $-1.28$ \\
+Spring-warming part & $-1.17$ / $-1.07$ & $-0.71$ / $-0.57$ \\
+Winter-warming part & $+0.23$ / $+0.40$ & $-0.04$ / $-0.03$ \\
+Not explained by spring temperature & $+0.20$ ($0.13$, $0.50$) / $+0.33$ ($0.14$, $0.68$) & $-0.32$ / $-0.63$ \\
+Not explained by spring temperature and the bend & $-0.03$ / $+0.01$ & $-0.26$ / $-0.55$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{images/winter_cancel.png}
+  \caption{Winter warming and the bloom trend, first bloom. (a, b) Share of winters with a December--January mean above the 7.5\,$^\circ$C bend at each station, 1953--1987 and 1988--2024. (c) Bloom trend at cold and warm stations split into spring- and winter-warming parts (medians, 95\% intervals). (d) Trend in bloom date not explained by spring temperature at each station, against the station's mean winter temperature.}
+  \label{fig:chill-cancel}
+\end{figure}
+
+\subsection{What further warming would do}
+
+To see what the bend implies, we raised every daily temperature by $\Delta=1$, 2 or 3\,$^\circ$C, so that both $F$ and $W$ rise by $\Delta$, and predicted each station's mean change in bloom date,
+\begin{equation}
+  \Delta D_s=\frac{1}{n_s}\sum_{t}\Big[\hat D_{s,t}(F_{s,t}+\Delta,\,W_{s,t}+\Delta)-\hat D_{s,t}(F_{s,t},\,W_{s,t})\Big],
+  \label{eq:whatif}
+\end{equation}
+\where{} $\hat D_{s,t}(F,W)$ is the bloom date predicted by Eq.~\eqref{eq:hinge} (or by the forcing-only model) for spring temperature $F$ and winter temperature $W$, and $n_s$ is the station's number of seasons (Figure~\ref{fig:chill-whatif}). Without the bend, every station would bloom 3.3, 6.6 and 9.9 days earlier for first bloom. With it, cold stations come out about the same (3.6, 7.2 and 10.8 days earlier), but at warm stations the advance shrinks: at +2\,$^\circ$C the five warmest stations (the three islands, Shiomizumaki and Kagoshima) bloom only 1.0--1.4 days earlier, and the intervals do not rule out no change. No station is predicted to bloom later. Across all stations the median change at +3\,$^\circ$C is $-7.5$ days with the bend against $-9.9$ without it (full bloom: $-5.8$ against $-9.2$). This is what the fitted model implies, not a forecast: warming is applied evenly through the season, the spring window stays where it is, and at the warmest stations most winters warmed by 2--3\,$^\circ$C are warmer than any winter in the record.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/winter_whatif.png}
+  \caption{Predicted change in first-bloom date if every daily temperature rose by 1, 2 or 3\,$^\circ$C (Eq.~\ref{eq:whatif}). (a) Change at each station against its present winter temperature, with the bend (dots) and with spring warming only (dashed lines); hollow dots mark stations where most warmed winters lie beyond any observed. (b) Change at +2\,$^\circ$C with the bend, by station.}
+  \label{fig:chill-whatif}
+\end{figure}
+
+\section{Has bloom become more sensitive to spring warmth?}
+\label{sec:sensitivity}
+
+The models so far assume that a degree of spring warmth moves bloom by the same number of days in every decade. To check this, we cut 1953--2022 into fourteen five-year pieces (1953--57, 1958--62, \ldots, 2018--22) and estimated the response separately in each piece:
+\begin{equation}
+  D_{s,t}=a_{s,p}+\beta_{p}\,F_{s,t}+e_{s,t},\qquad t\in\text{piece }p,
+  \label{eq:piece}
+\end{equation}
+\where{} $p$ indexes the five-year pieces, $a_{s,p}$ is a separate intercept for each station within the piece, $F_{s,t}$ is the spring forcing temperature of Eq.~\eqref{eq:hinge}, and $\beta_p$ is the response in piece $p$, in days of bloom change per $^\circ$C (negative means warmth brings bloom earlier). Because each station has its own intercept within a piece, only year-to-year differences inside the five years are used, so the long-term trend in both temperature and bloom does not enter. A station enters a piece if it has at least three seasons in it. We pooled the 81 Somei-yoshino stations into the same groups as in Section~\ref{sec:chill}: warm (winter mean $\ge7\,^\circ$C, 22--23 stations), cold ($<3\,^\circ$C, 20) and the rest. We then fitted a trend across the fourteen pieces,
+\begin{equation}
+  \beta_p=\beta^{*}+\kappa\,\frac{m_p-\bar m}{10}+\epsilon_p,
+  \label{eq:piece-trend}
+\end{equation}
+\where{} $m_p$ is the middle year of piece $p$, $\bar m$ their weighted mean, $\beta^{*}$ the average response, and $\kappa$ the change in response per decade, in days per $^\circ$C per decade (negative means a degree of warmth moves bloom further over time). The fit is weighted by how precisely each $\beta_p$ is estimated. Before running it we expected the response to weaken at warm stations as winters there warmed, with intervals from 2,000 station bootstraps.
+
+The opposite happened (Figure~\ref{fig:sensitivity}, Table~\ref{tab:sensitivity}). In every group the response became stronger: $\kappa$ is about $-0.1$ to $-0.2$ days per $^\circ$C per decade, from roughly 3 days earlier per degree in the 1950s to roughly 4 by the 2010s. The intervals exclude zero for warm and cold stations in both stages. Pieces of four and six years give the same direction in every group, though at warm stations the intervals then include zero. A fixed spring window drifts relative to bloom as bloom moves earlier, so we also re-centred the window on each piece's own mean bloom date. This gives the same result. Single pieces vary a lot, from about $-1$ to $-6$ days per degree (1978--82 and 2013--17 are unusually strong), so the trend across pieces is the result, not any one piece.
+
+The warm and cold stations differ only for full bloom. There the warm stations strengthened less ($-0.13$ against $-0.21$ days per $^\circ$C per decade). Once winter temperature and the bend of Section~\ref{sec:chill} are added to each piece's model (the $W$ terms of Eq.~\ref{eq:hinge}, with $\theta$ fixed at 7.5\,$^\circ$C for first and 7.0\,$^\circ$C for full bloom), the warm-station trend for full bloom is no longer distinguishable from zero ($+0.06$), while the cold-station trend is unchanged. This fits Section~\ref{sec:chill-cancel}: at warm stations, winter warming works against the effect of spring warming. For first bloom, warm and cold stations strengthened alike with or without the winter terms.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Change $\kappa$ (Eq.~\ref{eq:piece-trend}) in the response of bloom to spring temperature across pieces, days per $^\circ$C per decade (negative: a degree of warmth now moves bloom further), first / full bloom. 95\% intervals from 2,000 station bootstraps.}
+\label{tab:sensitivity}
+\begin{tabular}{lrrr}
+\toprule
+ & Warm stations & Other stations & Cold stations \\
+\midrule
+Five-year pieces & $-0.21$ / $-0.13$ & $-0.17$ / $-0.10$ & $-0.17$ / $-0.21$ \\
+\quad 95\% interval, first bloom & ($-0.31$, $-0.09$) & ($-0.21$, $-0.13$) & ($-0.26$, $-0.09$) \\
+\quad 95\% interval, full bloom & ($-0.22$, $-0.01$) & ($-0.15$, $-0.06$) & ($-0.29$, $-0.15$) \\
+Four-year pieces & $-0.08$ / $-0.06$ & $-0.06$ / $-0.04$ & $-0.10$ / $-0.17$ \\
+Six-year pieces & $-0.13$ / $-0.10$ & $-0.14$ / $-0.16$ & $-0.27$ / $-0.35$ \\
+Window re-centred in each piece & $-0.20$ / $-0.15$ & $-0.19$ / $-0.16$ & $-0.24$ / $-0.28$ \\
+With winter temperature and bend & $-0.16$ / $+0.06$ & $-0.16$ / $-0.10$ & $-0.17$ / $-0.21$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/window_sensitivity.png}
+  \caption{Response of bloom to spring temperature in five-year pieces. (a, b) Days of bloom change per $^\circ$C in each piece ($\beta_p$, Eq.~\ref{eq:piece}) at warm and cold stations (points, 95\% intervals), in sliding five-year windows (thin lines, including the other stations) and the trend across pieces (dashed). (c) Trend across pieces per decade ($\kappa$) for four-, five- and six-year pieces and with the spring window re-centred in each piece.}
+  \label{fig:sensitivity}
+\end{figure}
+
+\subsection{What could explain the stronger response?}
+\label{sec:sensitivity-why}
+
+To test an explanation, we built a simple bloom model, used it to produce a bloom date for every station and season from that season's daily temperatures, and passed these dates through exactly the same five-year analysis as the observed dates. An explanation works if the model's dates show the same strengthening. Each test was fixed before running, with 2,000 station bootstraps (Figure~\ref{fig:sensitivity-explanations}). Averaged over the three station groups, the observed trend is $-0.18$ ($-0.23$ to $-0.13$) days per $^\circ$C per decade for first bloom and $-0.15$ ($-0.19$ to $-0.10$) for full bloom. The models all predict bloom on the first day $d$ on which
+\begin{equation}
+  \sum_{d'=\text{1 Feb}}^{d} f(T_{s,d'})\;\ge\;R_{s,t},
+  \label{eq:emulator}
+\end{equation}
+\where{} $T_{s,d'}$ is the daily mean temperature at station $s$ on day $d'$, $f(T)$ is the daily rate of development at temperature $T$, and $R_{s,t}$ is the amount of development needed for bloom in that season. The models below differ only in $f$ and $R$.
+
+\paragraph{A fixed heat requirement.} In the simplest model, $f(T)=\max(0,\,T-5)$ and $R_{s,t}=R_s$, a fixed amount for each station (its mean accumulated warmth at bloom). As bloom moves earlier it falls on cooler days, which strengthens the response, but the whole spring has also warmed, which weakens it. In the model the second effect wins: its dates give $+0.02$ ($-0.02$ to $+0.06$) for first bloom and $+0.09$ ($0.04$ to $0.13$) for full bloom, no change or a weaker response rather than a stronger one. Working the same model out as a formula gives the same direction. If every day warms by 1\,$^\circ$C, bloom moves by
+\begin{equation}
+  S=-\frac{D-t_0}{T(D)-T_b},
+  \label{eq:heatsum-formula}
+\end{equation}
+\where{} $D$ is the mean bloom day in the piece, $t_0$ is February~1, $T(D)$ is the mean temperature on the bloom day (from the piece's smoothed daily temperature curve), and $T_b=5\,^\circ$C is the base temperature: a longer accumulation period or a cooler bloom day makes bloom more sensitive. This formula expects a response of 6--18 days per degree, instead of the observed 3--4.
+
+\paragraph{A requirement that depends on winter chill.} The amount of warmth a tree needs is usually thought to fall after a colder winter. With the same $f(T)$, we let
+\begin{equation}
+  R_{s,t}=a_s+g\,\mathrm{CD}_{s,t},
+  \label{eq:chill-requirement}
+\end{equation}
+\where{} $a_s$ is the station's requirement after a winter without chill days, $\mathrm{CD}_{s,t}$ is the number of chill days (daily mean between 0 and 7.2\,$^\circ$C, November to February) in that winter, and $g$ is the change in requirement per chill day, in degree-days, fitted for each station group. This holds clearly in our data: each extra chill day lowers the warmth needed by 1.4 (first bloom) to 1.8 (full bloom) degree-days ($g=-1.4$ to $-1.8$), most at warm stations (2.4--3.2) and least at cold ones (0.3). The chill-dependent model also fits bloom dates better than the fixed one (in-sample error 3.4 against 4.4 days). Chill days fell at warm stations by 2.6 per decade but rose at cold stations by 1.2, because warming moves cold-station winter days up into the chill range. For full bloom the chill model removes the weakening that the fixed model expects ($-0.04$, $-0.08$ to $0.00$; difference from the fixed model $-0.12$, $-0.16$ to $-0.09$), most clearly at warm stations, which matches the effect of winter temperature in Table~\ref{tab:sensitivity}. It does not produce the strengthening, and for first bloom it changes nothing ($+0.01$).
+
+\paragraph{Day length and the shape of the temperature response.} Weighting warmth by day length, $f(T)=\max(0,\,T-5)\,L/12$, where $L$ is the day length in hours computed from the station's latitude and the date, leaves the chill model's result almost unchanged ($+0.01$ and $-0.03$). Replacing the straight-line response above 5\,$^\circ$C with the S-shaped curve used in several phenology models,
+\begin{equation}
+  f(T)=\frac{28.4}{1+\exp[-0.185\,(T-18.4)]},
+  \label{eq:sigmoid-rate}
+\end{equation}
+\where{} 28.4 is the maximum daily rate, 18.4\,$^\circ$C the temperature at half that rate and 0.185 per $^\circ$C the steepness, comes closest ($-0.03$, $-0.07$ to $0.01$, and $-0.05$, $-0.09$ to $-0.02$), but this is at most about a third of the observed trend. A base temperature of 0\,$^\circ$C, $f(T)=\max(0,T)$, gives $+0.02$ and $-0.03$.
+
+\paragraph{Temperature measurement.} Dropping every five-year piece in which a station's temperature record has a break or the station moved (2\% of station-seasons) leaves the trend unchanged ($-0.18$ and $-0.15$). Noise in a station's own temperature makes the response look weaker than it is; replacing each station's $F_{s,t}$ by the average $F$ of the other stations in its group that season removes this, and the trend becomes slightly stronger ($-0.21$ and $-0.19$), not weaker. Spring temperature also varied less from year to year within recent pieces, which with a fixed amount of noise would make the response look weaker, not stronger.
+
+The stronger response is therefore not a product of how temperature was measured, and none of the heat-sum models we tried reproduces it. Winter chill accounts for the smaller strengthening at warm stations for full bloom, but not for the strengthening itself. Our data hold no record of how bloom itself has been observed over the decades, such as replaced or ageing specimen trees or changes in observers' criteria, so these remain possible causes that we could not test.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/sensitivity_explanations.png}
+  \caption{Trend in the response of bloom to spring temperature across five-year pieces, averaged over warm, other and cold stations. Black: observed dates, also without pieces holding a station-record break and with spring temperature taken from the other stations in the group. Orange and blue: the same analysis on bloom dates produced by heat-sum models (Eq.~\ref{eq:emulator}) with a fixed requirement, a requirement that falls with winter chill, and that model with day length added, an S-shaped temperature response or a base temperature of 0\,$^\circ$C. Shading: observed 95\% interval; bars: 95\% station-bootstrap intervals.}
+  \label{fig:sensitivity-explanations}
+\end{figure}
+
+\section{Does the Kuroshio matter beyond air temperature?}
+\label{sec:kuroshio}
+
+The Kuroshio current runs along Japan's Pacific coast. In some years it swings far south off Tokai (a ``large meander''), most recently from 2017 to 2025, which changes coastal sea temperatures. We asked whether its path explains anything about bloom dates once local air temperature is in the model. We used JMA's monthly record of the southernmost latitude of the current off Tokai (1961--2025). Before looking at the data we chose nine stations on the open Pacific coast and the Izu islands along the current's path (Shiomizumaki, Owase, Hamamatsu, Shizuoka, Oshima, Miyakejima, Hachijojima, Tateyama and Choshi) and compared them with all other stations. We required a clear effect in both stages and better held-out predictions at most of the nine stations. The test is
+\begin{equation}
+  \bar e^{\,\mathrm{coast}}_t-\bar e^{\,\mathrm{other}}_t=\alpha+\kappa_K\,K_t+\nu_t,\qquad
+  K_t=-\frac{\ell_t-\bar\ell}{\mathrm{sd}(\ell)},
+  \label{eq:kuroshio}
+\end{equation}
+\where{} $\bar e^{\,\mathrm{coast}}_t$ and $\bar e^{\,\mathrm{other}}_t$ are the mean residuals of the bent-line model (Eq.~\ref{eq:hinge}) in bloom season $t$ at the nine coastal stations and at all other stations, so that their difference removes years that are early or late everywhere; $\ell_t$ is the southernmost latitude of the current, averaged over December to March of that season, and $\bar\ell$ and $\mathrm{sd}(\ell)$ are its mean and standard deviation over the seasons; $K_t$ is the standardized Kuroshio index, larger when the current runs further south; $\kappa_K$ is the change in the coastal-minus-other difference per standard deviation of the index, in days; $\alpha$ is a constant and $\nu_t$ the error. Intervals come from a moving-block bootstrap over seasons (blocks of five). For the held-out test, the term $\kappa_K K_t$ is added to Eq.~\eqref{eq:hinge} for the coastal stations only.
+
+The current's path adds no clear information (Figure~\ref{fig:kuroshio}). In winters when the current runs further south, the coastal stations bloom slightly later relative to the rest: $\kappa_K=+0.27$ days per standard deviation of the index for first bloom ($-0.18$ to $+0.57$) and $+0.48$ for full bloom ($-0.02$ to $+0.83$), with 45 seasons. Both intervals include zero. Adding the Kuroshio term improved predictions for 2001--2024 at all eight coastal stations with test seasons, by a median of 0.2 days, and versions of the index shifted out of step with the real years did this well only 2\% of the time. All the estimates point the same way, and the full-bloom effect is clearer for the official meander winters (1.1 days later, 0.07--2.2) and for a wider set of 14 coastal stations. Air temperature at the coastal stations hardly changes with the current's path (about 0.1\,$^\circ$C per standard deviation), so any effect does not appear to come through the temperatures already in the model. With about six meander episodes in the record, effects smaller than about half a day to a day per standard deviation cannot be resolved.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/kuroshio_residual_test.png}
+  \caption{The Kuroshio and bloom at Pacific-coast stations. (a) Southernmost latitude of the current off Tokai, December--March mean; grey bands are JMA's large-meander periods. (b) Bloom date not explained by the bent-line model at the nine coastal stations minus all other stations, one point per season, against the Kuroshio index (Eq.~\ref{eq:kuroshio}). (c) Held-out improvement from the Kuroshio term (vertical lines) compared with indices shifted out of step with the real years.}
+  \label{fig:kuroshio}
+\end{figure}
+
+\section{Summary}
+
+The evidence differs by question. The Kyoto chronology describes long-term change. Observed March temperature gives a station-specific association with modest predictive skill.
+
+Overall, full bloom is earlier in both the historical Kyoto record and the modern station network, and the advance is similar across latitudes. Most of the year-to-year variation is shared across the network and follows February--March temperature. Kyoto bloom timing is also linked to March temperature, while bloom duration responds differently across regions: duration trends and the duration response to temperature both become more negative further north, and the thermal models do not reproduce this pattern. Across the models tested, the best-supported predictive approach is ordinary linear regression using observed temperature; the thermal-sum, dynamical and phase-wise parameter models did not improve consistently on it, and daily-temperature models that did well at their own stations did not carry over to unseen ones. No single regression specification wins every stage and validation task.
+
+For Kyoto, the March-temperature regression is the clearest single-station result: its 47-year expanding holdout has RMSE 2.52 days and predictive $R^2=0.693$. In the matched comparison with the shared process laws, the chronological station-specific February--March linear baseline has median RMSE 3.41/3.83 days and median predictive $R^2=0.554/0.315$ for first/full bloom. For an unseen station, the best-scoring baseline tested is pooled February--March temperature plus latitude, with LOSO median RMSE 4.46/4.90 days and predictive $R^2=0.363/0.135$. The calibrated degree-day model scores worse: chronological RMSE 5.99/6.01 days and $R^2=-0.482/-0.794$; LOSO RMSE 16.33/16.89 days and $R^2=-8.467/-10.916$.
+
+A separate station-specific window comparison further shows stage dependence: February--March has slightly lower median first-bloom RMSE (3.52 vs. 3.63 days; predictive $R^2=0.491$ vs. 0.427), while March has lower median full-bloom RMSE (3.49 vs. 3.82 days; predictive $R^2=0.366$ vs. 0.295). Thus the overall conclusion is a strong, simple linear-regression baseline whose predictor depends on the validation task, rather than one universal model.
+
+The project found neither a limit cycle nor a tipping point. Phase paths change shape with the smoother, the candidate periods are weak and move with the detrending, no period survives a test that allows for persistence and multiple testing, and periodic terms rarely improve held-out predictions.
+
+The one addition that did improve held-out predictions is a bend in the effect of winter temperature (Section~\ref{sec:chill}): above a December--January mean of about 6--7.5\,$^\circ$C, warmer winters delay Somei-yoshino bloom, and modelling this cuts the error on the warmest winters at warm stations by 0.8--1.4 days. Winters above the bend have become common at warm stations since the late 1980s, and they have already taken back 0.2--0.4 of the 1.1--1.2 days per decade by which spring warming advanced bloom there; under further warming the model expects the advance at these stations to slow towards zero without reversing. Estimated in five-year pieces, the response of bloom to spring temperature has strengthened by about 0.1--0.2 days per $^\circ$C per decade in every station group (Section~\ref{sec:sensitivity}); for full bloom at warm stations this disappears once winter temperature is in the model, a fixed heat sum expects the response to weaken rather than strengthen, and a requirement that falls with winter chill removes that weakening but does not produce the strengthening; day length, an S-shaped temperature response and temperature-measurement problems do not explain it either. Bloom lasts longer after a warm late winter and early spring at mild-winter stations and is shorter when the days after first bloom are warm. The Kuroshio's path adds no clear information beyond air temperature, though its estimated effect points consistently towards slightly later bloom on the Pacific coast in meander winters.
+
+\section{Limitations and next data}
+
+The historical Kyoto chronology comes from one site, modern station coverage is uneven, and species labels are incomplete. Stations also share regional climate. Confidence intervals and held-out scores describe only the samples and splits we used, so serial, spatial and measurement uncertainty remain. The phase plots and period scans use records of 50--73 years, which cannot establish cycles of several decades. The three hourly seasons only test feasibility and cannot give cultivar thresholds. The winter bend in Section~\ref{sec:chill} uses daily means and one cultivar; the position of the bend depends on three subtropical island stations. Chill portions or a Dynamic Model would need longer hourly records and cultivar information. The warming scenarios in Section~\ref{sec:chill} apply the same rise to every day and go beyond the warmest observed winters at the warmest stations. The five-year pieces in Section~\ref{sec:sensitivity} each contain little temperature variation, so single pieces are noisy and only the trend across them is interpreted; changes in how bloom has been observed, such as replaced specimen trees, have no record in our data and could not be tested. The Kuroshio test has about six meander episodes, so only effects of roughly half a day to a day per standard deviation could be detected; sea-surface temperature near each station was not used.
+
+\appendix
+
+\section{Notation}
+\label{app:notation}
+
+The symbols below are used in more than one section. Symbols that appear in a single equation are defined directly under it.
+
+\begin{longtable}{p{0.15\textwidth}p{0.52\textwidth}p{0.23\textwidth}}
+\toprule
+Symbol & Meaning & Units \\
+\midrule
+\endhead
+$s$, $t$, $y$ & Station; year (or bloom season, which runs from November of year $t-1$ to May of year $t$); calendar year & -- \\
+$d$, $d'$ & Day of the season & day \\
+$D_{s,t}$ & Bloom date (first or full bloom, modelled separately) at station $s$ in year $t$, on a 365-day scale & day of year \\
+$\hat D$ & Predicted bloom date & day of year \\
+$\mathrm{Dur}_{s,t}$ & Bloom duration, full-bloom date minus first-bloom date & days \\
+$T_{s,d}$ & Daily mean temperature at station $s$ on day $d$ & $^\circ$C \\
+$T^{\mathrm{Mar}}$, $T^{\mathrm{FM}}$ & Mean March temperature; mean February--March temperature & $^\circ$C \\
+$F_{s,t}$ & Spring forcing temperature: mean over the 30 days ending on the station's average bloom day & $^\circ$C \\
+$W_{s,t}$ & Winter temperature: mean of December and January & $^\circ$C \\
+$\theta$ & Bend in the effect of winter temperature (Eq.~\ref{eq:hinge}) & $^\circ$C \\
+$\mathrm{CD}_{s,t}$ & Chill days: days from November to February with daily mean between 0 and 7.2\,$^\circ$C & days \\
+$\varphi_s$ & Station latitude & degrees north \\
+$a_s$ & Intercept for station $s$ & day of year \\
+$e$, $\varepsilon$, $\eta$, $\nu$ & Errors (what a model leaves unexplained) & as the outcome \\
+$R(T)$, $f(T)$ & Daily development rate at temperature $T$ & per day \\
+$H_s$, $R_{s,t}$ & Development needed for bloom at station $s$ (in season $t$) & accumulated rate \\
+$T_b$ & Base temperature below which no development is counted & $^\circ$C \\
+$\lambda(t)$, $\lambda_j(t)$ & Logistic ramp from 0 to 1 that moves model parameters from one phase to the next & -- \\
+$m_j$, $w_j$ & Midpoint and width of ramp $j$ & year; years \\
+$u_t$ & Time in decades from a reference year & decades \\
+$\beta_p$, $\kappa$ & Response to spring temperature in five-year piece $p$; its change per decade & days/$^\circ$C; days/$^\circ$C/decade \\
+$K_t$ & Standardized Kuroshio index, larger when the current runs further south & standard deviations \\
+$y_i$, $\hat y_i$ & Observed and predicted held-out values (Eq.~\ref{eq:scores}) & day of year \\
+\bottomrule
+\end{longtable}
+
+\section{Extra network figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{images/histogram_full_trends.png}
+  \caption{Distribution of full-bloom trends from the broader supplied table, after excluding Taiwan and Kurile cherry and the documented Kutchan species change (90 stations with at least 15 dates). This is not the 73-station, 1961--2010 common-window sample of Section~\ref{sec:network}.}
+  \label{fig:all-trends-supplement}
+\end{figure}
+
+\end{document}
