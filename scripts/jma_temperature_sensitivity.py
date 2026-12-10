@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 # --- 1. Load canonical station-year weather data ---
-weather_file = os.environ.get('WEATHER_FILE', 'data/station_year_weather.csv')
+weather_file = os.environ.get('WEATHER_FILE', 'data/station_year_weather_jma.csv')
 df_merged = pd.read_csv(weather_file)
 df_merged = df_merged[df_merged['Main_Analysis_Eligible']].copy()
 
@@ -78,9 +78,10 @@ axes[1].legend()
 plt.tight_layout()
 plt.savefig('plots/temperature_sensitivity.png', dpi=300)
 suffix = '_jma' if weather_file.endswith('weather_jma.csv') else ''
-pd.DataFrame(results).to_csv(f'data/station_temperature_sensitivity{suffix}.csv', index=False)
+# Own file name: station_physical_analysis.py writes station_temperature_sensitivity{suffix}.csv.
+pd.DataFrame(results).to_csv(f'data/station_temperature_slopes_ci{suffix}.csv', index=False)
 print("Plots saved to plots/temperature_sensitivity.png")
-print(f"Saved data/station_temperature_sensitivity{suffix}.csv")
+print(f"Saved data/station_temperature_slopes_ci{suffix}.csv")
 
 # Keep a source-specific Kyoto panel separate from the general sensitivity figure.
 if Path(weather_file).name == 'station_year_weather_jma.csv':
@@ -94,7 +95,7 @@ if Path(weather_file).name == 'station_year_weather_jma.csv':
     xgrid = np.linspace(kyoto['Mar_Temp'].min(), kyoto['Mar_Temp'].max(), 200)
     band = fit.get_prediction(sm.add_constant(xgrid)).summary_frame(alpha=.05)
 
-    nested_path = Path(__file__).resolve().parents[1] / 'archive/data/kyoto_jma_nested_window_cv.csv'
+    nested_path = Path(__file__).resolve().parents[1] / 'data/kyoto_jma_nested_window_cv.csv'
     nested = pd.read_csv(nested_path)
     nested_rmse = np.sqrt(np.mean((nested['Observed_Full_DOY'] - nested['March_Prediction']) ** 2))
 

@@ -1,4 +1,0 @@
-window,median_slope,ci_low,ci_high,median_stations,bootstrap_replicates,boundary_method
-Nov_to_first,0.5410997333099767,0.49807354045528934,0.5653668318924225,20.0,500,5-year block resampling of 1954-1990 phenology years
-first_to_full,-0.22631484627924298,-0.2829393940295347,-0.19991553678740986,20.0,500,5-year block resampling of 1954-1990 phenology years
-last30_before_first,-0.030207397539244278,-0.0685790140225476,-0.011709229472877107,20.0,500,5-year block resampling of 1954-1990 phenology years

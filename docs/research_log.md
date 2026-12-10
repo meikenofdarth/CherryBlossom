@@ -1467,3 +1467,33 @@ Bloom-observation practice (specimen-tree changes, observer criteria) has no rec
 - figure: `plots/window_sensitivity/sensitivity_explanations.png`.
 
 `report.tex` is unchanged.
+
+---
+
+### Repository trim — 2026-12-10
+
+This is a housekeeping note, not a hypothesis.
+
+**Removed** (still in commit 30cbf46):
+- the `archive/` folder;
+- the Open-Meteo weather comparison;
+- the temperature-distribution and JMA-extremes screens (H36–H41);
+- the Kyoto transition models (H43);
+- the derivative-free return maps, the window-boundary bootstraps;
+- seven plots in no report.
+
+**Moved out of the archive**, because the final report needs them:
+- Scripts, to `scripts/`: `kyoto_master_analysis.py`, `roadmap_week1_validation.py`, `jma_deep_checks.py`, `jma_degree_day_model.py`, `station_physical_analysis.py`, `station_moving_equilibrium.py`, `fit_daily_thermal_response.py`.
+- Their 19 result files, to `data/`.
+
+Paths in earlier entries that start with `archive/scripts/` or `archive/data/` now start with `scripts/` or `data/`. The files are unchanged.
+
+**Restored from the session logs** (code that had been run only as one-off commands):
+- `scripts/paper_nld_tanh_holdout.py` (H46)
+- `scripts/build_species_audit.py`
+- `scripts/build_station_move_events.py` (H48, H51)
+- `scripts/fetch_jma_seasonal_extension.sh`
+
+Each was rerun against the committed inputs. The outputs match the committed files byte for byte, apart from the species audit's page download and the seasonal download, which were not rerun.
+
+The full list of what was kept and removed is in `docs/paper_inventory.md`.
