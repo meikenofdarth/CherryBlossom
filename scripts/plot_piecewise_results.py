@@ -241,7 +241,7 @@ def algorithm1_figures():
     ax.plot([], [], color=MAGENTA, lw=2.2, label="Upper equilibrium")
     ax.plot([], [], color=AQUA, lw=2.2, label="Lower equilibrium")
     ax.set_ylabel("Equilibrium DOY")
-    ax.set_title("(c) Phase parameters as step functions (the paper's Fig. 5 analogue)")
+    ax.set_title("(c) Each phase's two equilibria as step functions")
     ax.legend(fontsize=8.5, loc="lower left", ncol=2)
     for a in axes[:3]:
         for b in bounds:
